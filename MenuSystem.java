@@ -6,50 +6,30 @@ public class MenuSystem {
         
     Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
     
-    System.out.println("Hello and welcome to the programme. Before we start, lets collect some data about you. ");
-    System.out.println("What is your first name?");
-    String firstName = scanner.nextLine();
-    System.out.println("What is your surname? ");
-    String lastName = scanner.nextLine();
-    System.out.println("Where do you work?");
-    String companyName =scanner.nextLine();
-    System.out.println("How many years have you worked for " + companyName + "?");  
-    int yearsAtCompany = scanner.nextInt();  //will break with InputMismatchException if string or float is entered here 
-    int totalYearsWorked =yearsAtCompany;  //used to find retirement age if this isn't the users first job
+    System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
     boolean goodBye=false;
- 
-    System.out.println("Ok, all information has been gathered. ");
-
-    /*the below section prints out all the variables in a readable format some logic to sort the time specific text output for more than one year, one year, and less than one year*/
-    if (yearsAtCompany>1){ 
-        System.out.println("Welcome to the programme "+ firstName + " " + lastName+". Congratulations on working for " + companyName +" for " + yearsAtCompany +" years.");
-        System.out.println("Now, let's begin… ");
-         }
-
-    if(yearsAtCompany==1){
-        System.out.println("Welcome to the programme "+ firstName + " " + lastName+". Congratulations on working for " + companyName +" for " + yearsAtCompany +" year.");
-        System.out.println("Now, let's begin… ");
-        }   
-
-    else if(yearsAtCompany<1){
-        System.out.println("Welcome to the programme "+ firstName + " " + lastName+". Good luck in your new role with " + companyName +", which you joined this year." /*+ yearsAtCompany +" year."*/);
-        System.out.println("Now, let's begin… ");
-        }
+    String[] users = {"iderby", "jbloggs", "hsimpson"};  //used to autheniticate users who can make changes via the 'Update job' option
+    String[] passwords = {"pass1", "pass2", "pass3"};    //used to autheniticate users who can make changes via the 'Update job' option
+    int[][][] jobs = {{{1}, {2}, {3}}, {{0}, {1}, {2}}, {{0}, {1}, {2}}};  //job numbers in system - the index will link to the index of the status of the job, the user requesting, last updated by and date of last update for the job
+    String[] status = {"Requested", "Accepted", "In progress", "Completed", "Awaiting collection", };  //status of the job - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job 
+    int[] jobStatus = {0, 1, 2};  //the index will link to the index of the job number and the status field
     
+
+   
     //could add a check with the user that the input data is correct.
 
-    System.out.println("There are four available options, please make a selection...");
-    System.out.println("Option 1 Display your full name");
-    System.out.println("Option 2 View your work place");
-    System.out.println("Option 3 See how many years until you can retire");
-    System.out.println("Option 4 Hear some personalised words of encouragement");
-
+    System.out.println("There are four available options...");
+    System.out.println("Option 1 Request a new print job");
+    System.out.println("Option 2 Check on your current print job");
+    System.out.println("Option 3 Update a job order");
+    System.out.println("Option 4 Arrange a return of a completed print job");
     
+      
 
     /*This section starts the menu loop once the data has been recorded*/
     while(goodBye==false){
         //System.out.println("Enter your selection");
-    int option =0; // records user selection
+    int option = 0; // records user selection
        // scanner.nextLine();
 
     /*do used here as a while loop further down returns to this part of the code and the value for option will already 
@@ -57,16 +37,23 @@ public class MenuSystem {
         do{
                         
             System.out.println("Enter your selection");
-            option =scanner.nextInt(); // records user selection
-            scanner.nextLine();
+            String optionString = scanner.nextLine(); // records user selection
+            //scanner.nextLine();
             
-            if(option>4 ||option<1){
-                System.out.println(option +" is not a valid choice");
+            while (MenuSystemMethods.checkTypeInteger(optionString)==false){   //runs the method checkTypeInteger to check the input is an integer, if not the user will be prompted enter a selection again until a valid integer is entered
+                System.out.println("Enter your selection");
+                optionString = scanner.nextLine(); // records user selection
+            //scanner.nextLine();
+                
             }
-            else{
-                //continue
-            }
-
+                option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
+                if(option>4 ||option<1){
+                    System.out.println(option +" is not a valid choice");
+                }
+                else{
+                    //continue
+                }
+            
         }
         while(option >4 || option<1);
 
@@ -82,16 +69,16 @@ public class MenuSystem {
 
         switch(option){
 
-            case 1 : MenuSystemMethods.option1(firstName, lastName);
+            case 1 : MenuSystemMethods.option1();
             break;
 
-            case 2 : MenuSystemMethods.option2(companyName);
+            case 2 : MenuSystemMethods.option2();
             break;
                 
-            case 3 : MenuSystemMethods.option3(yearsAtCompany, totalYearsWorked);
+            case 3 : MenuSystemMethods.option3();
             break;
            
-            case 4 : MenuSystemMethods.option4(firstName, lastName, companyName, yearsAtCompany);
+            case 4 : MenuSystemMethods.option4();
             break;
             
             default:System.out.println("Error");            
@@ -103,7 +90,7 @@ public class MenuSystem {
             String userQuit="maybe";
 
             /*exit loop to while loop to stay in the 1-4 menu options (stay inside the outer while loop)                   
-            or quit the programme, will reject strings which aren't indicitive or yes / no including y/n */
+            or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
             //System.out.println("Do you wish to proceed? Yes/No" );
             //String userQuit =scanner.nextLine().toLowerCase();
 
@@ -133,7 +120,7 @@ public class MenuSystem {
         
 
         }
-
+        
     }
     
 
