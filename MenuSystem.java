@@ -10,24 +10,23 @@ public class MenuSystem {
     boolean goodBye=false;
     String[] users = {"iderby", "jbloggs", "hsimpson"};  //used to autheniticate users who can make changes via the 'Update job' option
     String[] passwords = {"pass1", "pass2", "pass3"};    //used to autheniticate users who can make changes via the 'Update job' option
-    int[][][] jobs = {{{1}, {2}, {3}}, {{0}, {1}, {2}}, {{0}, {1}, {2}}};  //job numbers in system - job number, user requesting, last updated by and date of last update for the job
-    String[] jobsDescription = {"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"};  //description of the job linked index to int var jobs - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job
-    String[] status = {"Requested", "Accepted", "In progress", "Completed", "Awaiting collection", };  //status of the job - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job 
+    int[][][] jobs = {{{1}, {2}, {3}}, {{0}, {1}, {2}}, {{0}, {1}, {2}}};  //job numbers in system - job number, number of days to complete, last updated by and date of last update for the job
+    //jobDescription array of the jobs (index linked)) - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job
+    String[][] jobsDescription = {{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
+    
+    //status of the job - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job 
+    String[] status = {"Requested", "Accepted", "In progress", "Completed", "Awaiting collection", };  
     int[] jobStatus = {0, 1, 2};  //the index will link to the index of the job number and the status field
     
 
-   
-    //could add a check with the user that the input data is correct.
-
+   //Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
     System.out.println("There are four available options...");
     System.out.println("Option 1 Request a new print job");
     System.out.println("Option 2 Check on your current print job");
     System.out.println("Option 3 Update a job order");
     System.out.println("Option 4 Arrange a return of a completed print job");
-    
-      
-
-    /*This section starts the menu loop once the data has been recorded*/
+  
+    /*This section starts the menu loop once the initial menu option load has been completed*/
     while(goodBye==false){
         //System.out.println("Enter your selection");
     int option = 0; // records user selection
@@ -71,6 +70,7 @@ public class MenuSystem {
         switch(option){
 
             case 1 : RequestJob.main(jobs);  //calls the RequestJob class to run the main method and pass the jobs array to it
+            System.out.println(jobs);  //used to check the jobs array has been updated correctly
             break;
 
             case 2 : MenuSystemMethods.option2();
