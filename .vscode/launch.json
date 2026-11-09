@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Job",
+            "request": "launch",
+            "mainClass": "Job",
+            "projectName": "DigitalArtifactOne_ab44a153"
+        },
+        {
+            "type": "java",
             "name": "MenuSystem",
             "request": "launch",
             "mainClass": "MenuSystem",

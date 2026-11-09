@@ -1,18 +1,32 @@
 import java.util.Scanner;    //import the Scanner util
 
+//New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
 public class Job{
 
+    //acceesible variables from job class
+    int jobNumber = 0; //job number in system - job number 
+    String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
+    String status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
+    int daysToComplete=0;
+    //add date requested and a date completed if time
+    
+    
     public static void main(String[] args) {
+       
+    }
     
+    //constructor for job class - this will be used to create a new job when the user requests a new print job.
+    //  The job number will be generated automatically when the user requests a new job.  
+    // The description will be entered by the user when they request a new job.  
+    // The status will be set to "Requested" when the user requests a new job. 
+    // The days to complete will be set to 0 when the user requests a new job.  
+    // The user will be able to update the status and days to complete when they check on their current print job.
+    public Job(int jobNumber, String jobsDescription, String status, int daysToComplete) {
+        this.jobNumber = jobNumber;
+        this.jobsDescription = jobsDescription;
+        this.status = status;
+        this.daysToComplete = daysToComplete;
 
-    //Description array of the jobs (index linked)) - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job
-    
-    //jobDescription array of the jobs (index linked)) - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job
-    String[][] jobsDescription = {{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
-    //status of the job - the index will link to the index of the job number, the user requesting, last updated by and date of last update for the job 
-    int[] jobStatus = {0, 1, 2};  //the index will link to the index of the job number and the status field
-    String[] status = {"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
-      
 
     }
 
