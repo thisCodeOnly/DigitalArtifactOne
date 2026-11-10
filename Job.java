@@ -4,6 +4,8 @@ import java.util.Scanner;    //import the Scanner util
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
 public class Job{
 
+    static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
+
     //acceesible variables from job class
     int jobNumber = 0; //job number in system - job number 
     String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
@@ -39,7 +41,6 @@ public class Job{
     
     public static void requestJob() {
         
-        ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
         //int[]jobNumber = {1, 2, 3};  //job numbers in system - job number
         //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class when the user selects option 1
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
@@ -91,6 +92,28 @@ public class Job{
 
 
     public static void findJob(){
+
+        
+        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+        System.out.println("Please enter your job number ");
+        String jobNumString = scanner.nextLine();
+        boolean isInteger = MenuSystemMethods.checkTypeInteger(jobNumString);
+        if (isInteger) {
+            int jobNum = Integer.parseInt(jobNumString);
+            if (jobNum > 0 && jobNum <= jobs.size()) {
+                Job job = jobs.get(jobNum - 1); //get the job object from the jobs array
+                System.out.println("Job number: " + job.jobNumber);
+                System.out.println("First name: " + job.firstName);
+                System.out.println("Last name: " + job.lastName);
+                System.out.println("Job description: " + job.jobsDescription);
+                System.out.println("Status: " + job.status);
+                System.out.println("Days to complete: " + job.daysToComplete);
+            } else {
+                System.out.println("Error - job number not found");
+            }
+        } else {
+            System.out.println("Error - please enter a valid integer for the job number");
+        }
 
 
     }

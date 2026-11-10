@@ -66,7 +66,7 @@ public class MenuSystem {
             System.out.println();  //used to check the jobs array has been updated correctly
             break;
 
-            case 2 : MenuSystemMethods.option2();
+            case 2 : Job.findJob();
             break;
                 
             case 3 : MenuSystemMethods.option3();
