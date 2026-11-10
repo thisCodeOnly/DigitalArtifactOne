@@ -1,5 +1,4 @@
 import java.util.Scanner;    //import the Scanner util
-import java.util.ArrayList;  //import the ArrayList util
 
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
 public class Job{
@@ -34,19 +33,12 @@ public class Job{
     
     public static void requestJob() {
         
-
-        //Create an ArrayList to store job numbers, this will be used to generate a new job number when the user requests a new job.
-        ArrayList<Integer> jobNumber = new ArrayList<Integer>(); //job numbers in system - job number
-        jobNumber.add(1);
-        jobNumber.add(2);
-        jobNumber.add(3);
-
-
+        int[]jobNumber = {1, 2, 3};  //job numbers in system - job number
         //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class when the user selects option 1
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         //user will enter name, 
         System.out.println("Entering a new job");
-        int newJobNum=jobNumber.size()+1;  //the new job will be added to the end of the jobs array
+        int newJobNum=jobNumber.length+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
         System.out.println("Please enter your first name ");
         String firstName = scanner.nextLine();
@@ -80,5 +72,15 @@ public class Job{
     
     }
 
+    public static void updateJob(){
+
+
+    }
+
+
+    public static void findJob(){
+
+
+    }
 
 }
