@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
 
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
@@ -8,6 +9,8 @@ public class Job{
     String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
     String status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
     int daysToComplete=0;
+    String firstName = "First name"; //first name of the person requesting the job
+    String lastName = "Last name"; //last name of the person requesting the job
     //add date requested and a date completed if time
     
     
@@ -21,11 +24,14 @@ public class Job{
     // The status will be set to "Requested" when the user requests a new job. 
     // The days to complete will be set to 0 when the user requests a new job.  
     // The user will be able to update the status and days to complete when they check on their current print job.
-    public Job(int jobNumber, String jobsDescription, String status, int daysToComplete) {
+    public Job(int jobNumber, String jobsDescription, String status, int daysToComplete, String firstName, String lastName) {
         this.jobNumber = jobNumber;
         this.jobsDescription = jobsDescription;
         this.status = status;
         this.daysToComplete = daysToComplete;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        
 
 
     }
@@ -33,12 +39,13 @@ public class Job{
     
     public static void requestJob() {
         
-        int[]jobNumber = {1, 2, 3};  //job numbers in system - job number
+        ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
+        //int[]jobNumber = {1, 2, 3};  //job numbers in system - job number
         //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class when the user selects option 1
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         //user will enter name, 
         System.out.println("Entering a new job");
-        int newJobNum=jobNumber.length+1;  //the new job will be added to the end of the jobs array
+        int newJobNum=jobs.size()+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
         System.out.println("Please enter your first name ");
         String firstName = scanner.nextLine();
@@ -58,6 +65,11 @@ public class Job{
         if (confirm.equals ("y") || confirm.equals ("yes")) {
             
             System.out.println("updating job details" );
+
+            Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName); //create a new job object with the details entered by the user
+            jobs.add(newJob);
+
+
         }
         
         else if (confirm.equals ("n") || confirm.equals ("no")){ 
