@@ -17,11 +17,7 @@ public class MenuSystemMethods {
     }
 
 
-    //This is menu option 2, which displays the users work place
-    public static int option2(){
-        //System.out.println("You work for " +companyName +".");
-        return 3;
-    }
+    
 
     /*This is menu option 3, which displays how many years until the user can retire
     This method uses a scanner to check if this is the users first job or not and then
