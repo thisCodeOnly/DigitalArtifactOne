@@ -7,6 +7,10 @@ import java.io.Serializable;  //import the Serializable util
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
 public class Job implements Serializable{
 
+    
+    //Load jobs from file if it exists, otherwise create a new jobs array
+    
+    
     static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
     //acceesible variables from job class
@@ -44,8 +48,11 @@ public class Job implements Serializable{
     
     public static void requestJob() {
         
-        //int[]jobNumber = {1, 2, 3};  //job numbers in system - job number
-        //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class when the user selects option 1
+        
+        //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class
+        //  when the user selects option 1
+        
+        //loadJobsFromFile("jobs.ser");  //for testing - load jobs from file if it exists, otherwise create a new jobs array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         //user will enter name, 
         System.out.println("Entering a new job");
@@ -72,14 +79,7 @@ public class Job implements Serializable{
 
             Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName); //create a new job object with the details entered by the user
             jobs.add(newJob);
-            try {
-                FileOutputStream fs = new FileOutputStream("jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
-                ObjectOutputStream os = new ObjectOutputStream(fs);
-                os.writeObject(jobs);
-                os.close();
-            } catch (Exception ex) {
-                System.out.println("Error saving jobs to file: " + ex.getMessage());
-            }
+            saveJobsToFile("jobs.ser");  //save the jobs array to a file once details are confirmed by the user
 
 
         }
@@ -149,4 +149,36 @@ public class Job implements Serializable{
         System.out.println("Status: " + job.status);
         System.out.println("Days to complete: " + job.daysToComplete);
     }
+
+    //method to save the jobs array to a file, will be called after changes to the jobs array 
+    // or from the MenuSystem class when the user exits the program
+    public static void saveJobsToFile(String fileName) {
+        try {
+                FileOutputStream fs = new FileOutputStream("jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
+                ObjectOutputStream os = new ObjectOutputStream(fs);
+                os.writeObject(jobs);
+                os.close();
+
+            } catch (Exception ex) {
+
+                System.out.println("Error saving jobs to file: " + ex.getMessage());
+            }
+    }
+
+    //method to load the jobs array from a file, will be called from the MenuSystem class when the program starts
+    //serialization is used to save the jobs array to a file and load it back into the program when it starts again 
+    // - if it doesn't load it may need recreated by saving new data 
+    public static void loadJobsFromFile(String fileName) {
+        try {
+            java.io.FileInputStream is = new java.io.FileInputStream(fileName);
+            java.io.ObjectInputStream in = new java.io.ObjectInputStream(is);
+            jobs = (ArrayList<Job>) in.readObject();
+            in.close();
+            is.close();
+        } catch (Exception ex) {
+            System.out.println("No existing job data found, starting with an empty job list.");
+        }
+    }
+
+
 }

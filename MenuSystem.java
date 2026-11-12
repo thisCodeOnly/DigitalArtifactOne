@@ -5,10 +5,13 @@ public class MenuSystem {
     public static void main(String[] args) {
         
     Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
-    
+        
+    Job.loadJobsFromFile("jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
     System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
     boolean goodBye=false;
     
+
+
    //Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
     //MenuSystemMethods.printMenu();
   
