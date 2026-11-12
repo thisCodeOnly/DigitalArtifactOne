@@ -1,10 +1,21 @@
-import java.util.ArrayList;
+import java.util.ArrayList;  //import the ArrayList util
+import java.util.Scanner;    //import the Scanner util
+import java.io.FileOutputStream; //import the FileOutputStream util
+import java.io.ObjectOutputStream; //import the ObjectOutputStream util
+import java.io.Serializable;  //import the Serializable util
+import java.io.FileInputStream; //import the FileInputStream util
+import java.io.ObjectInputStream; //import the ObjectInputStream util
 
-public class User {
+public class User implements Serializable {
     
     static ArrayList<User> users = new ArrayList<User>(); //create an array list to hold the users
+
+    static String getFirstName() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
     //acceesible variables from job class
     int userID = 0; //user ID in system - user ID
+    String userName = "User_name"; //user name in system - user name
     String firstName = "First name"; //first name of the person requesting the job
     String lastName = "Last name"; //last name of the person requesting the job
     String email = "email"; //email of the person requesting the job
@@ -17,16 +28,92 @@ public class User {
     // The last name will be entered by the user when they register. 
     // The user will be able to update their details when they log in.
 
-    public User(int userID, String email, String firstName, String lastName, String password, int phoneExtension) {
+    public User(int userID, String userName, String email, String firstName, String lastName, String password, int phoneExtension) {
         this.lastName = lastName;
         this.firstName = firstName;
-        this.userID = userID;   
+        this.userID = userID;
+        this.userName = userName;
         this.email = email;
         this.password = password;
         this.phoneExtension = phoneExtension;
     }
 
 
+    public static void registerUser() {
+        //method to collect and enter new user details into the users array, will be called from the MenuSystem class
+        //  when the user selects option 1
+        
+        //loadUsersFromFile("users.ser");  //for testing - load users from file if it exists, otherwise create a new users array
+        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+        //user will enter name, 
+        System.out.println("Registering a new user");
+        int newUserID=users.size()+1;  //the new user will be added to the end of the users array
+        System.out.println("The new user ID is: " + newUserID);
 
+    }
+
+
+
+    public static void saveUsersToFile(String filename) {
+        //method to save the users array to a file, will be called from the MenuSystem class
+        //  when the user selects option 1
+        
+        try {
+            FileOutputStream fileOut = new FileOutputStream(filename);
+            ObjectOutputStream out = new ObjectOutputStream(fileOut);
+            out.writeObject(users);
+            out.close();
+            fileOut.close();
+            System.out.println("Serialized data is saved in " + filename);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            System.out.println("Error saving users to file: " + ex.getMessage());
+        }
+    }
+
+    public static void loadUsersFromFile(String filename) {
+        //method to load the users array from a file, will be called from the MenuSystem class
+        //  when the user selects option 1
+        
+        try {
+            FileInputStream is = new FileInputStream(filename);
+            ObjectInputStream in = new ObjectInputStream(is);
+            users = (ArrayList<User>) in.readObject();
+            in.close();
+            is.close();
+            System.out.println("Serialized data is loaded from " + filename);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            System.out.println("Error loading users from file: " + ex.getMessage());
+        }
+
+    }
+
+    public String getfirstName(){
+        
+        return firstName;
+
+    }
+
+    public String getUserName(){
+        return userName;
+    }
+
+    // check the user entered password against the password 
+    public boolean checkPassword(String pwAttempt){
+        
+        return password.equals(pwAttempt);
+    }
+
+
+    //created this to generate the initia; users.ser file so that i could generate login credentials
+    //uncomment this code to re-initialise the user for the programme
+    public static void createFirstUser() {
+        
+        System.out.println("Registering a new user");
+        int newUserID=users.size()+1;  //the new user will be added to the end of the users array
+        users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "password", 3554));
+        saveUsersToFile("users.ser");  //initial save of the users.ser
+    }
 
 }

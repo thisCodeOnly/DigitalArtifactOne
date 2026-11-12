@@ -3,6 +3,8 @@ import java.util.Scanner;    //import the Scanner util
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;  //import the Serializable util
+import java.io.FileInputStream; //import the FileInputStream util
+import java.io.ObjectInputStream; //import the ObjectInputStream util
 
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
 public class Job implements Serializable{
@@ -170,15 +172,15 @@ public class Job implements Serializable{
     // - if it doesn't load it may need recreated by saving new data 
     public static void loadJobsFromFile(String fileName) {
         try {
-            java.io.FileInputStream is = new java.io.FileInputStream(fileName);
-            java.io.ObjectInputStream in = new java.io.ObjectInputStream(is);
+            FileInputStream is = new FileInputStream(fileName);
+            ObjectInputStream in = new ObjectInputStream(is);
             jobs = (ArrayList<Job>) in.readObject();
             in.close();
             is.close();
         } catch (Exception ex) {
             System.out.println("No existing job data found, starting with an empty job list.");
         }
+      
     }
-
 
 }

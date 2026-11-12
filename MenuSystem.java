@@ -4,119 +4,143 @@ public class MenuSystem {
     
     public static void main(String[] args) {
         
-    Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
+        Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
+            
+        Job.loadJobsFromFile("jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
+        System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
+        boolean goodBye=false;  //used to exit the menu loop and end the programme
+        boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
+
+        User.createFirstUser();
+
+        // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
+        //MenuSystemMethods.printMenu();
+        System.out.println("Enter your username to contine...");
+        String userNameCheck = scanner.nextLine();
+        System.out.println("Enter your password to contine...");
+        String pwAttempt = scanner.nextLine();
+
         
-    Job.loadJobsFromFile("jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
-    System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
-    boolean goodBye=false;
-    
 
-
-   //Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
-    //MenuSystemMethods.printMenu();
-  
-    /*This section starts the menu loop once the initial menu option load has been completed*/
-    while(goodBye==false){
-    //System.out.println("Enter your selection");
-    int option = 0; // records user selection
-       // scanner.nextLine();
-
-    /*do used here as a while loop further down returns to this part of the code and the value for option will already 
-     have been set*/
-        do{
-                        
-            System.out.println("Enter your selection");
-            MenuSystemMethods.printMenu();
-
-
-            String optionString = scanner.nextLine(); // records user selection
-            //scanner.nextLine();
+        for(User user:User.users){
             
-            while (MenuSystemMethods.checkTypeInteger(optionString)==false){   //runs the method checkTypeInteger to check the input is an integer, if not the user will be prompted enter a selection again until a valid integer is entered
-                System.out.println("Enter your selection");
-                MenuSystemMethods.printMenu();
-
-                optionString = scanner.nextLine(); // records user selection
-            //scanner.nextLine();
-                
+            //if(((user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)))||userNameCheck.equals("admin") && pwAttempt.equals("1234")){
+            if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
+                loggedIn=true;
+                //break;
             }
-                option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
-                if(option>4 ||option<1){
-                    System.out.println(option +" is not a valid choice");
-                }
-                else{
-                    //continue
-                }
-            
         }
-        while(option >4 || option<1);
 
-        /*Using switch as there are a known number of options and its more efficient than if/else 
+
+        if(loggedIn){
             
-        This next section uses the user input to carry out 1 of 4 options, 'default' should never run
-        as there's a check for a number 1-4 in the previous 'while' loop
-
-        This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
-
-        Used the Syntax from the lecture here but the IDE would prefer the switch rule
-        */
-
-        switch(option){
-
-            case 1 : Job.requestJob();  //calls the requestJob class to run the main method and pass the jobs array to it
-            System.out.println();  //used to check the jobs array has been updated correctly
-            break;
-
-            case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
-            break;
-                
-            case 3 : MenuSystemMethods.option3();
-            break;
+            System.out.println("You have logged in successfully");
            
-            case 4 : MenuSystemMethods.option4();
-            break;
-            
-            default:System.out.println("Error");            
-            
-            break;
-            }
-
-            
-            String userQuit="maybe";
-
-            /*exit loop to while loop to stay in the 1-4 menu options (stay inside the outer while loop)                   
-            or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
-            //System.out.println("Do you wish to proceed? Yes/No" );
-            //String userQuit =scanner.nextLine().toLowerCase();
-
-            while (!(userQuit.equals ("n") || userQuit.equals ("no") || userQuit.equals ("y") || userQuit.equals ("yes"))){
-                System.out.println("Do you wish to proceed? Yes/No" );
-                userQuit =scanner.nextLine().toLowerCase();
-                //goodBye=false;
-            }
-
-            if(userQuit.equals ("n") || userQuit.equals ("no")) {
-
-                goodBye=true;
-                System.out.println("The programme will exit now. Goodbye!");
-                
-            }
-            else if(userQuit.equals ("y") || userQuit.equals ("yes")){
-                
-                goodBye=false;
-                //keep running
-
-            }
-                
-                
-               
-
-
+            /*This section starts the menu loop once the initial menu option load has been completed*/
+            while(goodBye==false){
         
+                int option = 0; // records user selection
+        
+                /*do used here as a while loop further down returns to this part of the code and the value for option will already 
+                have been set*/
+                do{
+                                
+                    System.out.println("Enter your selection");
+                    MenuSystemMethods.printMenu();
 
+
+                    String optionString = scanner.nextLine(); // records user selection
+                    //scanner.nextLine();
+                    
+                    while (MenuSystemMethods.checkTypeInteger(optionString)==false){   //runs the method checkTypeInteger to check the input is an integer, if not the user will be prompted enter a selection again until a valid integer is entered
+                        System.out.println("Enter your selection");
+                        MenuSystemMethods.printMenu();
+
+                        optionString = scanner.nextLine(); // records user selection
+                    //scanner.nextLine();
+                        
+                    }
+                        option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
+                        if(option>4 ||option<1){
+                            System.out.println(option +" is not a valid choice");
+                        }
+                        else{
+                            //continue
+                        }
+                    
+                }
+                while(option >4 || option<1);
+
+                /*Using switch as there are a known number of options and its more efficient than if/else 
+                    
+                This next section uses the user input to carry out 1 of 4 options, 'default' should never run
+                as there's a check for a number 1-4 in the previous 'while' loop
+
+                This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
+
+                Used the Syntax from the lecture here but the IDE would prefer the switch rule
+                */
+
+                switch(option){
+
+                    case 1 : Job.requestJob();  //calls the requestJob class to run the main method and pass the jobs array to it
+                    System.out.println();  //used to check the jobs array has been updated correctly
+                    break;
+
+                    case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
+                    break;
+                        
+                    case 3 : MenuSystemMethods.option3();
+                    break;
+                
+                    case 4 : MenuSystemMethods.option4();
+                    break;
+                    
+                    default:System.out.println("Error");            
+                    
+                    break;
+                }
+
+                
+                String userQuit="maybe";
+
+                /*exit loop to while loop to stay in the 1-4 menu options (stay inside the outer while loop)                   
+                or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
+                //System.out.println("Do you wish to proceed? Yes/No" );
+                //String userQuit =scanner.nextLine().toLowerCase();
+
+                while (!(userQuit.equals ("n") || userQuit.equals ("no") || userQuit.equals ("y") || userQuit.equals ("yes"))){
+                    System.out.println("Do you wish to proceed? Yes/No" );
+                    userQuit =scanner.nextLine().toLowerCase();
+                    //goodBye=false;
+                }
+
+                if(userQuit.equals ("n") || userQuit.equals ("no")) {
+
+                    goodBye=true;
+                    System.out.println("The programme will exit now. Goodbye!");
+                    
+                }
+                else if(userQuit.equals ("y") || userQuit.equals ("yes")){
+                    
+                    goodBye=false;
+                    //keep running
+
+                }
+
+            }
+        
         }
+        else{
+            System.out.println("You have not logged in successfully, the programme will now exit");
+            //goodBye=true;
+        }
+        
         
     }
-    
+        
 
+         
 }
+
+
