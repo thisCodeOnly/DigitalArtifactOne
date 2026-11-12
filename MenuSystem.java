@@ -8,15 +8,13 @@ public class MenuSystem {
     
     System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
     boolean goodBye=false;
-    String[] users = {"iderby", "jbloggs", "hsimpson"};  //used to autheniticate users who can make changes via the 'Update job' option
-    String[] passwords = {"pass1", "pass2", "pass3"};    //used to autheniticate users who can make changes via the 'Update job' option
     
    //Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
     //MenuSystemMethods.printMenu();
   
     /*This section starts the menu loop once the initial menu option load has been completed*/
     while(goodBye==false){
-        //System.out.println("Enter your selection");
+    //System.out.println("Enter your selection");
     int option = 0; // records user selection
        // scanner.nextLine();
 
@@ -66,7 +64,7 @@ public class MenuSystem {
             System.out.println();  //used to check the jobs array has been updated correctly
             break;
 
-            case 2 : Job.findJob();
+            case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
             break;
                 
             case 3 : MenuSystemMethods.option3();

@@ -1,8 +1,11 @@
 import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;  //import the Serializable util
 
 //New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
-public class Job{
+public class Job implements Serializable{
 
     static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
@@ -16,9 +19,9 @@ public class Job{
     //add date requested and a date completed if time
     
     
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
        
-    }
+    }*/
     
     //constructor for job class - this will be used to create a new job when the user requests a new print job.
     //  The job number will be generated automatically when the user requests a new job.  
@@ -69,6 +72,14 @@ public class Job{
 
             Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName); //create a new job object with the details entered by the user
             jobs.add(newJob);
+            try {
+                FileOutputStream fs = new FileOutputStream("jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
+                ObjectOutputStream os = new ObjectOutputStream(fs);
+                os.writeObject(jobs);
+                os.close();
+            } catch (Exception ex) {
+                System.out.println("Error saving jobs to file: " + ex.getMessage());
+            }
 
 
         }
@@ -93,29 +104,49 @@ public class Job{
 
     public static void findJob(){
 
-        
-        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
-        System.out.println("Please enter your job number ");
-        String jobNumString = scanner.nextLine();
-        boolean isInteger = MenuSystemMethods.checkTypeInteger(jobNumString);
-        if (isInteger) {
-            int jobNum = Integer.parseInt(jobNumString);
-            if (jobNum > 0 && jobNum <= jobs.size()) {
-                Job job = jobs.get(jobNum - 1); //get the job object from the jobs array
-                System.out.println("Job number: " + job.jobNumber);
-                System.out.println("First name: " + job.firstName);
-                System.out.println("Last name: " + job.lastName);
-                System.out.println("Job description: " + job.jobsDescription);
-                System.out.println("Status: " + job.status);
-                System.out.println("Days to complete: " + job.daysToComplete);
+        boolean exitLoop = false;  //flag to exit the loop if the user enters a valid job number
+
+        do{
+            Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+            System.out.println("Please enter your job number ");
+            String jobNumString = scanner.nextLine();
+            
+            if (MenuSystemMethods.checkTypeInteger(jobNumString)) {  //check if entered job number is an integer, if not return error message
+                int jobNum = Integer.parseInt(jobNumString);
+                if (jobNum > 0 && jobNum <= jobs.size()) {
+                    Job job = jobs.get(jobNum - 1); //get the job object from the jobs array
+                    printJobDetails(job); //call the printJobDetails method to print the job details to the console
+                    exitLoop = true;
+                } else {
+                    System.out.println("Error - job number not found");
+                    System.out.println("Would you like to try again? (Y/N)");
+                    String exitCheck = scanner.nextLine().toLowerCase(); 
+                    if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
+                    exitLoop = true;
+                    System.out.println("Leaving the Job Seach function... ");
+                    }                
+                    else{
+                        //continue the loop
+                    }
+
+                
+
+                }
             } else {
-                System.out.println("Error - job number not found");
+                System.out.println("Error - please enter a valid integer for the job number");
+                
             }
-        } else {
-            System.out.println("Error - please enter a valid integer for the job number");
         }
-
-
+        while(!exitLoop);  //loop until the user enters a valid job number
     }
 
+
+    public static void printJobDetails(Job job) {
+        System.out.println("Job number: " + job.jobNumber);
+        System.out.println("First name: " + job.firstName);
+        System.out.println("Last name: " + job.lastName);
+        System.out.println("Job description: " + job.jobsDescription);
+        System.out.println("Status: " + job.status);
+        System.out.println("Days to complete: " + job.daysToComplete);
+    }
 }
