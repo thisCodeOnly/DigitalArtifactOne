@@ -5,6 +5,7 @@ import java.io.ObjectOutputStream; //import the ObjectOutputStream util
 import java.io.Serializable;  //import the Serializable util
 import java.io.FileInputStream; //import the FileInputStream util
 import java.io.ObjectInputStream; //import the ObjectInputStream util
+import javax.sound.sampled.SourceDataLine;
 
 public class User implements Serializable {
     
@@ -49,15 +50,54 @@ public class User implements Serializable {
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         System.out.println("The new user ID is: " + newUserID);
+        
+        
+        System.out.println("Enter user name (first initial and lastnamne with no spaces)");
+        String newUsername = scanner.nextLine();
+         
+        //check username will be unique
+        if(getFirstName().equals (newUsername)){
+
+            System.out.println("Please enter a unique Username...");
+            newUsername=scanner.nextLine();
+
+
+        }
+        else{
+            //continue
+        }
+
+        
+        System.out.println("Enter user email");
+        String newEmail = scanner.nextLine();
+        System.out.println("Enter user first name");
+        String newUserFirstName = scanner.nextLine();
+        System.out.println("Enter user last name");
+        String newUserLastName = scanner.nextLine();
+        System.out.println("Enter new password for user");
+        String newPassword = scanner.nextLine();
+        System.out.println("Enter user phone extension");
+        int newPhoneExt = scanner.nextInt();
+        System.out.println("Are these details correct? ");
+
+
+        //SourceDataLine;
+
+
+
+
+
+
+        users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
+
+
 
     }
 
-
-
+    //method to save the users array to a file, will be called from the MenuSystem class
+    //  when the user selects option 1
     public static void saveUsersToFile(String filename) {
-        //method to save the users array to a file, will be called from the MenuSystem class
-        //  when the user selects option 1
-        
+                
         try {
             FileOutputStream fileOut = new FileOutputStream(filename);
             ObjectOutputStream out = new ObjectOutputStream(fileOut);
@@ -107,7 +147,7 @@ public class User implements Serializable {
 
 
     //created this to generate the initia; users.ser file so that i could generate login credentials
-    //uncomment this code to re-initialise the user for the programme
+    //delete users.ser and uncomment the call for this method from the Main Menu code (ln15) to re-initialise the users for the programme
     public static void createFirstUser() {
         
         System.out.println("Registering a new user");

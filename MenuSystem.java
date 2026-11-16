@@ -7,11 +7,12 @@ public class MenuSystem {
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
             
         Job.loadJobsFromFile("jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
+        User.loadUsersFromFile("users.ser");//load users from file it exists
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
 
-        User.createFirstUser();
+        //User.createFirstUser(); used to create the first user
 
         // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
         //MenuSystemMethods.printMenu();
@@ -24,10 +25,10 @@ public class MenuSystem {
 
         for(User user:User.users){
             
-            //if(((user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)))||userNameCheck.equals("admin") && pwAttempt.equals("1234")){
+            
             if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
                 loggedIn=true;
-                //break;
+                break;
             }
         }
 
@@ -69,7 +70,7 @@ public class MenuSystem {
                         }
                     
                 }
-                while(option >4 || option<1);
+                while(option >5 || option<1);
 
                 /*Using switch as there are a known number of options and its more efficient than if/else 
                     
@@ -94,6 +95,9 @@ public class MenuSystem {
                     break;
                 
                     case 4 : MenuSystemMethods.option4();
+                    break;
+
+                    case 5 : User.registerUser();
                     break;
                     
                     default:System.out.println("Error");            
