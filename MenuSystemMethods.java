@@ -13,10 +13,9 @@ public class MenuSystemMethods {
         System.out.println("Option 2 Check on your current print job");
         System.out.println("Option 3 Update a job order");
         System.out.println("Option 4 Arrange a return of a completed print job");
+        System.out.println("Option 5 Add new user");
 
     }
-
-
     
 
     /*This is menu option 3, which displays how many years until the user can retire

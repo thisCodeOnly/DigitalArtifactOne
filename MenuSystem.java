@@ -16,22 +16,23 @@ public class MenuSystem {
 
         // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
         //MenuSystemMethods.printMenu();
-        System.out.println("Enter your username to contine...");
-        String userNameCheck = scanner.nextLine();
-        System.out.println("Enter your password to contine...");
-        String pwAttempt = scanner.nextLine();
-
-        
-
-        for(User user:User.users){
+        int loginTry=0;
+        do{
+            System.out.println("Enter your username to contine...");
+            String userNameCheck = scanner.nextLine();
+            System.out.println("Enter your password to contine...");
+            String pwAttempt = scanner.nextLine();
+            loginTry++; // used to allow three user / password attempts     
+            for(User user:User.users){
+                
             
-            
-            if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
-                loggedIn=true;
-                break;
+                if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
+                    loggedIn=true;
+                    loginTry=4; //if user and password are correct skip the loginTry loop
+                    break;
+                }
             }
-        }
-
+        } while (loginTry<=3);
 
         if(loggedIn){
             
@@ -62,7 +63,7 @@ public class MenuSystem {
                         
                     }
                         option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
-                        if(option>4 ||option<1){
+                        if(option>5 ||option<1){
                             System.out.println(option +" is not a valid choice");
                         }
                         else{
