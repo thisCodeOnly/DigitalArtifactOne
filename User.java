@@ -15,13 +15,13 @@ public class User implements Serializable {
         throw new UnsupportedOperationException("Not supported yet.");
     }
     //acceesible variables from job class
-    int userID = 0; //user ID in system - user ID
-    String userName = "User_name"; //user name in system - user name
-    String firstName = "First name"; //first name of the person requesting the job
-    String lastName = "Last name"; //last name of the person requesting the job
-    String email = "email"; //email of the person requesting the job
-    String password = "password"; //password of the person requesting the job
-    int phoneExtension = 3554; //phone extension of the person requesting the job
+    private int userID = 0; //user ID in system - user ID
+    private String userName = "User_name"; //user name in system - user name
+    private String firstName = "First name"; //first name of the person requesting the job
+    private String lastName = "Last name"; //last name of the person requesting the job
+    private String email = "email"; //email of the person requesting the job
+    private String password = "password"; //password of the person requesting the job
+    private int phoneExtension = 3554; //phone extension of the person requesting the job
 
     // constructor for User class - this will be used to create a new user when the user registers.
     // The user ID will be generated automatically when the user registers.  
@@ -38,6 +38,26 @@ public class User implements Serializable {
         this.password = password;
         this.phoneExtension = phoneExtension;
     }
+
+    //GETTERS AND Setters
+
+    
+    public String getfirstName(){
+        
+        return firstName;
+
+    }
+
+    public String getUserName(){
+        return userName;
+    }
+
+
+
+    //methods and functions below this
+
+
+
 
 
     public static void registerUser() {
@@ -129,15 +149,6 @@ public class User implements Serializable {
 
     }
 
-    public String getfirstName(){
-        
-        return firstName;
-
-    }
-
-    public String getUserName(){
-        return userName;
-    }
 
     // check the user entered password against the password 
     public boolean checkPassword(String pwAttempt){

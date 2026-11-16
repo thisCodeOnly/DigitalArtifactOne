@@ -12,7 +12,7 @@ public class MenuSystem {
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
 
-        //User.createFirstUser(); used to create the first user
+        //User.createFirstUser(); //used to create the first user
 
         // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
         //MenuSystemMethods.printMenu();

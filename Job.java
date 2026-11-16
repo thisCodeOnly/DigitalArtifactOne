@@ -16,18 +16,16 @@ public class Job implements Serializable{
     static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
     //acceesible variables from job class
-    int jobNumber = 0; //job number in system - job number 
-    String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
-    String status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
-    int daysToComplete=0;
-    String firstName = "First name"; //first name of the person requesting the job
-    String lastName = "Last name"; //last name of the person requesting the job
+    private int jobNumber = 0; //job number in system - job number 
+    private String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
+    private String status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
+    private int daysToComplete=0;
+    private String firstName = "First name"; //first name of the person requesting the job
+    private String lastName = "Last name"; //last name of the person requesting the job
     //add date requested and a date completed if time
     
     
-    /*public static void main(String[] args) {
-       
-    }*/
+
     
     //constructor for job class - this will be used to create a new job when the user requests a new print job.
     //  The job number will be generated automatically when the user requests a new job.  
@@ -46,6 +44,15 @@ public class Job implements Serializable{
 
 
     }
+
+    //Setters and getters below this
+
+
+
+
+
+
+    //methods and functions below this 
 
     
     public static void requestJob() {
