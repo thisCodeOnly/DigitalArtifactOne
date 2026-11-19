@@ -5,15 +5,12 @@ import java.io.ObjectOutputStream; //import the ObjectOutputStream util
 import java.io.Serializable;  //import the Serializable util
 import java.io.FileInputStream; //import the FileInputStream util
 import java.io.ObjectInputStream; //import the ObjectInputStream util
-import javax.sound.sampled.SourceDataLine;
 
 public class User implements Serializable {
     
     static ArrayList<User> users = new ArrayList<User>(); //create an array list to hold the users
 
-    static String getFirstName() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+
     //acceesible variables from job class
     private int userID = 0; //user ID in system - user ID
     private String userName = "User_name"; //user name in system - user name
@@ -42,7 +39,7 @@ public class User implements Serializable {
     //GETTERS AND Setters
 
     
-    public String getfirstName(){
+    public String getFirstName(){
         
         return firstName;
 
@@ -52,7 +49,9 @@ public class User implements Serializable {
         return userName;
     }
 
-
+    public String getLastName(){
+        return  lastName;
+    }
 
     //methods and functions below this
 
@@ -76,18 +75,26 @@ public class User implements Serializable {
         String newUsername = scanner.nextLine();
          
         //check username will be unique
-        if(getFirstName().equals (newUsername)){
+        // created a variable to set true to end loop 
+        boolean usernameUnique = false;
 
+        do { 
+            
             System.out.println("Please enter a unique Username...");
             newUsername=scanner.nextLine();
 
+            for (int i=0; i<users.size(); i++){
+            
+                if (users.get(i).getUserName().equals(newUsername)){
+                    System.out.println("Username taken. Please enter a unique username");
+                    break;
 
-        }
-        else{
-            //continue
-        }
+                }
 
-        
+            }
+        } while (!usernameUnique);
+
+
         System.out.println("Enter user email");
         String newEmail = scanner.nextLine();
         System.out.println("Enter user first name");
@@ -103,12 +110,8 @@ public class User implements Serializable {
 
         //SourceDataLine;
 
-
-
-
-
-
         users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
+    
 
 
 

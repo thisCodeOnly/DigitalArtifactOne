@@ -22,6 +22,7 @@ public class Job implements Serializable{
     private int daysToComplete=0;
     private String firstName = "First name"; //first name of the person requesting the job
     private String lastName = "Last name"; //last name of the person requesting the job
+    private String userName = "Username "; // added this as a unique identifier as both first and last name can be duplicates
     //add date requested and a date completed if time
     
     
@@ -33,13 +34,14 @@ public class Job implements Serializable{
     // The status will be set to "Requested" when the user requests a new job. 
     // The days to complete will be set to 0 when the user requests a new job.  
     // The user will be able to update the status and days to complete when they check on their current print job.
-    public Job(int jobNumber, String jobsDescription, String status, int daysToComplete, String firstName, String lastName) {
+    public Job(int jobNumber, String jobsDescription, String status, int daysToComplete, String firstName, String lastName, String userName) {
         this.jobNumber = jobNumber;
         this.jobsDescription = jobsDescription;
         this.status = status;
         this.daysToComplete = daysToComplete;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.userName = userName;
         
 
 
@@ -55,7 +57,7 @@ public class Job implements Serializable{
     //methods and functions below this 
 
     
-    public static void requestJob() {
+    public static void requestJob(User loggedInUser) {
         
         
         //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class
@@ -63,14 +65,13 @@ public class Job implements Serializable{
         
         //loadJobsFromFile("jobs.ser");  //for testing - load jobs from file if it exists, otherwise create a new jobs array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
-        //user will enter name, 
         System.out.println("Entering a new job");
         int newJobNum=jobs.size()+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
-        System.out.println("Please enter your first name ");
-        String firstName = scanner.nextLine();
-        System.out.println("Please enter your last name ");
-        String lastName = scanner.nextLine();
+        String firstName = loggedInUser.getFirstName(); // used to get the logged in User first name
+        String lastName = loggedInUser.getLastName(); //used to get the logged in User Last name 
+        String jobUser = loggedInUser.getUserName();  // used to get the logged in User username 
+        System.out.println("Requesting user is " + firstName + lastName);
         System.out.println("Please enter a description of the job you would like to request ");
         String jobDescription = scanner.nextLine();
 
@@ -85,8 +86,8 @@ public class Job implements Serializable{
         if (confirm.equals ("y") || confirm.equals ("yes")) {
             
             System.out.println("updating job details" );
-
-            Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName); //create a new job object with the details entered by the user
+            //create a new job object with the details entered by the user
+            Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName, jobUser); 
             jobs.add(newJob);
             saveJobsToFile("jobs.ser");  //save the jobs array to a file once details are confirmed by the user
 

@@ -11,6 +11,7 @@ public class MenuSystem {
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
+        String userNameCheck=" Wrong ";
 
         //User.createFirstUser(); //used to create the first user
 
@@ -19,7 +20,7 @@ public class MenuSystem {
         int loginTry=0;
         do{
             System.out.println("Enter your username to contine...");
-            String userNameCheck = scanner.nextLine();
+            userNameCheck = scanner.nextLine();  // used to login and also used to autogenerate the requesting user fields
             System.out.println("Enter your password to contine...");
             String pwAttempt = scanner.nextLine();
             loginTry++; // used to allow three user / password attempts     
@@ -37,6 +38,7 @@ public class MenuSystem {
         if(loggedIn){
             
             System.out.println("You have logged in successfully");
+            String loggedInUser=userNameCheck;
            
             /*This section starts the menu loop once the initial menu option load has been completed*/
             while(goodBye==false){
