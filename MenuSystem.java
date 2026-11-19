@@ -12,6 +12,7 @@ public class MenuSystem {
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
         String userNameCheck=" Wrong ";
+        User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
 
         //User.createFirstUser(); //used to create the first user
 
@@ -24,12 +25,13 @@ public class MenuSystem {
             System.out.println("Enter your password to contine...");
             String pwAttempt = scanner.nextLine();
             loginTry++; // used to allow three user / password attempts     
-            for(User user:User.users){
+            for(User user:User.users){  //for each loop
                 
             
                 if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
                     loggedIn=true;
                     loginTry=4; //if user and password are correct skip the loginTry loop
+                    loggedInUser = user;  // save the user class for the logged in user to pass to some methods with a logical name
                     break;
                 }
             }
@@ -38,7 +40,6 @@ public class MenuSystem {
         if(loggedIn){
             
             System.out.println("You have logged in successfully");
-            String loggedInUser=userNameCheck;
            
             /*This section starts the menu loop once the initial menu option load has been completed*/
             while(goodBye==false){
@@ -87,7 +88,7 @@ public class MenuSystem {
 
                 switch(option){
 
-                    case 1 : Job.requestJob();  //calls the requestJob class to run the main method and pass the jobs array to it
+                    case 1 : Job.requestJob(loggedInUser);  //calls the requestJob class to run the main method and pass the jobs array to it
                     System.out.println();  //used to check the jobs array has been updated correctly
                     break;
 

@@ -6,7 +6,13 @@ import java.io.Serializable;  //import the Serializable util
 import java.io.FileInputStream; //import the FileInputStream util
 import java.io.ObjectInputStream; //import the ObjectInputStream util
 
-//New job class - each job will have a job number, description, status and days to complete.  The job number will be generated automatically when the user requests a new job.  The description will be entered by the user when they request a new job.  The status will be set to "Requested" when the user requests a new job.  The days to complete will be set to 0 when the user requests a new job.  The user will be able to update the status and days to complete when they check on their current print job.
+//New job class - each job will have a job number, description, status and days to complete.  
+// The job number will be generated automatically when the user requests a new job.  
+// The description will be entered by the user when they request a new job.  
+// The status will be set to "Requested" when the user requests a new job.  
+// The days to complete will be set to 14 when the user requests a new job.  
+// The user will be able to update the status and days to complete when they check on their current print job.
+//Added the userName as a unique identifier for the user
 public class Job implements Serializable{
 
     
@@ -51,11 +57,7 @@ public class Job implements Serializable{
 
 
 
-
-
-
     //methods and functions below this 
-
     
     public static void requestJob(User loggedInUser) {
         
@@ -68,45 +70,55 @@ public class Job implements Serializable{
         System.out.println("Entering a new job");
         int newJobNum=jobs.size()+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
-        String firstName = loggedInUser.getFirstName(); // used to get the logged in User first name
+        String firstName = loggedInUser.users().getFirstName(); // used to get the logged in User first name
         String lastName = loggedInUser.getLastName(); //used to get the logged in User Last name 
         String jobUser = loggedInUser.getUserName();  // used to get the logged in User username 
-        System.out.println("Requesting user is " + firstName + lastName);
-        System.out.println("Please enter a description of the job you would like to request ");
-        String jobDescription = scanner.nextLine();
 
-        System.out.println("Please check these details are correct"); 
-        System.out.println("Job number: " + newJobNum);
-        System.out.println("First name: " + firstName); 
-        System.out.println("Last name: " + lastName);
-        System.out.println("Job description: " + jobDescription);
+        boolean loopRequest =false;
+        do{
+            System.out.println("Requesting user is " + firstName + lastName);
+            System.out.println("Please enter a description of the job you would like to request ");
+            String jobDescription = scanner.nextLine();
+            System.out.println("Please check these details are correct"); 
+            System.out.println("Job number: " + newJobNum);
+            System.out.println("First name: " + firstName); 
+            System.out.println("Last name: " + lastName);
+            System.out.println("Job description: " + jobDescription);
 
-        System.out.println("If these details are correct please enter 'Y' to confirm or 'N' to make a change");
-        String confirm =scanner.nextLine().toLowerCase();
-        if (confirm.equals ("y") || confirm.equals ("yes")) {
+            System.out.println("If these details are correct please enter 'Y' to confirm or 'N' to make a change");
+            String confirm =scanner.nextLine().toLowerCase();
+            if (confirm.equals ("y") || confirm.equals ("yes")) {
+                
+                System.out.println("updating job details" );
+                //create a new job object with the details entered by the user
+                Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName, jobUser); 
+                jobs.add(newJob);
+                saveJobsToFile("jobs.ser");  //save the jobs array to a file once details are confirmed by the user
+                loopRequest=true;
+                
+
+
+            }
             
-            System.out.println("updating job details" );
-            //create a new job object with the details entered by the user
-            Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName, jobUser); 
-            jobs.add(newJob);
-            saveJobsToFile("jobs.ser");  //save the jobs array to a file once details are confirmed by the user
-
-
-        }
-        
-        else if (confirm.equals ("n") || confirm.equals ("no")){ 
-            
-            System.out.println("Please re-enter your details");
-            //code to re-enter details
-        }
-        else {
-            System.out.println("Error - please enter 'Y' or 'N'");
-            //code to re-enter details
-        }
+            else if (confirm.equals ("n") || confirm.equals ("no")){ 
+                
+                System.out.println("Please re-enter your details");
+                
+            }
+            else {
+                System.out.println("Error - please enter 'Y' or 'N'");
+                //code to re-enter details
+            }
+        }while(loopRequest);
     
     }
 
+
+
     public static void updateJob(){
+
+        System.out.println("Which field would you like to update?");
+        
 
 
     }

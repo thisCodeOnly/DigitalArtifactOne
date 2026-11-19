@@ -1,5 +1,7 @@
 public class MenuSystemTest{
 
+    static int passed =0;
+    static int failed =0;
 
     public static void check(String testDescription, int actual, int expected){
 
