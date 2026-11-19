@@ -69,11 +69,10 @@ public class User implements Serializable {
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         System.out.println("The new user ID is: " + newUserID);
+                
+        //System.out.println("Enter user name (first initial and lastnamne with no spaces)");
+        String newUsername = " "; //scanner.nextLine();
         
-        
-        System.out.println("Enter user name (first initial and lastnamne with no spaces)");
-        String newUsername = scanner.nextLine();
-         
         //check username will be unique
         // created a variable to set true to end loop 
         boolean usernameUnique = false;
@@ -87,14 +86,19 @@ public class User implements Serializable {
             
                 if (users.get(i).getUserName().equals(newUsername)){
                     System.out.println("Username taken. Please enter a unique username");
+                    usernameUnique=true;
                     break;
 
                 }
 
             }
-        } while (!usernameUnique);
+        } while (usernameUnique);
 
+        boolean confirmUserDetails = false;
 
+        do { 
+            
+        
         System.out.println("Enter user email");
         String newEmail = scanner.nextLine();
         System.out.println("Enter user first name");
@@ -105,9 +109,12 @@ public class User implements Serializable {
         String newPassword = scanner.nextLine();
         System.out.println("Enter user phone extension");
         int newPhoneExt = scanner.nextInt();
+        scanner.nextLine(); //clear Enter if cached
+        
+        
         System.out.println("Are these details correct? ");
 
-
+        
         //SourceDataLine;
 
         users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
@@ -169,5 +176,27 @@ public class User implements Serializable {
         users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "password", 3554));
         saveUsersToFile("users.ser");  //initial save of the users.ser
     }
+
+
+    public static void userDataEntry(){
+
+        Scanner scanner =new Scanner(System.in);
+
+        System.out.println("Enter user email");
+        String newEmail = scanner.nextLine();
+        System.out.println("Enter user first name");
+        String newUserFirstName = scanner.nextLine();
+        System.out.println("Enter user last name");
+        String newUserLastName = scanner.nextLine();
+        System.out.println("Enter new password for user");
+        String newPassword = scanner.nextLine();
+        System.out.println("Enter user phone extension");
+        int newPhoneExt = scanner.nextInt();
+        scanner.nextLine();
+
+    
+        
+    }
+
 
 }

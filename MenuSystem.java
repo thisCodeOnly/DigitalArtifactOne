@@ -89,7 +89,7 @@ public class MenuSystem {
                 switch(option){
 
                     case 1 : Job.requestJob(loggedInUser);  //calls the requestJob class to run the main method and pass the jobs array to it
-                    System.out.println();  //used to check the jobs array has been updated correctly
+                    //System.out.println();  //used to check the jobs array has been updated correctly                    
                     break;
 
                     case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed

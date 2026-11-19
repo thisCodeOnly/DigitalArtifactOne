@@ -70,13 +70,13 @@ public class Job implements Serializable{
         System.out.println("Entering a new job");
         int newJobNum=jobs.size()+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
-        String firstName = loggedInUser.users().getFirstName(); // used to get the logged in User first name
+        String firstName = loggedInUser.getFirstName(); // used to get the logged in User first name
         String lastName = loggedInUser.getLastName(); //used to get the logged in User Last name 
         String jobUser = loggedInUser.getUserName();  // used to get the logged in User username 
 
         boolean loopRequest =false;
         do{
-            System.out.println("Requesting user is " + firstName + lastName);
+            System.out.println("Requesting user is " + firstName + " " + lastName);
             System.out.println("Please enter a description of the job you would like to request ");
             String jobDescription = scanner.nextLine();
             System.out.println("Please check these details are correct"); 
@@ -109,7 +109,7 @@ public class Job implements Serializable{
                 System.out.println("Error - please enter 'Y' or 'N'");
                 //code to re-enter details
             }
-        }while(loopRequest);
+        }while(!loopRequest); //loop while loopRequest is false
     
     }
 
