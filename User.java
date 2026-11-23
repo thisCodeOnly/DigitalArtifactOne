@@ -110,8 +110,7 @@ public class User implements Serializable {
         System.out.println("Enter user phone extension");
         int newPhoneExt = scanner.nextInt();
         scanner.nextLine(); //clear Enter if cached
-        
-        
+                
         System.out.println("Are these details correct? ");
 
         
@@ -119,8 +118,8 @@ public class User implements Serializable {
 
         users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
     
-
-
+        }
+    
 
     }
 
