@@ -14,12 +14,14 @@ public class JobTest{
         
         } else{
             System.out.println(testDescription + " failed: expect " + expected + " but got " + actual );
-
+            failed++;
 
         }
 
 
     }
+    
+
     
     
     //check that a job can be added
