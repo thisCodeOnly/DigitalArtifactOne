@@ -1,3 +1,6 @@
+package controller;
+package model;
+
 /*This file contains the class and methods for each option in the menu system for the digital artifact */
 
 

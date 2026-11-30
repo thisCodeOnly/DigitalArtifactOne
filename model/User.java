@@ -1,3 +1,4 @@
+package model;
 import java.util.ArrayList;  //import the ArrayList util
 import java.util.Scanner;    //import the Scanner util
 import java.io.FileOutputStream; //import the FileOutputStream util
@@ -53,6 +54,11 @@ public class User implements Serializable {
         return  lastName;
     }
 
+    //getter for the user Array
+    public static ArrayList<User> getUsers() {
+        return users;
+    }
+    
     //methods and functions below this
 
 

@@ -1,8 +1,11 @@
+package controller;
 import java.util.Scanner;    //import the Scanner util
+import model.Job;
+import model.User;
 
 public class MenuSystem {
     
-    public static void main(String[] args) {
+    public static void Manager() {
         
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
             
@@ -13,6 +16,9 @@ public class MenuSystem {
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
         String userNameCheck=" Wrong ";
         User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
+
+
+        //check log in file is readable and recreate if not - needed for new installations
 
         //User.createFirstUser(); //used to create the first user
 
@@ -25,7 +31,7 @@ public class MenuSystem {
             System.out.println("Enter your password to contine...");
             String pwAttempt = scanner.nextLine();
             loginTry++; // used to allow three user / password attempts     
-            for(User user:User.users){  //for each loop
+            for(User user:User.getUsers()){  //for each loop
                 
             
                 if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){

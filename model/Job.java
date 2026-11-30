@@ -1,3 +1,4 @@
+package model;
 import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
 import java.io.FileOutputStream;
