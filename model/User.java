@@ -5,7 +5,9 @@ import java.io.FileOutputStream; //import the FileOutputStream util
 import java.io.ObjectOutputStream; //import the ObjectOutputStream util
 import java.io.Serializable;  //import the Serializable util
 import java.io.FileInputStream; //import the FileInputStream util
+import java.io.IOException;
 import java.io.ObjectInputStream; //import the ObjectInputStream util
+import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
 
 public class User implements Serializable {
     
@@ -87,6 +89,7 @@ public class User implements Serializable {
             
             System.out.println("Please enter a unique Username...");
             newUsername=scanner.nextLine();
+            usernameUnique=false; //set to false to start the loop, will be set to true if username is taken
 
             for (int i=0; i<users.size(); i++){
             
@@ -117,14 +120,24 @@ public class User implements Serializable {
         int newPhoneExt = scanner.nextInt();
         scanner.nextLine(); //clear Enter if cached
                 
-        System.out.println("Are these details correct? ");
-
+        System.out.println("Are these details correct? Y/N");
+        String confirm =scanner.nextLine().toLowerCase();
+        if (confirm.equals ("y") || confirm.equals ("yes")) {
         
-        //SourceDataLine;
+            users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
+            MenuSystemMethods.saveDataToFile("data/users.ser", users);  //save the users array to a file once details are confirmed by the user
+            confirmUserDetails = true; //set to true to exit the loop if details are correct
 
-        users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
-    
+        } else if (confirm.equals ("n") || confirm.equals ("no")){ 
+                System.out.println("Please re-enter your details");
         }
+        else {
+                System.out.println("Error - please enter 'Y' or 'N'");
+                
+        }
+
+    
+        }while (!confirmUserDetails);
     
 
     }
@@ -140,15 +153,13 @@ public class User implements Serializable {
             out.close();
             fileOut.close();
             System.out.println("Serialized data is saved in " + filename);
-        } catch (Exception ex) {
-            ex.printStackTrace();
+        } catch (IOException ex) {
             System.out.println("Error saving users to file: " + ex.getMessage());
         }
     }
 
+    //method to load the users array from a file, will be called from the MenuSystem class when the user selects option 1
     public static void loadUsersFromFile(String filename) {
-        //method to load the users array from a file, will be called from the MenuSystem class
-        //  when the user selects option 1
         
         try {
             FileInputStream is = new FileInputStream(filename);
@@ -179,7 +190,7 @@ public class User implements Serializable {
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "password", 3554));
-        saveUsersToFile("users.ser");  //initial save of the users.ser
+        saveUsersToFile("data/users.ser");  //initial save of the users.ser
     }
 
 

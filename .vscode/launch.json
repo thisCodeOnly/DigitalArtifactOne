@@ -4,6 +4,7 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+
         {
             "type": "java",
             "name": "PrintJobManager3D",
@@ -39,27 +40,7 @@
             "mainClass": "MenuSystem",
             "projectName": "DigitalArtifactOne_87786d81"
         },
-        {
-            "type": "java",
-            "name": "TimesTableArray",
-            "request": "launch",
-            "mainClass": "TimesTableArray",
-            "projectName": "DigitalArtifactOne_e49d23e9"
-        },
-        {
-            "type": "java",
-            "name": "HelloPlanetsArrayList",
-            "request": "launch",
-            "mainClass": "HelloPlanetsArrayList",
-            "projectName": "DigitalArtifactOne_e49d23e9"
-        },
-        {
-            "type": "java",
-            "name": "HelloPlanets",
-            "request": "launch",
-            "mainClass": "HelloPlanets",
-            "projectName": "DigitalArtifactOne_e49d23e9"
-        },
+
         {
             "type": "jdk",
             "request": "launch",

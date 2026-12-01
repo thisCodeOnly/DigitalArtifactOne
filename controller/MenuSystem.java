@@ -1,6 +1,7 @@
 package controller;
-import java.util.Scanner;    //import the Scanner util
-import model.Job;
+import java.io.File;
+import java.util.Scanner;
+import model.Job;    //import the Scanner util
 import model.User;
 
 public class MenuSystem {
@@ -8,17 +9,50 @@ public class MenuSystem {
     public static void Manager() {
         
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
-            
-        Job.loadJobsFromFile("jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
-        User.loadUsersFromFile("users.ser");//load users from file it exists
-        System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
+
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
         String userNameCheck=" Wrong ";
         User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
+        String firstUser="admin";
+
+        
+        //load program data from files if they exist
+        Job.loadJobsFromFile("data/jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
+        User.loadUsersFromFile("data/users.ser");//load users from file it exists
 
 
-        //check log in file is readable and recreate if not - needed for new installations
+
+        System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
+        System.out.println(new File("data/users.ser").getAbsolutePath());
+
+
+
+        //check log in file is readable and recreate if not - needed for new installations 
+       
+       /*for(User user :User.getUsers()){
+
+            if(user.getUserName().equalsIgnoreCase(firstUser)){
+
+                break;
+            }
+            else{
+                //archive old users.ser to users.bak and recreate
+                File.rename(users.ser);
+                // .renameTo(users.bak);
+
+
+                //archive old jobs.ser to jobs.bak and recreate
+            }
+
+       }*/
+        /* do { 
+
+            for(User user: Users.getUsers){
+
+            }
+            
+        } while (true);*/
 
         //User.createFirstUser(); //used to create the first user
 
@@ -31,8 +65,10 @@ public class MenuSystem {
             System.out.println("Enter your password to contine...");
             String pwAttempt = scanner.nextLine();
             loginTry++; // used to allow three user / password attempts     
+            
+            
             for(User user:User.getUsers()){  //for each loop
-                
+              
             
                 if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
                     loggedIn=true;
@@ -41,7 +77,7 @@ public class MenuSystem {
                     break;
                 }
             }
-        } while (loginTry<=3);
+        } while (loginTry<=2); //allow three log in attempts, if the user fails to log in after three attempts the programme will exit
 
         if(loggedIn){
             

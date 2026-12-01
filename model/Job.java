@@ -1,10 +1,12 @@
 package model;
+import controller.MenuSystemMethods;
 import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;  //import the Serializable util
 import java.io.FileInputStream; //import the FileInputStream util
+import java.io.IOException;
 import java.io.ObjectInputStream; //import the ObjectInputStream util
 
 //New job class - each job will have a job number, description, status and days to complete.  
@@ -94,7 +96,7 @@ public class Job implements Serializable{
                 //create a new job object with the details entered by the user
                 Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName, jobUser); 
                 jobs.add(newJob);
-                saveJobsToFile("jobs.ser");  //save the jobs array to a file once details are confirmed by the user
+                saveJobsToFile("data/jobs.ser");  //save the jobs array to a file once details are confirmed by the user
                 loopRequest=true;
                 
 
@@ -177,13 +179,12 @@ public class Job implements Serializable{
     // or from the MenuSystem class when the user exits the program
     public static void saveJobsToFile(String fileName) {
         try {
-                FileOutputStream fs = new FileOutputStream("jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
+                FileOutputStream fs = new FileOutputStream("data/jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
                 ObjectOutputStream os = new ObjectOutputStream(fs);
                 os.writeObject(jobs);
                 os.close();
 
-            } catch (Exception ex) {
-
+            } catch (IOException ex) {
                 System.out.println("Error saving jobs to file: " + ex.getMessage());
             }
     }
