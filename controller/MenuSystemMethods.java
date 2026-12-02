@@ -1,7 +1,9 @@
 package controller;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
@@ -83,7 +85,61 @@ public class MenuSystemMethods {
         }
     }
 
+    //method to load the users and jobs array from a file, will be called from the MenuSystem class
+    // first reads the file then uses the  when the user selects option 1
+    public static <T> boolean loadDataFromFile(String fileName, ArrayList<T> modelArrayList) {
+    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName))) {
 
+        ArrayList<T> loadedList = (ArrayList<T>) in.readObject();
+        modelArrayList.clear();
+        modelArrayList.addAll(loadedList);
+        return true; // Indicate that loading was successful
+
+    } catch (IOException | ClassNotFoundException ex) {
+        System.err.println("Error loading " + fileName + ": " + ex.getMessage());
+        return false; // Indicate that loading failed
+    }
+}
+    
+    
+    
+    /*public static void loadDataFromFile(String fileName, ArrayList<?> modelArrayList) {  // The '?' functions as a eild card here so both the job and user class can be passes to the load function'
+        try {
+            FileInputStream is = new FileInputStream(fileName);
+            ObjectInputStream in = new ObjectInputStream(is);
+            modelArrayList = (ArrayList<?>) in.readObject();
+            in.close();
+            is.close();
+        } catch (Exception ex) {
+            System.out.println("No existing " + fileName + " data found, starting with an empty list.");
+        }
+    
+
+    }*/
+
+    public static void copyFile(File source, File destination) throws IOException {
+        try (FileInputStream is = new FileInputStream(source);
+             FileOutputStream in = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = is.read(buffer)) > 0) {
+                in.write(buffer, 0, length);
+            }
+        }
+    }
+
+    public static void deleteFile(String fileName) {
+        File file = new File(fileName);
+        if (file.exists()) {
+            if (file.delete()) {
+                System.out.println("Deleted the file: " + file.getName());
+            } else {
+                System.out.println("Failed to delete the file: " + file.getName());
+            }
+        } else {
+            System.out.println("File does not exist: " + file.getName());
+        }
+    }
 
 
     

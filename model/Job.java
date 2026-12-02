@@ -22,7 +22,7 @@ public class Job implements Serializable{
     //Load jobs from file if it exists, otherwise create a new jobs array
     
     
-    static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
+    private static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
     //acceesible variables from job class
     private int jobNumber = 0; //job number in system - job number 
@@ -57,6 +57,13 @@ public class Job implements Serializable{
     }
 
     //Setters and getters below this
+    public static ArrayList<Job> getJobsArray() {
+        return jobs;
+    }
+
+    public void setJobsArray(ArrayList<Job> jobs) {
+        this.jobs = jobs;
+    }
 
 
 

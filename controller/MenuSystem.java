@@ -1,5 +1,6 @@
 package controller;
 import java.io.File;
+import java.io.IOException;
 import java.util.Scanner;
 import model.Job;    //import the Scanner util
 import model.User;
@@ -15,37 +16,37 @@ public class MenuSystem {
         String userNameCheck=" Wrong ";
         User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
         String firstUser="admin";
-
+        
         
         //load program data from files if they exist
-        Job.loadJobsFromFile("data/jobs.ser");  //load jobs from file if it exists, otherwise create a new jobs array
-        User.loadUsersFromFile("data/users.ser");//load users from file it exists
+        MenuSystemMethods.loadDataFromFile("data/jobs.ser", Job.getJobsArray());  //load jobs from file if it exists, otherwise create a new jobs array
+        
 
-
-
-        System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
-        System.out.println(new File("data/users.ser").getAbsolutePath());
-
-
-
-        //check log in file is readable and recreate if not - needed for new installations 
+        //check users in file are readable and recreate if not - needed for new installations 
        
-       /*for(User user :User.getUsers()){
-
-            if(user.getUserName().equalsIgnoreCase(firstUser)){
-
-                break;
+        if(MenuSystemMethods.loadDataFromFile("data/users.ser", User.getUsersArray())){     //load users from file and checkl if returns true)
+                System.out.println("Admin user found, continuing with programme");
+                
+        }
+        else{
+            //archive old users.ser to users.bak and recreate
+            try {
+                MenuSystemMethods.copyFile(new File("data/users.ser"), new File("data/backup/users.bak"));
+                System.out.println("Admin user not found, creating new admin user");
+            } catch (IOException e) {
+                System.out.println("Error creating backup of users file.");
             }
-            else{
-                //archive old users.ser to users.bak and recreate
-                File.rename(users.ser);
-                // .renameTo(users.bak);
+            //delete the old users.ser file
+            MenuSystemMethods.deleteFile("data/users.ser");
+            //create new users.ser file
+            User.createFirstUser(); //used to create the first user
+            
 
 
-                //archive old jobs.ser to jobs.bak and recreate
-            }
+            //archive old jobs.ser to jobs.bak and recreate
+        }
 
-       }*/
+       
         /* do { 
 
             for(User user: Users.getUsers){
@@ -56,6 +57,11 @@ public class MenuSystem {
 
         //User.createFirstUser(); //used to create the first user
 
+
+
+
+        System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
+        
         // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
         //MenuSystemMethods.printMenu();
         int loginTry=0;
@@ -67,13 +73,13 @@ public class MenuSystem {
             loginTry++; // used to allow three user / password attempts     
             
             
-            for(User user:User.getUsers()){  //for each loop
+            for(User user:User.getUsersArray()){  //for each loop
               
             
                 if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
                     loggedIn=true;
                     loginTry=4; //if user and password are correct skip the loginTry loop
-                    loggedInUser = user;  // save the user class for the logged in user to pass to some methods with a logical name
+                    loggedInUser = user;  // save the user class for the logged in user to pass to some methods to reduce the need for the user to re-enter their details
                     break;
                 }
             }

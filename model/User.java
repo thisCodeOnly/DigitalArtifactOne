@@ -11,10 +11,10 @@ import controller.MenuSystemMethods; //import the MenuSystemMethods class to sav
 
 public class User implements Serializable {
     
-    static ArrayList<User> users = new ArrayList<User>(); //create an array list to hold the users
+    private static ArrayList<User> users = new ArrayList<User>(); //create an array list to hold the users
 
 
-    //acceesible variables from job class
+    // variables from job class
     private int userID = 0; //user ID in system - user ID
     private String userName = "User_name"; //user name in system - user name
     private String firstName = "First name"; //first name of the person requesting the job
@@ -40,7 +40,6 @@ public class User implements Serializable {
     }
 
     //GETTERS AND Setters
-
     
     public String getFirstName(){
         
@@ -57,10 +56,14 @@ public class User implements Serializable {
     }
 
     //getter for the user Array
-    public static ArrayList<User> getUsers() {
+
+    public void setUsersArray(ArrayList<User> users) {
+        this.users = users;
+    }
+
+    public static ArrayList<User> getUsersArray() {
         return users;
     }
-    
     //methods and functions below this
 
 
@@ -157,7 +160,7 @@ public class User implements Serializable {
             System.out.println("Error saving users to file: " + ex.getMessage());
         }
     }
-
+    /*
     //method to load the users array from a file, will be called from the MenuSystem class when the user selects option 1
     public static void loadUsersFromFile(String filename) {
         
@@ -173,7 +176,7 @@ public class User implements Serializable {
             System.out.println("Error loading users from file: " + ex.getMessage());
         }
 
-    }
+    }*/
 
 
     // check the user entered password against the password 
@@ -189,8 +192,9 @@ public class User implements Serializable {
         
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
-        users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "password", 3554));
+        users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "pass", 3554));
         saveUsersToFile("data/users.ser");  //initial save of the users.ser
+        System.out.println("Initial user created. Username: admin, Password: pass");
     }
 
 
