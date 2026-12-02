@@ -32,10 +32,7 @@ public class MenuSystemMethods {
     }
     
 
-    /*This is menu option 3, which displays how many years until the user can retire
-    This method uses a scanner to check if this is the users first job or not and then
-    uses their input to calculate the remaining years */
-
+    //This is menu option 3, which IS wip
 
     public static void option3(){
 
@@ -69,7 +66,7 @@ public class MenuSystemMethods {
         File newFile = new File(newFileName);
         return oldFile.renameTo(newFile);
     }
-
+    
     //method to save the users and jobs array to a file, will be called from the MenuSystem, Job or User class
     //  when the user selects option 1
     public static void saveDataToFile(String filename, ArrayList<?> modelArrayList) {   // The '?' functions as a eild card here so both the job and user class can be passes to the save function'
@@ -101,22 +98,8 @@ public class MenuSystemMethods {
         return false; // Indicate that loading failed
     }
 }
-    
-    
-    
-    /*public static void loadDataFromFile(String fileName, ArrayList<?> modelArrayList) {  // The '?' functions as a eild card here so both the job and user class can be passes to the load function'
-        try {
-            FileInputStream is = new FileInputStream(fileName);
-            ObjectInputStream in = new ObjectInputStream(is);
-            modelArrayList = (ArrayList<?>) in.readObject();
-            in.close();
-            is.close();
-        } catch (Exception ex) {
-            System.out.println("No existing " + fileName + " data found, starting with an empty list.");
-        }
-    
 
-    }*/
+
 
     public static void copyFile(File source, File destination) throws IOException {
         try (FileInputStream is = new FileInputStream(source);

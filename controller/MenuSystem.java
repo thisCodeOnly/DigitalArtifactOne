@@ -35,29 +35,12 @@ public class MenuSystem {
             } catch (IOException e) {
                 System.out.println("Error creating backup of users file.");
             }
-            //delete the old users.ser file
+            //delete the problematic users.ser file - usually serialisation error due to an older version of the program
             MenuSystemMethods.deleteFile("data/users.ser");
-            //create new users.ser file
+            //create a new users.ser file
             User.createFirstUser(); //used to create the first user
-            
 
-
-            //archive old jobs.ser to jobs.bak and recreate
         }
-
-       
-        /* do { 
-
-            for(User user: Users.getUsers){
-
-            }
-            
-        } while (true);*/
-
-        //User.createFirstUser(); //used to create the first user
-
-
-
 
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
         

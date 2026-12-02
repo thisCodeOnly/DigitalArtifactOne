@@ -2,10 +2,8 @@ package model;
 import controller.MenuSystemMethods;
 import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;  //import the Serializable util
-import java.io.IOException;
+
 
 //New job class - each job will have a job number, description, status and days to complete.  
 // The job number will be generated automatically when the user requests a new job.  
@@ -25,7 +23,7 @@ public class Job implements Serializable{
     //acceesible variables from job class
     private int _jobNumber; //job number in system - job number 
     private String _jobsDescription; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
-    private String _status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
+    private String _status; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
     private int _daysToComplete;
     private String _firstName; //first name of the person requesting the job
     private String _lastName; //last name of the person requesting the job
@@ -99,7 +97,7 @@ public class Job implements Serializable{
                 //create a new job object with the details entered by the user
                 Job newJob = new Job(newJobNum, jobDescription, "Requested", 14, firstName, lastName, jobUser); 
                 jobs.add(newJob);
-                saveJobsToFile("data/jobs.ser");  //save the jobs array to a file once details are confirmed by the user
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 loopRequest=true;
 
             }
@@ -175,7 +173,7 @@ public class Job implements Serializable{
         System.out.println("Status: " + job._status);
         System.out.println("Days to complete: " + job._daysToComplete);
     }
-
+    /*
     //method to save the jobs array to a file, will be called after changes to the jobs array 
     // or from the MenuSystem class when the user exits the program
     public static void saveJobsToFile(String fileName) {
@@ -188,7 +186,7 @@ public class Job implements Serializable{
             } catch (IOException ex) {
                 System.out.println("Error saving jobs to file: " + ex.getMessage());
             }
-    }
+    } */
     /*
     //method to load the jobs array from a file, will be called from the MenuSystem class when the program starts
     //serialization is used to save the jobs array to a file and load it back into the program when it starts again 

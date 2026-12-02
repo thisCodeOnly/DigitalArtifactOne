@@ -1,12 +1,7 @@
 package model;
 import java.util.ArrayList;  //import the ArrayList util
 import java.util.Scanner;    //import the Scanner util
-import java.io.FileOutputStream; //import the FileOutputStream util
-import java.io.ObjectOutputStream; //import the ObjectOutputStream util
 import java.io.Serializable;  //import the Serializable util
-import java.io.FileInputStream; //import the FileInputStream util
-import java.io.IOException;
-import java.io.ObjectInputStream; //import the ObjectInputStream util
 import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
 
 public class User implements Serializable {
@@ -15,13 +10,13 @@ public class User implements Serializable {
 
 
     // variables from job class
-    private int userID = 0; //user ID in system - user ID
-    private String userName = "User_name"; //user name in system - user name
-    private String firstName = "First name"; //first name of the person requesting the job
-    private String lastName = "Last name"; //last name of the person requesting the job
-    private String email = "email"; //email of the person requesting the job
-    private String password = "password"; //password of the person requesting the job
-    private int phoneExtension = 3554; //phone extension of the person requesting the job
+    private int _userID = 0; //user ID in system - user ID
+    private String _userName = "User_name"; //user name in system - user name
+    private String _firstName = "First name"; //first name of the person requesting the job
+    private String _lastName = "Last name"; //last name of the person requesting the job
+    private String _email = "email"; //email of the person requesting the job
+    private String _password = "password"; //password of the person requesting the job
+    private int _phoneExtension = 3554; //phone extension of the person requesting the job
 
     // constructor for User class - this will be used to create a new user when the user registers.
     // The user ID will be generated automatically when the user registers.  
@@ -30,29 +25,29 @@ public class User implements Serializable {
     // The user will be able to update their details when they log in.
 
     public User(int userID, String userName, String email, String firstName, String lastName, String password, int phoneExtension) {
-        this.lastName = lastName;
-        this.firstName = firstName;
-        this.userID = userID;
-        this.userName = userName;
-        this.email = email;
-        this.password = password;
-        this.phoneExtension = phoneExtension;
+        this._lastName = lastName;
+        this._firstName = firstName;
+        this._userID = userID;
+        this._userName = userName;
+        this._email = email;
+        this._password = password;
+        this._phoneExtension = phoneExtension;
     }
 
     //GETTERS AND Setters
     
     public String getFirstName(){
         
-        return firstName;
+        return _firstName;
 
     }
 
     public String getUserName(){
-        return userName;
+        return _userName;
     }
 
     public String getLastName(){
-        return  lastName;
+        return  _lastName;
     }
 
     //getter for the user Array
@@ -64,11 +59,8 @@ public class User implements Serializable {
     public static ArrayList<User> getUsersArray() {
         return users;
     }
+    
     //methods and functions below this
-
-
-
-
 
     public static void registerUser() {
         //method to collect and enter new user details into the users array, will be called from the MenuSystem class
@@ -133,9 +125,14 @@ public class User implements Serializable {
 
         } else if (confirm.equals ("n") || confirm.equals ("no")){ 
                 System.out.println("Please re-enter your details");
+                //code to re-enter details
         }
         else {
                 System.out.println("Error - please enter 'Y' or 'N'");
+
+                //ask use to cancel? or continue?
+
+
                 
         }
 
@@ -144,7 +141,7 @@ public class User implements Serializable {
     
 
     }
-
+    /*
     //method to save the users array to a file, will be called from the MenuSystem class
     //  when the user selects option 1
     public static void saveUsersToFile(String filename) {
@@ -159,6 +156,7 @@ public class User implements Serializable {
         } catch (IOException ex) {
             System.out.println("Error saving users to file: " + ex.getMessage());
         }
+    /*
     }
     /*
     //method to load the users array from a file, will be called from the MenuSystem class when the user selects option 1
@@ -182,7 +180,7 @@ public class User implements Serializable {
     // check the user entered password against the password 
     public boolean checkPassword(String pwAttempt){
         
-        return password.equals(pwAttempt);
+        return _password.equals(pwAttempt);
     }
 
 
@@ -192,8 +190,12 @@ public class User implements Serializable {
         
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
-        users.add( new User (newUserID,"admin", "i.derby@nhs.net", "Main","Admin", "pass", 3554));
-        saveUsersToFile("data/users.ser");  //initial save of the users.ser
+        users.add( new User (newUserID,"admin", "admin@foo.net", "Main","Admin", "pass", 1000));
+        users.add(new User (newUserID+1,"iderby", "iderby@bar.net", "Ian","Derby", "banana", 3554));    
+        users.add(new User (newUserID+2,"jbloggs", "jbloggs@baz.net", "Jane","Bloggs", "password2", 3556));    
+        users.add(new User (newUserID+3,"user", "user@baz.net", "Main","User", "pass", 3557));    
+        
+        MenuSystemMethods.saveDataToFile("data/users.ser", users);  //initial save of the users.ser
         System.out.println("Initial user created. Username: admin, Password: pass");
     }
 
