@@ -107,12 +107,9 @@ public class MenuSystem {
                 while(option >6 || option<1);
 
                 /*Using switch as there are a known number of options and its more efficient than if/else 
-                    
                 This next section uses the user input to carry out 1 of 6 options, 'default' should never run
                 as there's a check for a number 1-6 in the previous 'while' loop
-
                 This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
-
                 Used the Syntax from the lecture here but the IDE would prefer the switch rule
                 */
 
@@ -135,12 +132,9 @@ public class MenuSystem {
                     break;
 
                     case 6 : System.out.println("You have selected to exit the programme, goodbye");  
-                    return;  //calls the quitProgram class to run the main method and exit the programme
-                    
-                    
-                    
+                    return;  //causes to programme to exit the menu loop and end the programme
+     
                     default:System.out.println("Error");            
-                    
                     break;
                 }
 
@@ -176,7 +170,7 @@ public class MenuSystem {
         }
         else{
             System.out.println("You have not logged in successfully, the programme will now exit");
-            //goodBye=true;
+            System.exit(0);
         }
         
         

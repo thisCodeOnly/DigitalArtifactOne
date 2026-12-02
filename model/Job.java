@@ -58,7 +58,7 @@ public class Job implements Serializable{
     }
 
     public void setJobsArray(ArrayList<Job> jobs) {
-        this.jobs = jobs;
+        Job.jobs = jobs;
     }
 
     //methods and functions below this 
@@ -121,8 +121,6 @@ public class Job implements Serializable{
 
         System.out.println("Which field would you like to update?");
         
-
-
     }
 
 
@@ -152,9 +150,7 @@ public class Job implements Serializable{
                     else{
                         //continue the loop
                     }
-
-                
-
+               
                 }
             } else {
                 System.out.println("Error - please enter a valid integer for the job number");
@@ -173,35 +169,9 @@ public class Job implements Serializable{
         System.out.println("Status: " + job._status);
         System.out.println("Days to complete: " + job._daysToComplete);
     }
-    /*
-    //method to save the jobs array to a file, will be called after changes to the jobs array 
-    // or from the MenuSystem class when the user exits the program
-    public static void saveJobsToFile(String fileName) {
-        try {
-                FileOutputStream fs = new FileOutputStream("data/jobs.ser");  //creates or connects to a new file output stream to write the jobs array to a file
-                ObjectOutputStream os = new ObjectOutputStream(fs);
-                os.writeObject(jobs);
-                os.close();
 
-            } catch (IOException ex) {
-                System.out.println("Error saving jobs to file: " + ex.getMessage());
-            }
-    } */
-    /*
-    //method to load the jobs array from a file, will be called from the MenuSystem class when the program starts
-    //serialization is used to save the jobs array to a file and load it back into the program when it starts again 
-    // - if it doesn't load it may need recreated by saving new data 
-    public static void loadJobsFromFile(String fileName) {
-        try {
-            FileInputStream is = new FileInputStream(fileName);
-            ObjectInputStream in = new ObjectInputStream(is);
-            jobs = (ArrayList<Job>) in.readObject();
-            in.close();
-            is.close();
-        } catch (Exception ex) {
-            System.out.println("No existing job data found, starting with an empty job list.");
-        }
-      
-    } */
+    public static String toString(Job job) {
+        return "Job number: " + job._jobNumber + ", First name: " + job._firstName + ", Last name: " + job._lastName + ", Job description: " + job._jobsDescription + ", Status: " + job._status + ", Days to complete: " + job._daysToComplete;
+    }
 
 }
