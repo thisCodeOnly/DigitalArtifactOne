@@ -102,14 +102,17 @@ public class Job implements Serializable{
 
             }
             
-            else if (confirm.equals ("n") || confirm.equals ("no")){ 
+            else { 
                 
-                System.out.println("Please re-enter your details");
-                
-            }
-            else {
-                System.out.println("Error - please enter 'Y' or 'N'");
-                //code to re-enter details
+                System.out.println("Would you like to try again (Y/N)");
+                String exitCheck = scanner.nextLine().toLowerCase();
+                if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
+                    loopRequest = true;
+                    System.out.println("Leaving the Job Search function... ");
+                }
+                else{
+                    //loop again to re-enter the details
+                }
             }
         }while(!loopRequest); //loop while loopRequest is false
     
@@ -145,7 +148,7 @@ public class Job implements Serializable{
                     String exitCheck = scanner.nextLine().toLowerCase(); 
                     if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
                     exitLoop = true;
-                    System.out.println("Leaving the Job Seach function... ");
+                    System.out.println("Leaving the Job Search function... ");
                     }                
                     else{
                         //continue the loop
@@ -172,6 +175,14 @@ public class Job implements Serializable{
 
     public static String toString(Job job) {
         return "Job number: " + job._jobNumber + ", First name: " + job._firstName + ", Last name: " + job._lastName + ", Job description: " + job._jobsDescription + ", Status: " + job._status + ", Days to complete: " + job._daysToComplete;
+    }
+
+    public static boolean addFirstJobs() {
+        //add some initial jobs to the jobs array for testing purposes
+        jobs.add(new Job(1, "3D print face mask for patient 0", "Requested", 14, "Ian", "Derby", "iderby"));
+        jobs.add(new Job(2, "3D print of a house", "Accepted", 14, "Jane", "Bloggs", "jbloggs"));
+        jobs.add(new Job(3, "3D print of a boat", "In progress", 14, "Bob", "Johnson", "admin"));
+        return true;
     }
 
 }

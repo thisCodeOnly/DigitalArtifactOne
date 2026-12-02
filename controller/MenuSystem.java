@@ -39,7 +39,26 @@ public class MenuSystem {
             MenuSystemMethods.deleteFile("data/users.ser");
             //create a new users.ser file
             User.createFirstUser(); //used to create the first user
+            
 
+        }
+
+        //check jobs in file are readable and recreate if not - needed for new installations 
+        if(MenuSystemMethods.loadDataFromFile("data/jobs.ser", Job.getJobsArray())){     //load jobs from file and check if returns true)
+                System.out.println("Jobs found, continuing with programme");
+                
+        }
+        else{
+            //archive old jobs.ser to jobs.bak and recreate
+            try {
+                MenuSystemMethods.copyFile(new File("data/jobs.ser"), new File("data/backup/jobs.bak"));
+                System.out.println("Jobs not found, creating new jobs file");
+            } catch (IOException e) {
+                System.out.println("Error creating backup of jobs file.");
+            }
+            //delete the problematic jobs.ser file - usually serialisation error due to an older version of the program
+            MenuSystemMethods.deleteFile("data/jobs.ser");
+            Job.addFirstJobs(); //used to create the first jobs for testing purposes
         }
 
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");

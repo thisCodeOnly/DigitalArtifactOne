@@ -111,7 +111,8 @@ public class User implements Serializable {
             System.out.println("Enter user phone extension");
             int newPhoneExt = scanner.nextInt();
             scanner.nextLine(); //clear Enter if cached
-                    
+            
+            System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
             System.out.println("Are these details correct? Y/N");
             String confirm =scanner.nextLine().toLowerCase();
             if (confirm.equals ("y") || confirm.equals ("yes")) {
@@ -121,22 +122,27 @@ public class User implements Serializable {
                 confirmUserDetails = true; //set to true to exit the loop if details are correct
 
             } else if (confirm.equals ("n") || confirm.equals ("no")){ 
-                    System.out.println("Please re-enter your details");
+                    System.out.println("Please re-enter the details");
                     //code to re-enter details
             }
             else {
                     System.out.println("Error - please enter 'Y' or 'N'");
+                    System.out.println("Would you like to try again? (Y/N)");
+                    String exitCheck = scanner.nextLine().toLowerCase(); 
+                    if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
+                    confirmUserDetails = true;
+                    System.out.println("Leaving the User Registration function... ");
+                    }                
+                    else{
+                        //continue the loop
+                    }
 
                     //ask use to cancel? or continue?
-
-
                     
             }
-
-    
+   
         }while (!confirmUserDetails);
     
-
     }
 
 
