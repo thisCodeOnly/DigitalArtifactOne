@@ -95,7 +95,7 @@ public class MenuSystemMethods {
         modelArrayList.addAll(loadedList);
         return true; // Indicate that loading was successful
 
-    } catch (IOException | ClassNotFoundException ex) {
+      } catch (IOException | ClassNotFoundException ex) {
         System.err.println("Error loading " + fileName + ": " + ex.getMessage());
         return false; // Indicate that loading failed
     }
@@ -116,7 +116,7 @@ public class MenuSystemMethods {
     
 
     }*/
-
+    
     public static void copyFile(File source, File destination) throws IOException {
         try (FileInputStream is = new FileInputStream(source);
              FileOutputStream in = new FileOutputStream(destination)) {

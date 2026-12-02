@@ -25,13 +25,13 @@ public class Job implements Serializable{
     private static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
     //acceesible variables from job class
-    private int jobNumber = 0; //job number in system - job number 
-    private String jobsDescription = "New job"; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
-    private String status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
-    private int daysToComplete=0;
-    private String firstName = "First name"; //first name of the person requesting the job
-    private String lastName = "Last name"; //last name of the person requesting the job
-    private String userName = "Username "; // added this as a unique identifier as both first and last name can be duplicates
+    private int _jobNumber; //job number in system - job number 
+    private String _jobsDescription; //{{"Job 1 - 3D print of a car", "Job 2 - 3D print of a house", "Job 3 - 3D print of a boat"}, {"Description for Job 1", "Description for Job 2", "Description for Job 3"}};  
+    private String _status = "Requested" ; //one of{"Requested", "Accepted", "In progress", "Completed", "AwaitingDigitalArtifactOne collection", };
+    private int _daysToComplete;
+    private String _firstName; //first name of the person requesting the job
+    private String _lastName; //last name of the person requesting the job
+    private String _userName; // added this as a unique identifier as both first and last name can be duplicates
     //add date requested and a date completed if time
     
     
@@ -44,13 +44,13 @@ public class Job implements Serializable{
     // The days to complete will be set to 0 when the user requests a new job.  
     // The user will be able to update the status and days to complete when they check on their current print job.
     public Job(int jobNumber, String jobsDescription, String status, int daysToComplete, String firstName, String lastName, String userName) {
-        this.jobNumber = jobNumber;
-        this.jobsDescription = jobsDescription;
-        this.status = status;
-        this.daysToComplete = daysToComplete;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.userName = userName;
+        this._jobNumber = jobNumber;
+        this._jobsDescription = jobsDescription;
+        this._status = status;
+        this._daysToComplete = daysToComplete;
+        this._firstName = firstName;
+        this._lastName = lastName;
+        this._userName = userName;
         
 
 
@@ -174,12 +174,12 @@ public class Job implements Serializable{
 
 
     public static void printJobDetails(Job job) {
-        System.out.println("Job number: " + job.jobNumber);
-        System.out.println("First name: " + job.firstName);
-        System.out.println("Last name: " + job.lastName);
-        System.out.println("Job description: " + job.jobsDescription);
-        System.out.println("Status: " + job.status);
-        System.out.println("Days to complete: " + job.daysToComplete);
+        System.out.println("Job number: " + job._jobNumber);
+        System.out.println("First name: " + job._firstName);
+        System.out.println("Last name: " + job._lastName);
+        System.out.println("Job description: " + job._jobsDescription);
+        System.out.println("Status: " + job._status);
+        System.out.println("Days to complete: " + job._daysToComplete);
     }
 
     //method to save the jobs array to a file, will be called after changes to the jobs array 
@@ -195,7 +195,7 @@ public class Job implements Serializable{
                 System.out.println("Error saving jobs to file: " + ex.getMessage());
             }
     }
-
+    /*
     //method to load the jobs array from a file, will be called from the MenuSystem class when the program starts
     //serialization is used to save the jobs array to a file and load it back into the program when it starts again 
     // - if it doesn't load it may need recreated by saving new data 
@@ -210,6 +210,6 @@ public class Job implements Serializable{
             System.out.println("No existing job data found, starting with an empty job list.");
         }
       
-    }
+    } */
 
 }

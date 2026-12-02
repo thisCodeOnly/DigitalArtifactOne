@@ -23,7 +23,6 @@ public class MenuSystem {
         
 
         //check users in file are readable and recreate if not - needed for new installations 
-       
         if(MenuSystemMethods.loadDataFromFile("data/users.ser", User.getUsersArray())){     //load users from file and checkl if returns true)
                 System.out.println("Admin user found, continuing with programme");
                 
