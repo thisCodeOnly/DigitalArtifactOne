@@ -113,7 +113,7 @@ public class MenuSystem {
                         
                     }
                         option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
-                        if(option>5 ||option<1){
+                        if(option>6 ||option<1){
                             System.out.println(option +" is not a valid choice");
                         }
                         else{
@@ -121,12 +121,12 @@ public class MenuSystem {
                         }
                     
                 }
-                while(option >5 || option<1);
+                while(option >6 || option<1);
 
                 /*Using switch as there are a known number of options and its more efficient than if/else 
                     
-                This next section uses the user input to carry out 1 of 4 options, 'default' should never run
-                as there's a check for a number 1-4 in the previous 'while' loop
+                This next section uses the user input to carry out 1 of 6 options, 'default' should never run
+                as there's a check for a number 1-6 in the previous 'while' loop
 
                 This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
 
@@ -150,6 +150,11 @@ public class MenuSystem {
 
                     case 5 : User.registerUser();
                     break;
+
+                    case 6 : System.out.println("You have selected to exit the programme, goodbye");  
+                    return;  //calls the quitProgram class to run the main method and exit the programme
+                    
+                    
                     
                     default:System.out.println("Error");            
                     

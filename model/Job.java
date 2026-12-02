@@ -5,9 +5,7 @@ import java.util.Scanner;    //import the Scanner util
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;  //import the Serializable util
-import java.io.FileInputStream; //import the FileInputStream util
 import java.io.IOException;
-import java.io.ObjectInputStream; //import the ObjectInputStream util
 
 //New job class - each job will have a job number, description, status and days to complete.  
 // The job number will be generated automatically when the user requests a new job.  
@@ -65,8 +63,6 @@ public class Job implements Serializable{
         this.jobs = jobs;
     }
 
-
-
     //methods and functions below this 
     
     public static void requestJob(User loggedInUser) {
@@ -105,8 +101,6 @@ public class Job implements Serializable{
                 jobs.add(newJob);
                 saveJobsToFile("data/jobs.ser");  //save the jobs array to a file once details are confirmed by the user
                 loopRequest=true;
-                
-
 
             }
             

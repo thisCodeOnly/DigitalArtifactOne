@@ -27,6 +27,7 @@ public class MenuSystemMethods {
         System.out.println("Option 3 Update a job order");
         System.out.println("Option 4 Arrange a return of a completed print job");
         System.out.println("Option 5 Add new user");
+        System.out.println("Option 6 Exit the programme");
 
     }
     
@@ -116,7 +117,7 @@ public class MenuSystemMethods {
     
 
     }*/
-    
+
     public static void copyFile(File source, File destination) throws IOException {
         try (FileInputStream is = new FileInputStream(source);
              FileOutputStream in = new FileOutputStream(destination)) {
