@@ -12,34 +12,7 @@
             "mainClass": "PrintJobManager3D",
             "projectName": "DigitalArtifactOne_ab44a153"
         },
-        {
-            "type": "java",
-            "name": "MenuSystem",
-            "request": "launch",
-            "mainClass": "MenuSystem",
-            "projectName": "DigitalArtifactOne_ab44a153"
-        },
-        {
-            "type": "java",
-            "name": "Job",
-            "request": "launch",
-            "mainClass": "Job",
-            "projectName": "DigitalArtifactOne_ab44a153"
-        },
-        {
-            "type": "java",
-            "name": "MenuSystem",
-            "request": "launch",
-            "mainClass": "MenuSystem",
-            "projectName": "DigitalArtifactOne_a0df058"
-        },
-        {
-            "type": "java",
-            "name": "MenuSystem",
-            "request": "launch",
-            "mainClass": "MenuSystem",
-            "projectName": "DigitalArtifactOne_87786d81"
-        },
+
 
         {
             "type": "jdk",

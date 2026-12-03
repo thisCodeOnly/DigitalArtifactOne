@@ -7,13 +7,11 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Scanner;
+import model.SuperUser;
+import model.User;
 
-//package model;
-//import model.Job;
-//import model.User;
 
 /*This file contains the class and methods for each option in the menu system for the digital artifact */
-
 //this class contains the methods for each option in the menu system for the digital artifact
 
 public class MenuSystemMethods {
@@ -147,6 +145,17 @@ public class MenuSystemMethods {
             }
         } else {
             System.out.println("File does not exist: " + file.getName());
+        }
+    }
+
+    public static boolean superUserAccess(User loggedInUser) {
+        if (loggedInUser instanceof SuperUser) {
+            System.out.println("SuperUser access granted.");
+            // Add SuperUser-specific functionality here
+            return true;
+        } else {
+            System.out.println("Access denied. You do not have SuperUser privileges.");
+            return false;
         }
     }
 
