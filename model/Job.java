@@ -202,14 +202,6 @@ public class Job implements Serializable{
         return null; //return null to the calling method if the user wants to exit
     }
 
-    public static void printJobDetails(int jobNumber, String firstName, String lastName, String jobsDescription, String status, int daysToComplete) {
-        System.out.println("Job number: " + jobNumber);
-        System.out.println("First name: " + firstName);
-        System.out.println("Last name: " + lastName);
-        System.out.println("Job description: " + jobsDescription);
-        System.out.println("Status: " + status);
-        System.out.println("Days to complete: " + daysToComplete);
-    }
 
     //returns the job details as a string, used to print the job details to the console
     public String toString() {
@@ -224,13 +216,14 @@ public class Job implements Serializable{
         return true;
     }
 
+    //
     public static String updateJobStatus() {
         String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
         String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
-               
-        System.out.println("Please select the new status by entering the required number");                System.out.println(statusPrompt);
-        MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+        
+        //Call the integerMenuOption from MenuSystemMethods to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
         String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5) - 1];
+        System.out.println("The new status is: " + newStatus);
         return newStatus;
 
     }

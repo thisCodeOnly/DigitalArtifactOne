@@ -185,8 +185,7 @@ public class User implements Serializable {
         int newPhoneExt = scanner.nextInt();
         scanner.nextLine();
         new User(0, null, null, null, null, null, 0);    
-    
-        
+         
     }
 
     public String toString(){
