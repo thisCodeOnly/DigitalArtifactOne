@@ -17,7 +17,6 @@ public class MenuSystem {
         User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
         String firstUser="admin";
         
-        
         //load program data from files if they exist
         MenuSystemMethods.loadDataFromFile("data/jobs.ser", Job.getJobsArray());  //load jobs from file if it exists, otherwise create a new jobs array
         
@@ -39,7 +38,6 @@ public class MenuSystem {
             MenuSystemMethods.deleteFile("data/users.ser");
             //create a new users.ser file
             User.createFirstUser(); //used to create the first user
-            
 
         }
 
@@ -73,9 +71,7 @@ public class MenuSystem {
             String pwAttempt = scanner.nextLine();
             loginTry++; // used to allow three user / password attempts     
             
-            
             for(User user:User.getUsersArray()){  //for each loop
-              
             
                 if(user.getUserName().equals(userNameCheck) && user.checkPassword(pwAttempt)){
                     loggedIn=true;
@@ -109,9 +105,7 @@ public class MenuSystem {
                     while (MenuSystemMethods.checkTypeInteger(optionString)==false){   //runs the method checkTypeInteger to check the input is an integer, if not the user will be prompted enter a selection again until a valid integer is entered
                         System.out.println("Enter your selection");
                         MenuSystemMethods.printMenu();
-
                         optionString = scanner.nextLine(); // records user selection
-                    //scanner.nextLine();
                         
                     }
                         option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
@@ -141,7 +135,7 @@ public class MenuSystem {
                     case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
                     break;
                         
-                    case 3 : MenuSystemMethods.option3();
+                    case 3 : Job.updateJob(); //Lets the user update a job order, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then update the details of the job
                     break;
                 
                     case 4 : MenuSystemMethods.option4();
@@ -162,9 +156,7 @@ public class MenuSystem {
 
                 /*exit loop to while loop to stay in the 1-4 menu options (stay inside the outer while loop)                   
                 or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
-                //System.out.println("Do you wish to proceed? Yes/No" );
-                //String userQuit =scanner.nextLine().toLowerCase();
-
+                
                 while (!(userQuit.equals ("n") || userQuit.equals ("no") || userQuit.equals ("y") || userQuit.equals ("yes"))){
                     System.out.println("Do you wish to proceed? Yes/No" );
                     userQuit =scanner.nextLine().toLowerCase();
@@ -191,11 +183,8 @@ public class MenuSystem {
             System.out.println("You have not logged in successfully, the programme will now exit");
             System.exit(0);
         }
-        
-        
+       
     }
-        
-
          
 }
 

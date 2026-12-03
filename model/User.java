@@ -168,7 +168,7 @@ public class User implements Serializable {
         System.out.println("Initial user created. Username: admin, Password: pass");
     }
 
-
+    //not used yet - will be used to update user details when logged in
     public static void userDataEntry(){
 
         Scanner scanner =new Scanner(System.in);
@@ -187,6 +187,12 @@ public class User implements Serializable {
         new User(0, null, null, null, null, null, 0);    
     
         
+    }
+
+    public String toString(){
+        
+        return "User ID: " + _userID + ", User name: " + _userName + ", First name: " + _firstName + ", Last name: " + _lastName + ", Email: " + _email + ", Phone extension: " + _phoneExtension;
+
     }
 
 

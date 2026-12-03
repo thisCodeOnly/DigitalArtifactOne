@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Scanner;    //import the Scanner util
 import java.io.Serializable;  //import the Serializable util
 
-
 //New job class - each job will have a job number, description, status and days to complete.  
 // The job number will be generated automatically when the user requests a new job.  
 // The description will be entered by the user when they request a new job.  
@@ -14,9 +13,7 @@ import java.io.Serializable;  //import the Serializable util
 //Added the userName as a unique identifier for the user
 public class Job implements Serializable{
 
-    
     //Load jobs from file if it exists, otherwise create a new jobs array
-    
     
     private static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
@@ -29,9 +26,6 @@ public class Job implements Serializable{
     private String _lastName; //last name of the person requesting the job
     private String _userName; // added this as a unique identifier as both first and last name can be duplicates
     //add date requested and a date completed if time
-    
-    
-
     
     //constructor for job class - this will be used to create a new job when the user requests a new print job.
     //  The job number will be generated automatically when the user requests a new job.  
@@ -47,8 +41,6 @@ public class Job implements Serializable{
         this._firstName = firstName;
         this._lastName = lastName;
         this._userName = userName;
-        
-
 
     }
 
@@ -62,13 +54,10 @@ public class Job implements Serializable{
     }
 
     //methods and functions below this 
-    
+
+    //This method is used to add a new job to the jobs array, it is called from the MenuSystem class when the user selects option 1
     public static void requestJob(User loggedInUser) {
-        
-        
-        //method to collect and enter new job requests into the jobs array, will be called from the MenuSystem class
-        //  when the user selects option 1
-        
+               
         //loadJobsFromFile("jobs.ser");  //for testing - load jobs from file if it exists, otherwise create a new jobs array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         System.out.println("Entering a new job");
@@ -78,16 +67,19 @@ public class Job implements Serializable{
         String lastName = loggedInUser.getLastName(); //used to get the logged in User Last name 
         String jobUser = loggedInUser.getUserName();  // used to get the logged in User username 
 
+        //data entry loop - the user will be prompted to enter the job details, if they are not correct they can re-enter the details or cancel the add
         boolean loopRequest =false;
         do{
             System.out.println("Requesting user is " + firstName + " " + lastName);
             System.out.println("Please enter a description of the job you would like to request ");
             String jobDescription = scanner.nextLine();
+            
             System.out.println("Please check these details are correct"); 
             System.out.println("Job number: " + newJobNum);
             System.out.println("First name: " + firstName); 
             System.out.println("Last name: " + lastName);
             System.out.println("Job description: " + jobDescription);
+            
 
             System.out.println("If these details are correct please enter 'Y' to confirm or 'N' to make a change");
             String confirm =scanner.nextLine().toLowerCase();
@@ -118,16 +110,59 @@ public class Job implements Serializable{
     
     }
 
-
-
     public static void updateJob(){
 
-        System.out.println("Which field would you like to update?");
-        
+        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+        Job jobToUpdate = findJob(); //call the findJob method to find the job the user wants to update
+        String prompt = "Which detail would you like to update? (1) Job description, (2) Status, (3) Days to complete, (4) All";
+
+        int option = MenuSystemMethods.integerMenuOption(prompt, 1, 4);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+
+        switch(option){
+            //Case 1 update job description
+            case 1 :
+                System.out.println("Please enter the new job description");
+                String newJobDescription = scanner.nextLine();
+                jobToUpdate._jobsDescription = newJobDescription;
+                break;
+
+            //Case 2 update status
+                case 2: String newStatus =updateJobStatus();  //calls the updateJobStatus method to update the status of the job
+                jobToUpdate._status = newStatus; //sets the new status to the job object
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                break;
+
+                // Additional code for handling status selection would go here
+
+            case  3: //update days to complete
+                System.out.println("Please enter the new days to complete");
+                int newDaysToComplete = scanner.nextInt();
+                jobToUpdate._daysToComplete = newDaysToComplete;
+                break;
+
+            case 4: //update all details
+                System.out.println("Please enter the new job description");
+                newJobDescription = scanner.nextLine();
+                jobToUpdate._jobsDescription = newJobDescription;
+
+                newStatus =updateJobStatus();  //calls the updateJobStatus method to update the status of the job
+                jobToUpdate._status = newStatus; //sets the new status to the job object
+
+                System.out.println("Please enter the new days to complete");
+                newDaysToComplete = scanner.nextInt();
+                jobToUpdate._daysToComplete = newDaysToComplete;
+
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                break;
+
+        }
+
     }
 
-
-    public static void findJob(){
+    //Job search method - this will be used to find a job in the jobs array when the user wants to check on their current print job or update a job order.
+    //this method will be called from the MenuSystem class when the user selects option 2 or 3
+    //this method is called from the updateJob method to find the job the user wants to update
+    public static Job findJob(){
 
         boolean exitLoop = false;  //flag to exit the loop if the user enters a valid job number
 
@@ -140,8 +175,9 @@ public class Job implements Serializable{
                 int jobNum = Integer.parseInt(jobNumString);
                 if (jobNum > 0 && jobNum <= jobs.size()) {
                     Job job = jobs.get(jobNum - 1); //get the job object from the jobs array
-                    printJobDetails(job); //call the printJobDetails method to print the job details to the console
+                    System.out.println(job); //use the toString method to print the job details to the console
                     exitLoop = true;
+                    return job; //return the job object to the calling method
                 } else {
                     System.out.println("Error - job number not found");
                     System.out.println("Would you like to try again? (Y/N)");
@@ -149,9 +185,10 @@ public class Job implements Serializable{
                     if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
                     exitLoop = true;
                     System.out.println("Leaving the Job Search function... ");
+                    
                     }                
                     else{
-                        //continue the loop
+                        //continue the loop 
                     }
                
                 }
@@ -160,29 +197,43 @@ public class Job implements Serializable{
                 
             }
         }
+        
         while(!exitLoop);  //loop until the user enters a valid job number
+        return null; //return null to the calling method if the user wants to exit
     }
 
-
-    public static void printJobDetails(Job job) {
-        System.out.println("Job number: " + job._jobNumber);
-        System.out.println("First name: " + job._firstName);
-        System.out.println("Last name: " + job._lastName);
-        System.out.println("Job description: " + job._jobsDescription);
-        System.out.println("Status: " + job._status);
-        System.out.println("Days to complete: " + job._daysToComplete);
+    public static void printJobDetails(int jobNumber, String firstName, String lastName, String jobsDescription, String status, int daysToComplete) {
+        System.out.println("Job number: " + jobNumber);
+        System.out.println("First name: " + firstName);
+        System.out.println("Last name: " + lastName);
+        System.out.println("Job description: " + jobsDescription);
+        System.out.println("Status: " + status);
+        System.out.println("Days to complete: " + daysToComplete);
     }
 
-    public static String toString(Job job) {
-        return "Job number: " + job._jobNumber + ", First name: " + job._firstName + ", Last name: " + job._lastName + ", Job description: " + job._jobsDescription + ", Status: " + job._status + ", Days to complete: " + job._daysToComplete;
+    //returns the job details as a string, used to print the job details to the console
+    public String toString() {
+        return "Job number: " + _jobNumber + ", First name: " + _firstName + ", Last name: " + _lastName + ", Job description: " + _jobsDescription + ", Status: " + _status + ", Days to complete: " + _daysToComplete;
     }
 
     public static boolean addFirstJobs() {
         //add some initial jobs to the jobs array for testing purposes
         jobs.add(new Job(1, "3D print face mask for patient 0", "Requested", 14, "Ian", "Derby", "iderby"));
         jobs.add(new Job(2, "3D print of a house", "Accepted", 14, "Jane", "Bloggs", "jbloggs"));
-        jobs.add(new Job(3, "3D print of a boat", "In progress", 14, "Bob", "Johnson", "admin"));
+        jobs.add(new Job(3, "3D print throat model from CT slices for patient Y", "In progress", 14, "Bob", "Johnson", "admin"));
         return true;
     }
+
+    public static String updateJobStatus() {
+        String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
+        String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
+               
+        System.out.println("Please select the new status by entering the required number");                System.out.println(statusPrompt);
+        MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+        String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5) - 1];
+        return newStatus;
+
+    }
+
 
 }

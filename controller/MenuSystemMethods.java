@@ -6,13 +6,13 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 //package model;
 //import model.Job;
 //import model.User;
 
 /*This file contains the class and methods for each option in the menu system for the digital artifact */
-
 
 //this class contains the methods for each option in the menu system for the digital artifact
 
@@ -32,16 +32,6 @@ public class MenuSystemMethods {
     }
     
 
-    //This is menu option 3, which IS wip
-
-    public static void option3(){
-
-       /*  Scanner scanner = new Scanner(System.in);  */ 
-  
-
-        System.out.println("test");
-        
-    }
     /*This is menu option 4, which displays a motivational message personalised on the number of years the user has been at 
     the company this could be randomised if the greeting should change each time */
     public static void option4(){
@@ -58,6 +48,41 @@ public class MenuSystemMethods {
         } catch (NumberFormatException e) {
             return false; // Input is not a valid integer
         }
+    }
+
+    //used to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+    public static int integerMenuOption(String prompt, int min, int max) {
+        Scanner scanner = new Scanner(System.in);
+        int option = 0;
+        boolean validInput = false;
+
+        while (!validInput) {
+            System.out.println(prompt);
+            String input = scanner.nextLine();
+
+            if (MenuSystemMethods.checkTypeInteger(input)) {
+                option = Integer.parseInt(input);
+                if (option >= min && option <= max) {
+                    validInput = true;
+                } else {
+                    System.out.println("Error - Select enter a number between " + min + " and " + max);
+                }
+            } else {
+                System.out.println("Error - please enter a valid integer");
+                System.out.println("Would you like to try again? (Y/N)");
+                String exitCheck = scanner.nextLine().toLowerCase(); 
+                if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
+                    validInput = true;
+                    System.out.println("Leaving the selected option... ");
+                }                
+                else{
+                    //continue the loop
+                }
+            }
+        }
+        System.out.println(option);
+        return option;
+        
     }
 
     //rename file method, used to rename the users.ser file as a backup if the admin user isn't found at the start of the program, this will be called from the MenuSystem class
@@ -99,8 +124,7 @@ public class MenuSystemMethods {
     }
 }
 
-
-
+    //method to copy a file, will be called from the MenuSystem class if the users.ser or jobs.ser file is not readable and needs to be recreated
     public static void copyFile(File source, File destination) throws IOException {
         try (FileInputStream is = new FileInputStream(source);
              FileOutputStream in = new FileOutputStream(destination)) {
@@ -112,6 +136,7 @@ public class MenuSystemMethods {
         }
     }
 
+    //used to delete a file, will be called from the MenuSystem class if the users.ser or jobs.ser file is not readable and needs to be recreated
     public static void deleteFile(String fileName) {
         File file = new File(fileName);
         if (file.exists()) {
@@ -124,9 +149,5 @@ public class MenuSystemMethods {
             System.out.println("File does not exist: " + file.getName());
         }
     }
-
-
-    
-
 
 }
