@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;
 import model.Job;    //import the Scanner util
+import model.JobReturn;
 import model.User;
 
 public class MenuSystem {
@@ -138,7 +139,7 @@ public class MenuSystem {
                     case 3 : Job.updateJob(); //Lets the user update a job order, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then update the details of the job
                     break;
                 
-                    case 4 : MenuSystemMethods.option4();
+                    case 4 : JobReturn.returnManager(); //Lets the user arrange a return of a completed print job, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then arrange a return of the job
                     break;
 
                     case 5 : User.registerUser();

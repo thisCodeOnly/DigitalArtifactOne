@@ -1,5 +1,7 @@
 package model;
+import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
 import java.io.Serializable;
+import java.util.Scanner;
 
 public class JobReturn extends Job implements Serializable {
     
@@ -19,7 +21,7 @@ public class JobReturn extends Job implements Serializable {
         return _returnCode;
     }
 
-    public void setReturnCode(int returnCode) {
+    public  void setReturnCode(int returnCode) {
         this._returnCode = returnCode;
     }
 
@@ -27,22 +29,72 @@ public class JobReturn extends Job implements Serializable {
         return _returnMessage;
     }
 
-    public void setReturnMessage(String returnMessage) {
+    public  void setReturnMessage(String returnMessage) {
         this._returnMessage = returnMessage;
     }
 
     public String toString() {
-        return super.toString() + ", Return Code: " + _returnCode + ", Return Message: " + _returnMessage;
+        return  super.toString() + " Return Code: " + _returnCode + ", Return Message: " + _returnMessage;
     }
 
-    
+    public static void returnManager() {
+        JobReturn jobReturn = new JobReturn(0, "", "", 0, "", "", "", 0, "");
+        jobReturn.returnJob();
+    }
+
 
     //Methods and functions for the JobReturn class can be added here, if needed.
 
-public void returnJob() {
-    
-        Job returnJob = findJob();
-        System.out.println(returnJob);
+    public void returnJob() {
+        
+        Scanner scanner = new Scanner(System.in);
+        
+        Job selectedJob = findJob();
+        if (selectedJob == null) {
+            System.out.println("Job not found.");
+            return;
+        }else if(selectedJob instanceof JobReturn) {
+            System.out.println("Job return in process, please leave at collection point.");
+            return;
+        }
+
+        
+        JobReturn jobReturn = new JobReturn(selectedJob.getJobNumber(), selectedJob.getJobsDescription(), selectedJob.getStatus(), selectedJob.getDaysToComplete(), selectedJob.getFirstName(), selectedJob.getLastName(), selectedJob.getUserName(), 0, "");
+                
+        boolean exitLoop = false;
+         
+        //autogenerate a return code - may add a a unique check if i have time
+        int jobReturnCount=0;
+
+        //automatically generate a unique RMA integer
+        for (Job job : Job.getJobsArray()){
+
+            if(selectedJob instanceof JobReturn){
+                //find total number of jobReturns and add 1 to generate a new RMA code
+                jobReturnCount++;
+            
+            }else{
+                //continue
+            }
+
+
+
+        }
+
+        int returnCode = (jobReturnCount + 1) ;
+
+        System.out.println("Please enter the return message for the job: ");
+        String returnMessage = scanner.nextLine();  
+        jobReturn.setReturnCode(returnCode); //call the setReturnCode method on the created jobReturn object
+        jobReturn.setReturnMessage(returnMessage);    // update the return message on jobReturn
+        
+        //update the jobs Arraylist with the added details 
+        int index = Job.getJobsArray().indexOf(selectedJob);
+        Job.getJobsArray().set(index, jobReturn);
+        //save changes to data file
+        MenuSystemMethods.saveDataToFile("data/jobs.ser", Job.getJobsArray());
+
+        System.out.println(jobReturn);
 
 
     }
