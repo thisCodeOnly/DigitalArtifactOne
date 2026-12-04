@@ -49,6 +49,7 @@ public class JobReturn extends Job implements Serializable {
         
         Scanner scanner = new Scanner(System.in);
         
+        //find job and check if it needs to be added to the child Class jobReturn
         Job selectedJob = findJob();
         if (selectedJob == null) {
             System.out.println("Job not found.");
@@ -57,11 +58,8 @@ public class JobReturn extends Job implements Serializable {
             System.out.println("Job return in process, please leave at collection point.");
             return;
         }
-
         
         JobReturn jobReturn = new JobReturn(selectedJob.getJobNumber(), selectedJob.getJobsDescription(), selectedJob.getStatus(), selectedJob.getDaysToComplete(), selectedJob.getFirstName(), selectedJob.getLastName(), selectedJob.getUserName(), 0, "");
-                
-        boolean exitLoop = false;
          
         //autogenerate a return code - may add a a unique check if i have time
         int jobReturnCount=0;
