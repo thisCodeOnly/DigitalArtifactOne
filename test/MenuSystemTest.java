@@ -1,25 +1,56 @@
+package test;
+import model.Job;
+import controller.MenuSystemMethods;
+
+
 public class MenuSystemTest{
 
     static int passed =0;
     static int failed =0;
 
-    public static void check(String testDescription, int actual, int expected){
+    public static void check(String testDescription, boolean actual){
 
-        if(expected==actual){    // can use true here is values set in the code too 
+        if(actual==true){    // can use true here is values set in the code too 
 
             System.out.println(testDescription + " passed" );
             passed++;
         
         } else{
-            System.out.println(testDescription + " failed: expect " + expected + " but got " + actual );
+            System.out.println(testDescription + " method returns " + actual );
 
         }
 
 
     }
        
+
+    //check that data  can be saved to file
+    public static void testSaveDataFromFile(){
+
+        boolean result = MenuSystemMethods.saveDataToFile("test/jobs.ser", Job.getJobsArray());
+        check("Save data to file", result);
+
+    }
+    
+    
+    //check that data can be loaded
+    public static void testLoadDataFromFile(){
+
+        boolean result = MenuSystemMethods.loadDataFromFile("test/jobs.ser", Job.getJobsArray());
+        check("Able to Load Data from file: ", result);
+
+    }
+
        
-       
+    public static void main(String[] args) {
+        
+        testSaveDataFromFile();
+        testLoadDataFromFile();
+
+        System.out.println(passed);
+        System.out.println(failed);
+
+    }
        
        
        

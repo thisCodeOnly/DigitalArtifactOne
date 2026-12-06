@@ -4,7 +4,13 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
+        {
+            "type": "java",
+            "name": "MenuSystemTest",
+            "request": "launch",
+            "mainClass": "test.MenuSystemTest",
+            "projectName": "DigitalArtifactOne_ab44a153"
+        },
         {
             "type": "java",
             "name": "PrintJobManager3D",
@@ -12,12 +18,11 @@
             "mainClass": "PrintJobManager3D",
             "projectName": "DigitalArtifactOne_ab44a153"
         },
-
-
         {
             "type": "jdk",
             "request": "launch",
             "name": "Launch Java App"
         }
+        
     ]
 }

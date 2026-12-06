@@ -92,7 +92,7 @@ public class MenuSystemMethods {
     
     //method to save the users and jobs array to a file, will be called from the MenuSystem, Job or User class
     //  when the user selects option 1
-    public static void saveDataToFile(String filename, ArrayList<?> modelArrayList) {   // The '?' functions as a eild card here so both the job and user class can be passes to the save function'
+    public static boolean saveDataToFile(String filename, ArrayList<?> modelArrayList) {   // The '?' functions as a eild card here so both the job and user class can be passes to the save function'
                 
         try {
             FileOutputStream fileOut = new FileOutputStream(filename);
@@ -101,8 +101,10 @@ public class MenuSystemMethods {
             out.close();
             fileOut.close();
             System.out.println("Serialized data is saved in " + filename);
+            return true;
         } catch (IOException ex) {
             System.out.println("Error saving users to file: " + ex.getMessage());
+            return false;
         }
     }
 

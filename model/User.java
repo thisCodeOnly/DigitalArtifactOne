@@ -168,25 +168,6 @@ public class User implements Serializable {
         System.out.println("Initial user created. Username: admin, Password: pass");
     }
 
-    //not used yet - will be used to update user details when logged in
-    public static void userDataEntry(){
-
-        Scanner scanner =new Scanner(System.in);
-        
-        System.out.println("Enter user email");
-        String newEmail = scanner.nextLine();
-        System.out.println("Enter user first name");
-        String newUserFirstName = scanner.nextLine();
-        System.out.println("Enter user last name");
-        String newUserLastName = scanner.nextLine();
-        System.out.println("Enter new password for user");
-        String newPassword = scanner.nextLine();
-        System.out.println("Enter user phone extension");
-        int newPhoneExt = scanner.nextInt();
-        scanner.nextLine();
-        new User(0, null, null, null, null, null, 0);    
-         
-    }
 
     public String toString(){
         
