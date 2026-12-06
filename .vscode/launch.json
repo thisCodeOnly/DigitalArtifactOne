@@ -9,6 +9,13 @@
             "name": "MenuSystemTest",
             "request": "launch",
             "mainClass": "test.MenuSystemTest",
+            "projectName": "DigitalArtifactOne_53bb25c"
+        },
+        {
+            "type": "java",
+            "name": "MenuSystemTest",
+            "request": "launch",
+            "mainClass": "test.MenuSystemTest",
             "projectName": "DigitalArtifactOne_ab44a153"
         },
         {
@@ -23,6 +30,5 @@
             "request": "launch",
             "name": "Launch Java App"
         }
-        
     ]
 }
