@@ -77,6 +77,8 @@ public class MenuSystemTest{
                     "c\ny\n2\n".getBytes(StandardCharsets.UTF_8)));
             int retriedChoice = MenuSystemMethods.integerMenuOption("test retry ", 1, 3);
             check("Integer menu retries after invalid input", retriedChoice == 2);
+
+            
         } finally {
             System.setIn(originalInput);
         }
