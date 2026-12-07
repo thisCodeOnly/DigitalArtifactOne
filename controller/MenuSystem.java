@@ -61,6 +61,7 @@ public class MenuSystem {
         }
 
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");
+        System.out.println("Default user credentials admin / pass "); //for testing only would delete this for main
         
         // Menu system options - the user will be prompted to select one of the four options below, the relevant method will be called to carry out the option selected
         //MenuSystemMethods.printMenu();
