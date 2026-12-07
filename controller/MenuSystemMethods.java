@@ -17,7 +17,7 @@ import model.User;
 public class MenuSystemMethods {
     
     //This method prints the menu options to the console
-    public static void printMenu(){
+    public static boolean printMenu(){
 
         System.out.println("There are six available options...");
         System.out.println("Option 1 Request a new print job");
@@ -26,17 +26,10 @@ public class MenuSystemMethods {
         System.out.println("Option 4 Arrange a return of a completed print job");
         System.out.println("Option 5 Add new user");
         System.out.println("Option 6 Exit the programme");
+        return true;
 
     }
     
-
-    /*This is menu option 4, which displays a motivational message personalised on the number of years the user has been at 
-    the company this could be randomised if the greeting should change each time */
-    public static void option4(){
-
-        System.out.println("test");
-    }
-
 
     // Used to catch char or string entry when integer is required
     public static boolean checkTypeInteger(String optionString) {

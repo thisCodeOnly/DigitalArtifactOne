@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PrintJobManager3D",
+            "request": "launch",
+            "mainClass": "PrintJobManager3D",
+            "projectName": "DigitalArtifactOne_53bb25c"
+        },
+        {
+            "type": "java",
             "name": "MenuSystemTest",
             "request": "launch",
             "mainClass": "test.MenuSystemTest",
