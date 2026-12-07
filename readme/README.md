@@ -16,7 +16,8 @@ Implement find all jobs for logged in user
 
 
 
-
+Problems: 
+If users or jobs aren't readable or produce an error the programme should handle this, but if not, delete the files in the data folder and they will be recreated on next log in. Serialised data used to improve reliability
 
 
 
