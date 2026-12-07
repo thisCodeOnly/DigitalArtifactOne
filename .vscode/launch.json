@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "MenuSystemTest",
+            "request": "launch",
+            "mainClass": "test.testcontroller.MenuSystemTest",
+            "projectName": "DigitalArtifactOne_5202701e"
+        },
+        {
+            "type": "java",
+            "name": "MenuSystemTest",
+            "request": "launch",
+            "mainClass": "test.controller.MenuSystemTest",
+            "projectName": "DigitalArtifactOne_5202701e"
+        },
+        {
+            "type": "java",
             "name": "PrintJobManager3D",
             "request": "launch",
             "mainClass": "PrintJobManager3D",

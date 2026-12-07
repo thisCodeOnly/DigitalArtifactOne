@@ -1,5 +1,8 @@
-package test;
+package test.testcontroller;
 import controller.MenuSystemMethods;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import model.Job;
 
 
@@ -17,7 +20,7 @@ public class MenuSystemTest{
         
         } else{
             System.out.println(testDescription + " method returns " + actual );
-
+            failed++;
         }
 
 
@@ -60,11 +63,30 @@ public class MenuSystemTest{
         
     }
        
+    //check inetgerMenuOption
+    public static void testIntegerMenuOption(){
+
+        InputStream originalInput = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    "1\n".getBytes(StandardCharsets.UTF_8)));
+            int validChoice = MenuSystemMethods.integerMenuOption("test 1 ", 1, 3);
+            check("Integer menu accepts a valid choice", validChoice == 1);
+
+            System.setIn(new ByteArrayInputStream(
+                    "c\ny\n2\n".getBytes(StandardCharsets.UTF_8)));
+            int retriedChoice = MenuSystemMethods.integerMenuOption("test retry ", 1, 3);
+            check("Integer menu retries after invalid input", retriedChoice == 2);
+        } finally {
+            System.setIn(originalInput);
+        }
+
+    }
 
     //check that data  can be saved to file
     public static void testSaveDataFromFile(){
 
-        boolean result = MenuSystemMethods.saveDataToFile("test/jobs.ser", Job.getJobsArray());
+        boolean result = MenuSystemMethods.saveDataToFile("test/testdata/jobs.ser", Job.getJobsArray());
         check("Save data to file", result);
 
     }
@@ -73,7 +95,7 @@ public class MenuSystemTest{
     //check that data can be loaded
     public static void testLoadDataFromFile(){
 
-        boolean result = MenuSystemMethods.loadDataFromFile("test/jobs.ser", Job.getJobsArray());
+        boolean result = MenuSystemMethods.loadDataFromFile("test/testdata/jobs.ser", Job.getJobsArray());
         check("Able to Load Data from file: ", result);
 
     }
@@ -83,6 +105,7 @@ public class MenuSystemTest{
         
         testPrintMenu();
         testCheckTypeInteger();
+        testIntegerMenuOption();
         testSaveDataFromFile();
         testLoadDataFromFile();
 

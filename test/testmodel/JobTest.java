@@ -1,4 +1,4 @@
-package test;
+package test.testmodel;
 
 public class JobTest{
 
