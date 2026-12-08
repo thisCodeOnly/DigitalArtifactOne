@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import model.Job;
+import model.SuperUser;
+import model.User;
 
 
 public class MenuSystemTest{
@@ -179,10 +181,26 @@ public class MenuSystemTest{
         
         boolean result = MenuSystemMethods.copyFile(new File("test/testdata/backup/jobs.bak"), new File("test/testdata/backup/jobs.bak2"));
         check("File copy method test: ", result);
-
+        if (result){
+            MenuSystemMethods.deleteFile("test/testdata/backup/jobs.bak2");
+        }else{
+            System.out.println("File cleanup error");
+        }
 
     }
-    
+
+    public static void testSuperUserAccess(){
+
+        // pass a super user to the method
+        SuperUser testAdmin = new SuperUser (100, "testAdmin", "testAdmin@example.com", "testAdmin", "testUser", "pass", 123);
+        boolean test1 = MenuSystemMethods.superUserAccess(testAdmin);
+        check("SuperUser access granted check: ", test1);
+        
+        //pass a regulr user to the method
+       User testUser = new User( 101, "testUser", "test@email.com", "first", "Last", "blank", 1234);
+       boolean test2 = !MenuSystemMethods.superUserAccess(testUser);
+       check("SuperUser access denied check: ", test2);
+    }
        
     public static void main(String[] args) {
         
@@ -193,9 +211,20 @@ public class MenuSystemTest{
         testLoadDataFromFile();
         testDeleteFile();
         testRenameSerFile();
+        testCopyFile();
+        testSuperUserAccess();
 
-        System.out.println("Number of passed tests: " + passed);
-        System.out.println("Number of failed tests: " + failed);
+        
+        if ((passed+failed) == 18){
+            System.out.println("All test ran successfully");
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+        }else{
+            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+
+        }
 
     }
        
