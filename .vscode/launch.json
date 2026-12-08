@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "UserTest",
+            "request": "launch",
+            "mainClass": "test.testmodel.UserTest",
+            "projectName": "DigitalArtifactOne_53bb25c"
+        },
+        {
+            "type": "java",
             "name": "MenuSystemTest",
             "request": "launch",
             "mainClass": "test.testcontroller.MenuSystemTest",

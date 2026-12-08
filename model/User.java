@@ -60,8 +60,8 @@ public class User implements Serializable {
     }
     
     //methods and functions below this
-
-    public static void registerUser() {
+    
+    public static boolean registerUser(String fileName) {
         //method to collect and enter new user details into the users array, will be called from the MenuSystem class
         //  when the user selects option 1
         
@@ -118,8 +118,9 @@ public class User implements Serializable {
             if (confirm.equals ("y") || confirm.equals ("yes")) {
             
                 users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
-                MenuSystemMethods.saveDataToFile("data/users.ser", users);  //save the users array to a file once details are confirmed by the user
+                MenuSystemMethods.saveDataToFile(fileName, users);  //save the users array to a file once details are confirmed by the user
                 confirmUserDetails = true; //set to true to exit the loop if details are correct
+                
 
             } else if (confirm.equals ("n") || confirm.equals ("no")){ 
                     System.out.println("Please re-enter the details");
@@ -132,6 +133,7 @@ public class User implements Serializable {
                     if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
                     confirmUserDetails = true;
                     System.out.println("Leaving the User Registration function... ");
+                    return false;
                     }                
                     else{
                         //continue the loop
@@ -142,6 +144,7 @@ public class User implements Serializable {
             }
    
         }while (!confirmUserDetails);
+        return true;
     
     }
 

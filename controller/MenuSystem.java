@@ -142,7 +142,7 @@ public class MenuSystem {
                     case 4 : JobReturn.returnManager(); //Lets the user arrange a return of a completed print job, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then arrange a return of the job
                     break;
 
-                    case 5 : User.registerUser();
+                    case 5 : User.registerUser ("data/users.ser");
                     break;
 
                     case 6 : System.out.println("You have selected to exit the programme, goodbye");  
