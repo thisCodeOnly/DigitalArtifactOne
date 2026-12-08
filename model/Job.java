@@ -267,7 +267,10 @@ public class Job implements Serializable{
         jobs.add(new Job(1, "3D print face mask for patient 0", "Requested", 14, "Ian", "Derby", "iderby"));
         jobs.add(new Job(2, "3D print of a house", "Accepted", 14, "Jane", "Bloggs", "jbloggs"));
         jobs.add(new Job(3, "3D print throat model from CT slices for patient Y", "In progress", 14, "Bob", "Johnson", "admin"));
+        MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);
+        System.out.println("First jobs have now been loaded and saved ");
         return true;
+
     }
 
 

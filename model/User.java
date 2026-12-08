@@ -157,7 +157,7 @@ public class User implements Serializable {
     //delete users.ser and uncomment the call for this method from the Main Menu code (ln15) to re-initialise the users for the programme
     public static void createFirstUser() {
         
-        System.out.println("Registering a new user");
+        System.out.println("Registering new users ");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         users.add( new User (newUserID,"admin", "admin@foo.net", "Main","Admin", "pass", 1000));
         users.add(new User (newUserID+1,"iderby", "iderby@bar.net", "Ian","Derby", "banana", 3554));    
@@ -165,6 +165,7 @@ public class User implements Serializable {
         users.add(new User (newUserID+3,"user", "user@baz.net", "Main","User", "pass", 3557));    
         
         MenuSystemMethods.saveDataToFile("data/users.ser", users);  //initial save of the users.ser
+        System.out.println("Users have now been loaded and saved ");
         System.out.println("Initial user created. Username: admin, Password: pass");
     }
 
