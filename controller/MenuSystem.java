@@ -1,6 +1,5 @@
 package controller;
 import java.io.File;
-import java.io.IOException;
 import java.util.Scanner;
 import model.Job;    //import the Scanner util
 import model.JobReturn;
@@ -29,12 +28,14 @@ public class MenuSystem {
         }
         else{
             //archive old users.ser to users.bak and recreate
-            try {
-                MenuSystemMethods.copyFile(new File("data/users.ser"), new File("data/backup/users.bak"));
-                System.out.println("Admin user not found, creating new admin user");
-            } catch (IOException e) {
-                System.out.println("Error creating backup of users file.");
-            }
+            
+                boolean copied = MenuSystemMethods.copyFile(new File("data/users.ser"), new File("data/backup/users.bak"));
+                if (copied){
+                    System.out.println("Admin user not found, creating new admin user");
+                    
+                } else{
+                    System.out.println("Error creating backup of users file.");
+                }
             //delete the problematic users.ser file - usually serialisation error due to an older version of the program
             MenuSystemMethods.deleteFile("data/users.ser");
             //create a new users.ser file
@@ -49,12 +50,14 @@ public class MenuSystem {
         }
         else{
             //archive old jobs.ser to jobs.bak and recreate
-            try {
-                MenuSystemMethods.copyFile(new File("data/jobs.ser"), new File("data/backup/jobs.bak"));
-                System.out.println("Jobs not found, creating new jobs file");
-            } catch (IOException e) {
-                System.out.println("Error creating backup of jobs file.");
-            }
+                
+                boolean copied = MenuSystemMethods.copyFile(new File("data/jobs.ser"), new File("data/backup/jobs.bak"));
+                
+                if (copied){
+                    System.out.println("Jobs not found, creating new jobs file");
+                }else{
+                    System.out.println("Error creating backup of jobs file.");
+                }
             //delete the problematic jobs.ser file - usually serialisation error due to an older version of the program
             MenuSystemMethods.deleteFile("data/jobs.ser");
             Job.addFirstJobs(); //used to create the first jobs for testing purposes

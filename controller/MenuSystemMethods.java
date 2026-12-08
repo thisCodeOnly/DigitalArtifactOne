@@ -31,7 +31,9 @@ public class MenuSystemMethods {
     }
     
 
-    // Used to catch char or string entry when integer is required
+    // Used to catch char or string entry when integer is required - allows String, char and int inputs 
+    //the calling function then casts the integer values as int - i wouldn't do this this way in future 
+    // as the are better way to handle input erros with try and catch - 
     public static boolean checkTypeInteger(String optionString) {
         try {
             Integer.parseInt(optionString);
@@ -41,7 +43,8 @@ public class MenuSystemMethods {
         }
     }
 
-    //used to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+    //used to get a valid integer from the user for menu options, will keep prompting the user 
+    // until a valid integer is entered, or the user cancels the operation
     public static int integerMenuOption(String prompt, int min, int max) {
         Scanner scanner = new Scanner(System.in);
         int option = 0;
@@ -57,18 +60,25 @@ public class MenuSystemMethods {
                     validInput = true;
                 } else {
                     System.out.println("Error - Select enter a number between " + min + " and " + max);
+
                 }
             } else {
-                System.out.println("Error - please enter a valid integer");
+                System.out.println("Error - please enter a valid number selection");
                 System.out.println("Would you like to try again? (Y/N)");
                 String exitCheck = scanner.nextLine().toLowerCase(); 
-                if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
+                if(exitCheck.equalsIgnoreCase ("n") || exitCheck.equalsIgnoreCase ("no")) {
                     validInput = true;
                     System.out.println("Leaving the selected option... ");
                 }                
-                else{
-                    //continue the loop
+                else if(exitCheck.equalsIgnoreCase("y") || exitCheck.equalsIgnoreCase ("yes")){
+
+                    System.out.println("Please try again");//continue the loop
+
+                }else{
+                    System.out.println("Input error: No exit selected");
+                    //contine with error
                 }
+
             }
         }
         System.out.println(option);
@@ -76,12 +86,6 @@ public class MenuSystemMethods {
         
     }
 
-    //rename file method, used to rename the users.ser file as a backup if the admin user isn't found at the start of the program, this will be called from the MenuSystem class
-    public static boolean renameSerFile(String oldFileName, String newFileName) {
-        File oldFile = new File(oldFileName);
-        File newFile = new File(newFileName);
-        return oldFile.renameTo(newFile);
-    }
     
     //method to save the users and jobs array to a file, will be called from the MenuSystem, Job or User class
     //  when the user selects option 1
@@ -101,48 +105,69 @@ public class MenuSystemMethods {
         }
     }
 
+
+
     //method to load the users and jobs array from a file, will be called from the MenuSystem class
     // first reads the file then uses the  when the user selects option 1
     public static <T> boolean loadDataFromFile(String fileName, ArrayList<T> modelArrayList) {
-    try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName))) {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName))) {
 
-        ArrayList<T> loadedList = (ArrayList<T>) in.readObject();
-        modelArrayList.clear();
-        modelArrayList.addAll(loadedList);
-        return true; // Indicate that loading was successful
+            ArrayList<T> loadedList = (ArrayList<T>) in.readObject();
+            modelArrayList.clear();
+            modelArrayList.addAll(loadedList);
+            return true; // Indicate that loading was successful
 
-      } catch (IOException | ClassNotFoundException ex) {
-        System.err.println("Error loading " + fileName + ": " + ex.getMessage());
-        return false; // Indicate that loading failed
-    }
-}
-
-    //method to copy a file, will be called from the MenuSystem class if the users.ser or jobs.ser file is not readable and needs to be recreated
-    public static void copyFile(File source, File destination) throws IOException {
-        try (FileInputStream is = new FileInputStream(source);
-             FileOutputStream in = new FileOutputStream(destination)) {
-            byte[] buffer = new byte[1024];
-            int length;
-            while ((length = is.read(buffer)) > 0) {
-                in.write(buffer, 0, length);
-            }
+        } catch (IOException | ClassNotFoundException ex) {
+            System.err.println("Error loading " + fileName + ": " + ex.getMessage());
+            return false; // Indicate that loading failed
         }
     }
+    
 
     //used to delete a file, will be called from the MenuSystem class if the users.ser or jobs.ser file is not readable and needs to be recreated
-    public static void deleteFile(String fileName) {
+    public static boolean deleteFile(String fileName) {
         File file = new File(fileName);
         if (file.exists()) {
             if (file.delete()) {
                 System.out.println("Deleted the file: " + file.getName());
+                return true;
             } else {
                 System.out.println("Failed to delete the file: " + file.getName());
+                return false;
             }
         } else {
             System.out.println("File does not exist: " + file.getName());
+            return false;
         }
     }
 
+
+        //Method no longer used as the copyFile method does this 
+        // rename file method, used to move and rename the users.ser file as a backup if the admin user isn't found at the start of the program, this will be called from the MenuSystem class
+       public static boolean renameSerFile(String oldFileName, String newFileName) {
+        
+            File oldFile = new File(oldFileName);
+            File newFile = new File(newFileName);
+            return oldFile.renameTo(newFile);
+    } 
+
+
+    //method to copy a file, will be called from the MenuSystem class if the users.ser or jobs.ser file is not readable and needs to be recreated
+    public static boolean copyFile(File source, File destination) {
+        try (FileInputStream is = new FileInputStream(source);FileOutputStream in = new FileOutputStream(destination)) {
+                byte[] buffer = new byte[1024];
+                int length;
+                while ((length = is.read(buffer)) > 0) {
+                    in.write(buffer, 0, length);
+                }
+            }catch(IOException ex){
+                return false;
+            }
+        return true;
+    }
+
+
+    //checks i
     public static boolean superUserAccess(User loggedInUser) {
         if (loggedInUser instanceof SuperUser) {
             System.out.println("SuperUser access granted.");
