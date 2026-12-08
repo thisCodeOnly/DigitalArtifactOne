@@ -155,7 +155,7 @@ public class MenuSystem {
                 
                 String userQuit="maybe";
 
-                /*exit loop to while loop to stay in the 1-4 menu options (stay inside the outer while loop)                   
+                /*exit loop to while loop to stay in the 1-6 menu options (stay inside the outer while loop)                   
                 or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
                 
                 while (!(userQuit.equals ("n") || userQuit.equals ("no") || userQuit.equals ("y") || userQuit.equals ("yes"))){
