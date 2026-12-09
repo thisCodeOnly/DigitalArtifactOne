@@ -49,6 +49,12 @@ public class User implements Serializable {
         return  _lastName;
     }
 
+    // check the user entered password against the password 
+    public boolean checkPassword(String pwAttempt){
+        return _password.equals(pwAttempt);
+    }
+
+
     public void setUsername(String username){
         this._username = username;
     }
@@ -143,8 +149,8 @@ public class User implements Serializable {
             System.out.println("Enter new password for user");
             String newPassword = scanner.nextLine();
             System.out.println("Enter user phone extension");
-            int newPhoneExt = scanner.nextInt();
-            scanner.nextLine(); //clear Enter if cached
+            int newPhoneExt = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999);
+            //scanner.nextLine(); //clear Enter if cached
             dataEntry.add(new User(newUserID, newUsername,  newUserLastName, newUserFirstName, newEmail,newPassword, newPhoneExt )); 
             
             System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
@@ -171,6 +177,7 @@ public class User implements Serializable {
                     case 2 : updateUser(dataEntry.get(0));//run the update method for dataEntry index 0
                     System.out.println(dataEntry);  //Printing the edited details to console
                     System.out.println("Are these details now correct? Y/N ");
+                    confirm=scanner.nextLine();
                     if (confirm.equals ("y") || confirm.equals ("yes")) {
                         users.addAll(dataEntry); // copy all (but there's only one user) across to the users ArrayList
                         dataEntry.clear(); // clear the dataEntry method
@@ -181,26 +188,20 @@ public class User implements Serializable {
                         
                         System.out.println("No changes made, exiting add user function...");
                         dataEntry.clear(); // clear the dataEntry method
+                        confirmUserDetails = true;
                         addedUser = false;
                     }
                       
                 }
             
             }
-
-                 
-
+                
         }while (!confirmUserDetails);
         return addedUser;
     
     }
 
 
-    // check the user entered password against the password 
-    public boolean checkPassword(String pwAttempt){
-        
-        return _password.equals(pwAttempt);
-    }
 
     //Used to update user details for users and dataEntry arrays if details are incorrect  
     public static void updateUser(User user){
@@ -210,6 +211,7 @@ public class User implements Serializable {
         String extPrompt ="Enter new phone extension between 1000 and 9999";
         
         do{
+            System.out.println(user);
             String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit";
             int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7);
             
@@ -236,9 +238,7 @@ public class User implements Serializable {
                 user.setPassword(password);
                 break;
 
-                case 5: System.out.println("Enter new phone extension");
-                int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
-
+                case 5: int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
                 user.setPhoneExtension(phoneExt);
                 break;
 
@@ -258,14 +258,14 @@ public class User implements Serializable {
                 user.setPhoneExtension(phoneExt);
                 break;
 
-                case 7 : exitLoop =true;
+                case 7 : exitLoop = true;
+                break;
 
             } 
 
         }while (!exitLoop);
 
     }
-
 
 
     //created this to generate the initia; users.ser file so that i could generate login credentials

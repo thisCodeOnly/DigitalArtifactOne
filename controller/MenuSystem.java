@@ -159,7 +159,7 @@ public class MenuSystem {
                 or quit the programme, will reject strings which aren't indicitive of yes / no or y/n */
                 
                 while (!(userQuit.equals ("n") || userQuit.equals ("no") || userQuit.equals ("y") || userQuit.equals ("yes"))){
-                    System.out.println("Do you wish to proceed? Yes/No" );
+                    System.out.println("Do you wish to return to the main menu? Yes/No" );
                     userQuit =scanner.nextLine().toLowerCase();
                     //goodBye=false;
                 }
