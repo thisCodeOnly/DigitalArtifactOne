@@ -3,7 +3,6 @@ import java.util.ArrayList;  //import the ArrayList util
 import java.util.Scanner;    //import the Scanner util
 import java.io.Serializable;  //import the Serializable util
 import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
-import test.testcontroller.MenuSystemMethodsTest;
 
 public class User implements Serializable {
     
@@ -149,7 +148,7 @@ public class User implements Serializable {
             System.out.println("Enter new password for user");
             String newPassword = scanner.nextLine();
             System.out.println("Enter user phone extension");
-            int newPhoneExt = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999);
+            int newPhoneExt = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
             //scanner.nextLine(); //clear Enter if cached
             dataEntry.add(new User(newUserID, newUsername,  newUserLastName, newUserFirstName, newEmail,newPassword, newPhoneExt )); 
             
@@ -167,12 +166,13 @@ public class User implements Serializable {
             } else{ 
 
                 String prompt = "Press 1 to exit without adding the new user\nPress 2 to edit a detail";
-                int option =MenuSystemMethods.integerMenuOption(prompt, 1, 2);
+                int option =MenuSystemMethods.integerMenuOption(prompt, 1, 2, scanner);
 
                 switch (option){
 
                     case 1 : confirmUserDetails =true;
                     addedUser = false;
+                    break;
                    
                     case 2 : updateUser(dataEntry.get(0));//run the update method for dataEntry index 0
                     System.out.println(dataEntry);  //Printing the edited details to console
@@ -213,7 +213,7 @@ public class User implements Serializable {
         do{
             System.out.println(user);
             String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit";
-            int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7);
+            int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7, scanner);
             
 
             switch(option){
@@ -238,7 +238,7 @@ public class User implements Serializable {
                 user.setPassword(password);
                 break;
 
-                case 5: int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
+                case 5: int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
                 user.setPhoneExtension(phoneExt);
                 break;
 
@@ -254,7 +254,7 @@ public class User implements Serializable {
                 System.out.println("Enter new Password");
                 password = scanner.nextLine();
                 user.setPassword(password);                
-                phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
+                phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
                 user.setPhoneExtension(phoneExt);
                 break;
 

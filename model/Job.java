@@ -91,9 +91,10 @@ public class Job implements Serializable{
     public static String setJobStatus() {
         String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
         String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
+        Scanner scanner = new Scanner(System.in);
         
         //Call the integerMenuOption from MenuSystemMethods to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
-        String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5) - 1];
+        String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5, scanner) - 1];
         System.out.println("The new status is: " + newStatus);
         return newStatus;
 
@@ -172,7 +173,7 @@ public class Job implements Serializable{
         Job jobToUpdate = findJob(); //call the findJob method to find the job the user wants to update
         String prompt = "Which detail would you like to update? (1) Job description, (2) Status, (3) Days to complete, (4) All";
 
-        int option = MenuSystemMethods.integerMenuOption(prompt, 1, 4);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+        int option = MenuSystemMethods.integerMenuOption(prompt, 1, 4, scanner);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
 
         switch(option){
             //Case 1 update job description
