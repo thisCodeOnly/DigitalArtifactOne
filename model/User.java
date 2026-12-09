@@ -207,10 +207,12 @@ public class User implements Serializable {
 
         Scanner scanner = new Scanner(System.in);
         boolean exitLoop = false;
+        String extPrompt ="Enter new phone extension between 1000 and 9999";
         
         do{
             String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit";
             int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7);
+            
 
             switch(option){
 
@@ -235,7 +237,8 @@ public class User implements Serializable {
                 break;
 
                 case 5: System.out.println("Enter new phone extension");
-                int phoneExt = scanner.nextInt();
+                int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
+
                 user.setPhoneExtension(phoneExt);
                 break;
 
@@ -250,8 +253,7 @@ public class User implements Serializable {
                 user.setLastName(last);
                 System.out.println("Enter new Password");
                 password = scanner.nextLine();
-                user.setPassword(password);
-                String extPrompt ="Enter new phone extension between 1000 and 9999";
+                user.setPassword(password);                
                 phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
                 user.setPhoneExtension(phoneExt);
                 break;
@@ -260,7 +262,7 @@ public class User implements Serializable {
 
             } 
 
-        }while (exitLoop = false);
+        }while (!exitLoop);
 
     }
 
