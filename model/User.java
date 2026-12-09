@@ -3,6 +3,7 @@ import java.util.ArrayList;  //import the ArrayList util
 import java.util.Scanner;    //import the Scanner util
 import java.io.Serializable;  //import the Serializable util
 import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
+import test.testcontroller.MenuSystemMethodsTest;
 
 public class User implements Serializable {
     
@@ -10,7 +11,7 @@ public class User implements Serializable {
 
     // variables from job class
     private int _userID = 0; //user ID in system - user ID
-    private String _userName = "User_name"; //user name in system - user name
+    private String _username = "User_name"; //user name in system - user name
     private String _firstName = "First name"; //first name of the person requesting the job
     private String _lastName = "Last name"; //last name of the person requesting the job
     private String _email = "email"; //email of the person requesting the job
@@ -23,33 +24,57 @@ public class User implements Serializable {
     // The last name will be entered by the user when they register. 
     // The user will be able to update their details when they log in.
 
-    public User(int userID, String userName, String email, String firstName, String lastName, String password, int phoneExtension) {
+    public User(int userID, String username, String email, String firstName, String lastName, String password, int phoneExtension) {
+        
+        this._userID = userID;
+        this._username = username;
+        this._email = email;
         this._lastName = lastName;
         this._firstName = firstName;
-        this._userID = userID;
-        this._userName = userName;
-        this._email = email;
         this._password = password;
         this._phoneExtension = phoneExtension;
     }
 
     //GETTERS AND Setters
     
-    public String getFirstName(){
-        
-        return _firstName;
-
+    public String getUserName(){
+        return _username;
     }
 
-    public String getUserName(){
-        return _userName;
+    public String getFirstName(){
+        return _firstName;
     }
 
     public String getLastName(){
         return  _lastName;
     }
 
-    //getter for the user Array
+    public void setUsername(String username){
+        this._username = username;
+    }
+
+    public void setEmail(String email){
+        this._email = email;
+    }
+
+    public void setLastName(String lastName){
+        this._lastName = lastName;
+    }
+
+    public void setFirstName(String firstName){
+        this._firstName = firstName;
+    }
+
+    public void setPassword(String password){
+        this._password = password;
+    }
+
+    public void setPhoneExtension(int phoneExt){
+        this._phoneExtension = phoneExt;
+    }
+
+
+    //getter/setter for the user Array
 
     public void setUsersArray(ArrayList<User> users) {
         User.users = users;
@@ -58,6 +83,8 @@ public class User implements Serializable {
     public static ArrayList<User> getUsersArray() {
         return users;
     }
+
+    
     
     //methods and functions below this
     
@@ -67,16 +94,23 @@ public class User implements Serializable {
         
         //loadUsersFromFile("users.ser");  //for testing - load users from file if it exists, otherwise create a new users array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
-        //user will enter name, 
+ 
+        // temporary arrayList where user details are added, then edited if required before being 
+        // moved to the users Array and saved to the data file        
+        ArrayList<User> dataEntry = new ArrayList(); 
+
+        //return boolean outcome - true - added user false = no user added
+        boolean addedUser = false;
+
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         System.out.println("The new user ID is: " + newUserID);
-                
+
+
         //System.out.println("Enter user name (first initial and lastnamne with no spaces)");
         String newUsername = " "; //scanner.nextLine();
-        
+
         //The next section of code will check the entered username is unique
-         
         boolean usernameUnique = false;  // created a variable to set true to end loop
 
         do { 
@@ -99,7 +133,7 @@ public class User implements Serializable {
 
         boolean confirmUserDetails = false;
 
-        do { 
+        do {
             System.out.println("Enter user email");
             String newEmail = scanner.nextLine();
             System.out.println("Enter user first name");
@@ -111,6 +145,7 @@ public class User implements Serializable {
             System.out.println("Enter user phone extension");
             int newPhoneExt = scanner.nextInt();
             scanner.nextLine(); //clear Enter if cached
+            dataEntry.add(new User(newUserID, newUsername,  newUserLastName, newUserFirstName, newEmail,newPassword, newPhoneExt )); 
             
             System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
             System.out.println("Are these details correct? Y/N");
@@ -120,31 +155,43 @@ public class User implements Serializable {
                 users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
                 MenuSystemMethods.saveDataToFile(fileName, users);  //save the users array to a file once details are confirmed by the user
                 confirmUserDetails = true; //set to true to exit the loop if details are correct
+                addedUser = true;
                 
 
-            } else if (confirm.equals ("n") || confirm.equals ("no")){ 
-                    System.out.println("Please re-enter the details");
-                    //code to re-enter details
-            }
-            else {
-                    System.out.println("Error - please enter 'Y' or 'N'");
-                    System.out.println("Would you like to try again? (Y/N)");
-                    String exitCheck = scanner.nextLine().toLowerCase(); 
-                    if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
-                    confirmUserDetails = true;
-                    System.out.println("Leaving the User Registration function... ");
-                    return false;
-                    }                
-                    else{
-                        //continue the loop
-                    }
+            } else{ 
 
-                    //ask use to cancel? or continue?
-                    
+                String prompt = "Press 1 to exit without adding the new user\nPress 2 to edit a detail";
+                int option =MenuSystemMethods.integerMenuOption(prompt, 1, 2);
+
+                switch (option){
+
+                    case 1 : confirmUserDetails =true;
+                    addedUser = false;
+                   
+                    case 2 : updateUser(dataEntry.get(0));//run the update method for dataEntry index 0
+                    System.out.println(dataEntry);  //Printing the edited details to console
+                    System.out.println("Are these details now correct? Y/N ");
+                    if (confirm.equals ("y") || confirm.equals ("yes")) {
+                        users.addAll(dataEntry); // copy all (but there's only one user) across to the users ArrayList
+                        dataEntry.clear(); // clear the dataEntry method
+                        MenuSystemMethods.saveDataToFile(fileName, users);
+                        confirmUserDetails = true;
+                        addedUser = true;
+                    }else{ 
+                        
+                        System.out.println("No changes made, exiting add user function...");
+                        dataEntry.clear(); // clear the dataEntry method
+                        addedUser = false;
+                    }
+                      
+                }
+            
             }
-   
+
+                 
+
         }while (!confirmUserDetails);
-        return true;
+        return addedUser;
     
     }
 
@@ -154,6 +201,69 @@ public class User implements Serializable {
         
         return _password.equals(pwAttempt);
     }
+
+    //Used to update user details for users and dataEntry arrays if details are incorrect  
+    public static void updateUser(User user){
+
+        Scanner scanner = new Scanner(System.in);
+        boolean exitLoop = false;
+        
+        do{
+            String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit";
+            int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7);
+
+            switch(option){
+
+                case 1 : System.out.println("Enter new email");
+                String email = scanner.nextLine();
+                user.setEmail(email);
+                break;
+
+                case 2 : System.out.println("Enter new first name");    
+                String first = scanner.nextLine();
+                user.setFirstName(first);
+                break;
+
+                case 3 : System.out.println("Enter new Last Name");
+                String last = scanner.nextLine();
+                user.setLastName(last);
+                break;
+
+                case 4: System.out.println("Enter new Password");
+                String password = scanner.nextLine();
+                user.setPassword(password);
+                break;
+
+                case 5: System.out.println("Enter new phone extension");
+                int phoneExt = scanner.nextInt();
+                user.setPhoneExtension(phoneExt);
+                break;
+
+                case 6: System.out.println("Enter new email");
+                email = scanner.nextLine();
+                user.setEmail(email);
+                System.out.println("Enter new first name");    
+                first = scanner.nextLine();
+                user.setFirstName(first);
+                System.out.println("Enter new Last Name");
+                last = scanner.nextLine();
+                user.setLastName(last);
+                System.out.println("Enter new Password");
+                password = scanner.nextLine();
+                user.setPassword(password);
+                String extPrompt ="Enter new phone extension between 1000 and 9999";
+                phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999);
+                user.setPhoneExtension(phoneExt);
+                break;
+
+                case 7 : exitLoop =true;
+
+            } 
+
+        }while (exitLoop = false);
+
+    }
+
 
 
     //created this to generate the initia; users.ser file so that i could generate login credentials
@@ -175,7 +285,7 @@ public class User implements Serializable {
 
     public String toString(){
         
-        return "User ID: " + _userID + ", User name: " + _userName + ", First name: " + _firstName + ", Last name: " + _lastName + ", Email: " + _email + ", Phone extension: " + _phoneExtension;
+        return "User ID: " + _userID + ", User name: " + _username + ", First name: " + _firstName + ", Last name: " + _lastName + ", Email: " + _email + ", Phone extension: " + _phoneExtension;
 
     }
 

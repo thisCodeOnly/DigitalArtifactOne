@@ -167,7 +167,7 @@ public class MenuSystemMethods {
     }
 
 
-    //checks i
+    //checks if the logged in user is type SuperUser
     public static boolean superUserAccess(User loggedInUser) {
         if (loggedInUser instanceof SuperUser) {
             System.out.println("SuperUser access granted.");
@@ -178,5 +178,6 @@ public class MenuSystemMethods {
             return false;
         }
     }
+
 
 }

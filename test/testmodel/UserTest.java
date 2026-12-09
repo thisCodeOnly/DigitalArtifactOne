@@ -1,10 +1,8 @@
 package test.testmodel;
-import model.User;
-import controller.MenuSystemMethods;
-import java.io.InputStream;
-import java.io.InputStream;
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import model.User;
 
 public class UserTest {
 
@@ -40,6 +38,9 @@ public class UserTest {
             boolean validChoice = User.registerUser("test/testdata/users.ser");
             check("Register a new unique user ", validChoice);
 
+            System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesing\nOnly\npass\n1234\nn\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userCancel = User.registerUser("test/testdata/users.ser");
+            check("Register a new unique user ", userCancel);
             
             /*
             //10. Check the loop exits at user request and doesn't return an int value
