@@ -117,7 +117,7 @@ public class User implements Serializable {
 
         //The next section of code will check the entered username is unique
         boolean usernameUnique = false;  // created a variable to set true to end loop
-
+        int attempt = 0;
         do { 
             
             System.out.println("Please enter a unique Username...");
@@ -134,7 +134,7 @@ public class User implements Serializable {
                 }
 
             }
-        } while (usernameUnique);
+        } while (usernameUnique && attempt < 4);
 
         boolean confirmUserDetails = false;
 
@@ -174,7 +174,7 @@ public class User implements Serializable {
                     addedUser = false;
                     break;
                    
-                    case 2 : updateUser(dataEntry.get(0));//run the update method for dataEntry index 0
+                    case 2 : updateUser(dataEntry.get(0), scanner);//run the update method for dataEntry index 0
                     System.out.println(dataEntry);  //Printing the edited details to console
                     System.out.println("Are these details now correct? Y/N ");
                     confirm=scanner.nextLine();
@@ -204,15 +204,15 @@ public class User implements Serializable {
 
 
     //Used to update user details for users and dataEntry arrays if details are incorrect  
-    public static void updateUser(User user){
+    public static void updateUser(User user, Scanner scanner){
 
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in); pass from the calling method to aid with automated testing will remove once testing complete
         boolean exitLoop = false;
         String extPrompt ="Enter new phone extension between 1000 and 9999";
         
         do{
             System.out.println(user);
-            String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit";
+            String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit or return to save user";
             int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7, scanner);
             
 

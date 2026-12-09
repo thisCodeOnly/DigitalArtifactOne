@@ -25,26 +25,41 @@ public class UserTest {
 
         }
 
-
     }
     
-
     public static void testRegisterUser(){
         
         InputStream originalInput = System.in;
 
         try {
-            //1. Check it works with a valid integer and the upper limit - validChoice
-            // text options to register a unique new user
+            //1. Check that entering the expected text options to register a unique new user returns a true
             System.setIn(new ByteArrayInputStream("TestingOnly\nemail\nTesing\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8)));  
-           // System.setIn(new ByteArrayInputStream("1000\n".getBytes(StandardCharsets.UTF_8)));
             boolean validChoice = User.registerUser("test/testdata/users.ser");
             check("Register a new unique user: ", validChoice);
 
-/*          System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesing\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
+            //2. Test that correct details can be enter but saved at user request: option 1 of user check - expect boolean false from registerUser
             System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesing\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean userCancel = User.registerUser("test/testdata/users.ser", scanner);
-            check("Register a new unique user ", userCancel);
+            boolean userCancel = User.registerUser("test/testdata/users.ser");
+            check("Register a new unique user ", !userCancel);
+            
+            
+            //3. Test that details can be entered, edited and saved at user request: option 2 of user check - expect boolean false from registerUser
+            System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\ny\nn\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userEdit = User.registerUser("test/testdata/users.ser");
+            check("Testing edit and saving new ", userEdit);
+
+            //4. test user can edit then cancel before saving data
+            System.setIn(new ByteArrayInputStream("TestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\nn\nn\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userEditCancel = User.registerUser("test/testdata/users.ser");
+            check("Testing edit and cancelling add user ", !userEditCancel);
+
+
+            //5. check that a non unique user name will be rejected and allow for a correct one to be entered (result not saved)
+            System.setIn(new ByteArrayInputStream("TestingOnly\nTestingOnly\nTestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userDuplicate = User.registerUser("test/testdata/users.ser");
+            check("Deny registration for a duplicate user ", !userDuplicate);
+
+            /* 
             
             
             //10. Check the loop exits at user request and doesn't return an int value
@@ -65,15 +80,16 @@ public class UserTest {
         }
 
 
-
-
-
-
     }
+
+    public static void 
 
 
     public static void main(String[] args) {
         testRegisterUser();
+
+        System.out.println("Tests pass: " + passed);
+        System.out.println("Tests Failed " + failed);
         
     }
     
