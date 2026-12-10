@@ -70,12 +70,12 @@ public class JobTest{
         ArrayList<Job> jobs = Job.getJobsArray();
         Job standardJob = jobs.get(0);
         
-        System.setIn(new ByteArrayInputStream("5\n".getBytes(StandardCharsets.UTF_8)));  
+        System.setIn(new ByteArrayInputStream("3D Print an edit\n".getBytes(StandardCharsets.UTF_8)));  
         Scanner scanner = new Scanner(System.in);
-        String status = setJobDescription(standardJob,scanner);
-        
-        boolean expected = ("Awaiting collection".equals(status));
-        check("Testing job status can be updated: " , expected);
+        boolean returnCheck = standardJob.setJobDescription(standardJob,scanner);
+        boolean textCheck = (standardJob.getJobsDescription().equals("3D Print an edit"));
+        boolean expected = (returnCheck && textCheck);
+        check("Testing job description can be updated: " , expected);
 
     }
 
@@ -89,14 +89,18 @@ public class JobTest{
         check(testDescription, testType);
     }
 
+    public static void requestJobTest(){
+
+    }
 
  
     public static void main(String[] args) {
 
         addFirstJobsTest();
         setJobStatusTest();
+        setJobDescriptionTest();
 
-        if ((passed+failed) == 16){
+        if ((passed+failed) == 5){
             System.out.println("All test ran successfully");
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);

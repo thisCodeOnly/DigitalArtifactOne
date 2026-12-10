@@ -19,6 +19,9 @@ public class MenuSystemTest {
         }
 
     }
+    //This class was manually tested 
+    // This file a placeholder for automated testing
+
 
     
 

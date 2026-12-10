@@ -62,24 +62,24 @@ public class JobReturn extends Job implements Serializable {
         JobReturn jobReturn = new JobReturn(selectedJob.getJobNumber(), selectedJob.getJobsDescription(), selectedJob.getStatus(), selectedJob.getDaysToComplete(), selectedJob.getFirstName(), selectedJob.getLastName(), selectedJob.getUserName(), 0, "");
          
         //autogenerate a return code - may add a a unique check if i have time
-        int jobReturnCount=0;
+        int jobReturnCount=1;
 
         //automatically generate a unique RMA integer
         for (Job job : Job.getJobsArray()){
 
-            if(selectedJob instanceof JobReturn){
+            if(job instanceof JobReturn){
                 //find total number of jobReturns and add 1 to generate a new RMA code
-                jobReturnCount++;
+                JobReturn existingReturn = (JobReturn) job;
+                jobReturnCount = Math.max(jobReturnCount, getReturnCode() +1);
+                
             
             }else{
                 //continue
             }
 
-
-
         }
 
-        int returnCode = (jobReturnCount + 1) ;
+        int returnCode = (jobReturnCount) ;
 
         System.out.println("Please enter the return message for the job: ");
         String returnMessage = scanner.nextLine();  
