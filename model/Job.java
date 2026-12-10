@@ -99,10 +99,10 @@ public class Job implements Serializable{
     }
 
     // jobStatusSet method - this will be used to update the status of a job in the jobs array when the user wants to update a job order.
-    public static String setJobStatus() {
+    public static String setJobStatus(Scanner scanner) {
         String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
         String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in);
         
         //Call the integerMenuOption from MenuSystemMethods to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
         String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5, scanner) - 1];
@@ -112,8 +112,8 @@ public class Job implements Serializable{
     }
     //SetJobDescription
 
-    public static boolean setJobDescription(Job jobToUpdate) {
-        Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
+    public static boolean setJobDescription(Job jobToUpdate, Scanner scanner) {
+        //Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
         System.out.println("Please enter the new job description");
         String newJobDescription = scanner.nextLine();
         jobToUpdate._jobsDescription = newJobDescription;
@@ -194,11 +194,11 @@ public class Job implements Serializable{
         switch(option){
             //Case 1 update job description
             case 1 :
-                setJobDescription(jobToUpdate);  //calls the setJobDescription method to update the job description of the job
+                setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
                 break;
 
             //Case 2 update status
-            case 2: String newStatus =setJobStatus();  //calls the setJobStatus method to update the status of the job
+            case 2: String newStatus =setJobStatus(scanner);  //calls the setJobStatus method to update the status of the job
                 jobToUpdate._status = newStatus; //sets the new status to the job object
                 MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 break;
@@ -214,9 +214,9 @@ public class Job implements Serializable{
                 break;
 
             case 4: //update all details
-                setJobDescription(jobToUpdate);  //calls the setJobDescription method to update the job description of the job
+                setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
 
-                newStatus =setJobStatus();  //calls the setJobStatus method to update the status of the job
+                newStatus =setJobStatus(scanner);  //calls the setJobStatus method to update the status of the job
                 jobToUpdate._status = newStatus; //sets the new status to the job object
 
                 System.out.println("Please enter the new days to complete");

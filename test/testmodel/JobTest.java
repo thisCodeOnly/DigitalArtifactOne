@@ -42,17 +42,46 @@ public class JobTest{
         boolean test2 = !(standardJob instanceof JobReturn);
         boolean test3 = (returnJob instanceof JobReturn);
         
-        
         check("Create first jobs: ",  test1);
         check("Testing a standard job has been created: " , test2);
         check("Testing a return job has been created: ", test3);
     }
 
     //setJobStatusTest
+    public static void setJobStatusTest(){
 
+        //Scanner scanner = new Scanner(System.in);
+        ArrayList<Job> jobs = Job.getJobsArray();
+        Job standardJob = jobs.get(0);
+        
+        System.setIn(new ByteArrayInputStream("5\n".getBytes(StandardCharsets.UTF_8)));  
+        Scanner scanner = new Scanner(System.in);
+        String status = standardJob.setJobStatus(scanner);
+        
+        boolean expected = ("Awaiting collection".equals(status));
+        check("Testing job status can be updated: " , expected);
+
+    }
+
+        //setJobStatusTest
+    public static void setJobDescriptionTest(){
+
+        //Scanner scanner = new Scanner(System.in);
+        ArrayList<Job> jobs = Job.getJobsArray();
+        Job standardJob = jobs.get(0);
+        
+        System.setIn(new ByteArrayInputStream("5\n".getBytes(StandardCharsets.UTF_8)));  
+        Scanner scanner = new Scanner(System.in);
+        String status = setJobDescription(standardJob,scanner);
+        
+        boolean expected = ("Awaiting collection".equals(status));
+        check("Testing job status can be updated: " , expected);
+
+    }
 
     //method to be called when testing the updateUser function, created to reduce code for each test
     public static void testUpdate(String command, boolean testType, Scanner scanner, User testJob, String testDescription){
+        
         
         System.setIn(new ByteArrayInputStream(command.getBytes(StandardCharsets.UTF_8)));
         scanner = new Scanner(System.in);
@@ -65,6 +94,7 @@ public class JobTest{
     public static void main(String[] args) {
 
         addFirstJobsTest();
+        setJobStatusTest();
 
         if ((passed+failed) == 16){
             System.out.println("All test ran successfully");

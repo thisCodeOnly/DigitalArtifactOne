@@ -150,7 +150,7 @@ public class User implements Serializable {
             System.out.println("Enter user phone extension");
             int newPhoneExt = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
             //scanner.nextLine(); //clear Enter if cached
-            dataEntry.add(new User(newUserID, newUsername,  newUserLastName, newUserFirstName, newEmail,newPassword, newPhoneExt )); 
+            dataEntry.add(new User(newUserID, newUsername, newEmail,  newUserFirstName, newUserLastName,newPassword, newPhoneExt )); 
             
             System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
             System.out.println("Are these details correct? Y/N");
