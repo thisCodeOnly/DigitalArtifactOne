@@ -204,7 +204,7 @@ public class User implements Serializable {
 
 
     //Used to update user details for users and dataEntry arrays if details are incorrect  
-    public static void updateUser(User user, Scanner scanner){
+    public static boolean updateUser(User user, Scanner scanner){
 
         //Scanner scanner = new Scanner(System.in); pass from the calling method to aid with automated testing will remove once testing complete
         boolean exitLoop = false;
@@ -212,7 +212,7 @@ public class User implements Serializable {
         
         do{
             System.out.println(user);
-            String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit or return to save user";
+            String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit the edit user details function";
             int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7, scanner);
             
 
@@ -264,6 +264,7 @@ public class User implements Serializable {
             } 
 
         }while (!exitLoop);
+        return true;
 
     }
 
@@ -287,7 +288,7 @@ public class User implements Serializable {
 
     public String toString(){
         
-        return "User ID: " + _userID + ", User name: " + _username + ", First name: " + _firstName + ", Last name: " + _lastName + ", Email: " + _email + ", Phone extension: " + _phoneExtension;
+        return "User ID: " + _userID + ", User name: " + _username + ", First name: " + _firstName + ", Last name: " + _lastName + ", Email: " + _email + " , Password: " + _password +", Phone extension: " + _phoneExtension;
 
     }
 

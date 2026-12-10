@@ -2,6 +2,8 @@ package test.testmodel;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Scanner;
 import model.User;
 
 
@@ -59,21 +61,6 @@ public class UserTest {
             boolean userDuplicate = User.registerUser("test/testdata/users.ser");
             check("Deny registration for a duplicate user ", !userDuplicate);
 
-            /* 
-            
-            
-            //10. Check the loop exits at user request and doesn't return an int value
-            try {
-                System.setIn(new ByteArrayInputStream("-2\nn\n".getBytes(StandardCharsets.UTF_8)));
-                int exitFail =(MenuSystemMethods.integerMenuOption("test 10 ", 1, 100));
-                check("Method has exited without returning a value",  exitFail== -999);  //always fails if this line runs
-
-            
-            } catch (Exception ex) {
-                boolean testExitCheck = true;
-                check("Method has exited without returning a value",  testExitCheck);
-
-            }   */
         } finally {
 
             System.setIn(originalInput);
@@ -82,11 +69,80 @@ public class UserTest {
 
     }
 
-    public static void 
+
+    /*1. Check email can be updated
+    2. Check first name can be updated
+    3. Check last name can be updated
+    4.Check passwoird can be updated
+    5.Check phone etxension can be updated
+    6. Check all details can be updated
+    7. Check user can exit 
+    8. Check that two individual edits can be made sequenctially
+    9. Error handling  */
+    public static void  testUpdateUser(){
+
+        InputStream originalInput = System.in;
+        ArrayList <User> testUserList = new ArrayList();
+        testUserList.add(new User (1, "editTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
+        User testUser = testUserList.get(0);
+
+        try {
+            //1. Check that email edit returns true - check console to see if change
+            System.setIn(new ByteArrayInputStream("1\nedit@email.com\n7\n".getBytes(StandardCharsets.UTF_8)));  
+            Scanner scanner = new Scanner(System.in);
+            boolean emailUpdate = User.updateUser( testUser,scanner);
+            check("Change email returns: ", emailUpdate);
+
+            //2. Test that correct details can be enter but saved at user request: option 1 of user check - expect boolean false from registerUser
+            boolean editFirst = false;
+            testUpdate("2\nfirst\n7\n", editFirst,scanner, testUser, "Testing the edit first name function: ") ;
+            
+            //3. Test that the last name can be edited
+            boolean editLast = false;
+            testUpdate("3\nlast\n7\n", editLast, scanner, testUser, "Testing the edit last name function: ");
+
+            //4. test the password can be changed
+            boolean editPass = false;
+            testUpdate("4\npassword1\n7\n", editPass, scanner, testUser, "Testing the edit password function: ");                 
+
+            //5. test the phone extension can  be changed
+            boolean editPhone = false;
+            testUpdate("5\n5555\n7\n", editPhone, scanner, testUser, "Testing the edit Phone extension function: ");
+
+            //6. test all details can be changed
+            boolean editAll = false;
+            testUpdate("6\njbond@gov.uk\nJames\nBond\n007\n9999\n7\n", editAll, scanner, testUser, "Testing the edit all function: ");
+            
+            //7 test user can exit without changes
+            boolean exitTest = false;
+            testUpdate("7\n" , exitTest, scanner, testUser, "Testing exit function: ");
+
+
+            //8. Check that multiple edits can be made sequentially
+            boolean editSeq = false;
+            testUpdate("1\nall@all.com\ny\n2\nallFirst\ny\n3\nallLast\ny\n4\nallPass\ny\n5\n1111\n7\nn",editSeq, scanner, testUser, "Testing all edits funcitons can be completed sequentially: ");
+            
+        } finally {
+
+            System.setIn(originalInput);
+        }
+
+
+    }
+    
+    //method to be called when testing the updateUser function, created to reduce code for each test
+    public static void testUpdate(String command, boolean testType, Scanner scanner, User testUser, String testDescription){
+        
+        System.setIn(new ByteArrayInputStream(command.getBytes(StandardCharsets.UTF_8)));
+        scanner = new Scanner(System.in);
+        testType = User.updateUser(testUser, scanner);
+        check(testDescription, testType);
+    }
 
 
     public static void main(String[] args) {
         testRegisterUser();
+        testUpdateUser();
 
         System.out.println("Tests pass: " + passed);
         System.out.println("Tests Failed " + failed);
