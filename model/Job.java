@@ -86,6 +86,17 @@ public class Job implements Serializable{
     }
 
 
+    public static boolean addFirstJobs(String fileName) {
+        //add some initial jobs to the jobs array for testing purposes
+        jobs.add(new Job(1, "3D print face mask for patient 0", "Requested", 14, "Ian", "Derby", "iderby"));
+        jobs.add(new Job(2, "3D print of a house", "Accepted", 14, "Jane", "Bloggs", "jbloggs"));
+        jobs.add(new Job(3, "3D print throat model from CT slices for patient Y", "In progress", 14, "Bob", "Johnson", "admin"));
+        jobs.add(new JobReturn(4, "3D print a face mask for patient x with CT series Y", "Complete", 0, "Bill", "Preston", "esquire", 1, "This face mask is haunted"));
+        MenuSystemMethods.saveDataToFile(fileName, jobs);
+        System.out.println("First jobs have now been loaded and saved ");
+        return true;
+
+    }
 
     // jobStatusSet method - this will be used to update the status of a job in the jobs array when the user wants to update a job order.
     public static String setJobStatus() {
@@ -99,13 +110,14 @@ public class Job implements Serializable{
         return newStatus;
 
     }
-    //SetJobDEscription
+    //SetJobDescription
 
-    public static void setJobDescription(Job jobToUpdate) {
-        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+    public static boolean setJobDescription(Job jobToUpdate) {
+        Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
         System.out.println("Please enter the new job description");
         String newJobDescription = scanner.nextLine();
         jobToUpdate._jobsDescription = newJobDescription;
+        return true;
 
     }
 
@@ -113,7 +125,7 @@ public class Job implements Serializable{
     //methods and functions below this 
 
     //This method is used to add a new job to the jobs array, it is called from the MenuSystem class when the user selects option 1
-    public static void requestJob(User loggedInUser) {
+    public static boolean  requestJob(User loggedInUser) {
                
         //loadJobsFromFile("jobs.ser");  //for testing - load jobs from file if it exists, otherwise create a new jobs array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
@@ -123,6 +135,7 @@ public class Job implements Serializable{
         String firstName = loggedInUser.getFirstName(); // used to get the logged in User first name
         String lastName = loggedInUser.getLastName(); //used to get the logged in User Last name 
         String jobUser = loggedInUser.getUserName();  // used to get the logged in User username 
+        boolean jobAdded = false;
 
         //data entry loop - the user will be prompted to enter the job details, if they are not correct they can re-enter the details or cancel the add
         boolean loopRequest =false;
@@ -148,6 +161,7 @@ public class Job implements Serializable{
                 jobs.add(newJob);
                 MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 loopRequest=true;
+                jobAdded = true;
 
             }
             
@@ -158,16 +172,18 @@ public class Job implements Serializable{
                 if(exitCheck.equals ("n") || exitCheck.equals ("no")) {
                     loopRequest = true;
                     System.out.println("Leaving the Job Search function... ");
+                    jobAdded = false;
                 }
                 else{
                     //loop again to re-enter the details
                 }
             }
         }while(!loopRequest); //loop while loopRequest is false
+        return jobAdded;
     
     }
 
-    public static void updateJob(){
+    public static boolean updateJob(){
 
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         Job jobToUpdate = findJob(); //call the findJob method to find the job the user wants to update
@@ -210,7 +226,8 @@ public class Job implements Serializable{
                 MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 break;
 
-        }
+        } 
+        return true;
 
     }
 
@@ -263,16 +280,6 @@ public class Job implements Serializable{
         return "Job number: " + _jobNumber + ", First name: " + _firstName + ", Last name: " + _lastName + ", Job description: " + _jobsDescription + ", Status: " + _status + ", Days to complete: " + _daysToComplete;
     }
 
-    public static boolean addFirstJobs() {
-        //add some initial jobs to the jobs array for testing purposes
-        jobs.add(new Job(1, "3D print face mask for patient 0", "Requested", 14, "Ian", "Derby", "iderby"));
-        jobs.add(new Job(2, "3D print of a house", "Accepted", 14, "Jane", "Bloggs", "jbloggs"));
-        jobs.add(new Job(3, "3D print throat model from CT slices for patient Y", "In progress", 14, "Bob", "Johnson", "admin"));
-        MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);
-        System.out.println("First jobs have now been loaded and saved ");
-        return true;
-
-    }
 
 
 }

@@ -56,7 +56,7 @@ public class MenuSystem {
                 }
             //delete the problematic jobs.ser file - usually serialisation error due to an older version of the program
             MenuSystemMethods.deleteFile("data/jobs.ser");
-            Job.addFirstJobs(); //used to create the first jobs for testing purposes
+            Job.addFirstJobs("data/jobs.ser"); //used to create the first jobs for testing purposes
         }
 
         System.out.println("Hello and welcome to the 3D Print Job order and tracking system.");

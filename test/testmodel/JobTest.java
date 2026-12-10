@@ -1,4 +1,13 @@
 package test.testmodel;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Scanner;
+import model.Job;
+import model.JobReturn;
+import model.User;
+
+
 
 public class JobTest{
 
@@ -7,34 +16,70 @@ public class JobTest{
     static int failed = 0;
 
     
-    public static void check(String testDescription, int actual, int expected){
-
-        if(expected==actual){
-
+    public static void check(String testDescription, boolean result){
+        
+        if(result){
             System.out.println(testDescription + " passed" );
             passed++;
         
         } else{
-            System.out.println(testDescription + " failed: expect " + expected + " but got " + actual );
+            System.out.println(testDescription + " failed: " + result);
             failed++;
 
         }
 
-
     }
     
+    public static void addFirstJobsTest(){
+
+        ArrayList<Job> jobs = Job.getJobsArray();
+        jobs.clear();
+        boolean test1 = (Job.addFirstJobs("test/testdata/jobs.ser"));
+        
+        Job standardJob = jobs.get(0);
+        Job returnJob = jobs.get(3);
+
+        boolean test2 = !(standardJob instanceof JobReturn);
+        boolean test3 = (returnJob instanceof JobReturn);
+        
+        
+        check("Create first jobs: ",  test1);
+        check("Testing a standard job has been created: " , test2);
+        check("Testing a return job has been created: ", test3);
+    }
+
+    //setJobStatusTest
 
 
+    //method to be called when testing the updateUser function, created to reduce code for each test
+    public static void testUpdate(String command, boolean testType, Scanner scanner, User testJob, String testDescription){
+        
+        System.setIn(new ByteArrayInputStream(command.getBytes(StandardCharsets.UTF_8)));
+        scanner = new Scanner(System.in);
+        testType = Job.updateJob();
+        check(testDescription, testType);
+    }
+
+
+ 
+    public static void main(String[] args) {
+
+        addFirstJobsTest();
+
+        if ((passed+failed) == 16){
+            System.out.println("All test ran successfully");
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+        }else{
+            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+
+        }
+
+        
+    }
     
-    
-    //check that a job can be added
-
-
-    //check that a job user can be edited 
-
-
-    //check that a job status can be set
-    //c
-
-
 }
+
+

@@ -10,11 +10,12 @@ public class SuperUser extends User implements Serializable {
     public SuperUser(int userID, String userName, String email, String firstName, String lastName, String password, int phoneExtension, boolean isAdmin) {
         super(userID, userName, email, firstName, lastName, password, phoneExtension);
         //this._isSuperUser = _isSuperUser;
-        this._isAdmin = _isAdmin;
+        this._isAdmin = isAdmin;
 
     }
 
-    //getts and setters for the super user and admin flags
+    //getters and setters for the super user and admin flags
+    
     /*public int getIsSuperUser() {
         return _isSuperUser;
     }

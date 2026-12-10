@@ -16,7 +16,6 @@ public class UserTest {
     public static void check(String testDescription, boolean result){
 
         if(result){
-
             System.out.println(testDescription + " passed" );
             passed++;
         
@@ -167,8 +166,17 @@ public class UserTest {
         testUpdateUser();
         testCreateFirstUser();
 
-        System.out.println("Tests pass: " + passed);
-        System.out.println("Tests Failed " + failed);
+        if ((passed+failed) == 16){
+            System.out.println("All test ran successfully");
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+        }else{
+            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Number of passed tests: " + passed);
+            System.out.println("Number of failed tests: " + failed);
+
+        }
+
         
     }
     

@@ -206,7 +206,7 @@ public class MenuSystemMethodsTest{
     public static void testSuperUserAccess(){
 
         // pass a super user to the method
-        SuperUser testAdmin = new SuperUser (100, "testAdmin", "testAdmin@example.com", "testAdmin", "testUser", "pass", 123);
+        SuperUser testAdmin = new SuperUser (100, "testAdmin", "testAdmin@example.com", "testAdmin", "testUser", "pass", 123, true);
         boolean test1 = MenuSystemMethods.superUserAccess(testAdmin);
         check("SuperUser access granted check: ", test1);
         
