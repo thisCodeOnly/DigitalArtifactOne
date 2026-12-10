@@ -1,14 +1,7 @@
 package test.testmodel;
-import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Scanner;
-import model.Job;
-import model.JobReturn;
-import model.User;
 
 
-public class JobReturn {
+public class JobReturnTest {
 
     
     
