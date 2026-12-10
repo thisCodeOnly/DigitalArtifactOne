@@ -1,6 +1,5 @@
 package test.testmodel;
 
-
 public class JobReturnTest {
 
     
@@ -22,7 +21,10 @@ public class JobReturnTest {
         }
     }
     
+    //place holder for automated testing
+    // manually tested this function for this release see test case doc
 
+    
     public static void main(String[] args) {
 
 

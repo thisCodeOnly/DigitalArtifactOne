@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "JobReturnTest",
+            "request": "launch",
+            "mainClass": "test.testmodel.JobReturnTest",
+            "projectName": "DigitalArtifactOne_53bb25c"
+        },
+        {
+            "type": "java",
             "name": "JobTest",
             "request": "launch",
             "mainClass": "test.testmodel.JobTest",

@@ -79,6 +79,17 @@ public class JobTest{
 
     }
 
+    public static void updateJobCancelsWhenJobNotFoundTest(){
+        java.io.InputStream originalInput = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("999999\nn\n".getBytes(StandardCharsets.UTF_8)));
+            boolean updated = Job.updateJob();
+            check("Update cancels when no job is selected", !updated);
+        } finally {
+            System.setIn(originalInput);
+        }
+    }
+
     //method to be called when testing the updateUser function, created to reduce code for each test
     public static void testUpdate(String command, boolean testType, Scanner scanner, User testJob, String testDescription){
         
@@ -99,13 +110,14 @@ public class JobTest{
         addFirstJobsTest();
         setJobStatusTest();
         setJobDescriptionTest();
+        updateJobCancelsWhenJobNotFoundTest();
 
-        if ((passed+failed) == 5){
+        if ((passed+failed) == 6){
             System.out.println("All test ran successfully");
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
         }else{
-            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Not all tests ran; expected 6, ran " + (passed+failed));
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
 

@@ -187,6 +187,11 @@ public class Job implements Serializable{
 
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
         Job jobToUpdate = findJob(); //call the findJob method to find the job the user wants to update
+        if (jobToUpdate == null) {
+            System.out.println("No job selected. Update cancelled.");
+            return false;
+        }
+
         String prompt = "Which detail would you like to update? (1) Job description, (2) Status, (3) Days to complete, (4) All";
 
         int option = MenuSystemMethods.integerMenuOption(prompt, 1, 4, scanner);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered

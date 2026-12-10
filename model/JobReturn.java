@@ -45,7 +45,7 @@ public class JobReturn extends Job implements Serializable {
 
     //Methods and functions for the JobReturn class can be added here, if needed.
 
-    public void returnJob() {
+    public static void returnJob() {
         
         Scanner scanner = new Scanner(System.in);
         
@@ -70,7 +70,7 @@ public class JobReturn extends Job implements Serializable {
             if(job instanceof JobReturn){
                 //find total number of jobReturns and add 1 to generate a new RMA code
                 JobReturn existingReturn = (JobReturn) job;
-                jobReturnCount = Math.max(jobReturnCount, getReturnCode() +1);
+                jobReturnCount = Math.max(jobReturnCount, existingReturn.getReturnCode() +1);
                 
             
             }else{
