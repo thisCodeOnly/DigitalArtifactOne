@@ -1,12 +1,11 @@
 package test.testmodel;
+import controller.MenuSystemMethods;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Scanner;
 import model.User;
-
-
 
 public class UserTest {
 
@@ -120,13 +119,12 @@ public class UserTest {
 
             //8. Check that multiple edits can be made sequentially
             boolean editSeq = false;
-            testUpdate("1\nall@all.com\ny\n2\nallFirst\ny\n3\nallLast\ny\n4\nallPass\ny\n5\n1111\n7\nn",editSeq, scanner, testUser, "Testing all edits funcitons can be completed sequentially: ");
+            testUpdate("1\nall@all.com\n2\nallFirst\n3\nallLast\n4\nallPass\n5\n1111\n7\nn",editSeq, scanner, testUser, "Testing all edits funcitons can be completed sequentially: ");
             
         } finally {
 
             System.setIn(originalInput);
         }
-
 
     }
     
@@ -140,9 +138,34 @@ public class UserTest {
     }
 
 
+    /*"The tested method creates 4 new users including a SuperUser.
+    This test will clear all data from the user array,
+    Run the registerNewUser method,  and save the user information to a test location, then check that the admin user passes the admin user check"*/
+    public static void testCreateFirstUser(){
+
+        ArrayList<User> users = User.getUsersArray();
+        users.clear();
+        boolean test1 = (User.createFirstUser("test/testdata/users.ser"));
+        
+        User admin = users.get(0);
+        User user = users.get(1);
+
+        boolean test2 = MenuSystemMethods.superUserAccess(admin);
+        boolean test3 = MenuSystemMethods.superUserAccess(user);
+        
+        check("Create first users: ",  test1);
+        check("Testing a Super User has been created: " , test2);
+        check("Testing a standard user has been created ", !test3);
+        //users.clear(); // clearing the users list as this exists in the main 
+
+
+    }
+
+
     public static void main(String[] args) {
         testRegisterUser();
         testUpdateUser();
+        testCreateFirstUser();
 
         System.out.println("Tests pass: " + passed);
         System.out.println("Tests Failed " + failed);

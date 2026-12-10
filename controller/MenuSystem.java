@@ -35,7 +35,7 @@ public class MenuSystem {
             //delete the problematic users.ser file - usually serialisation error due to an older version of the program
             MenuSystemMethods.deleteFile("data/users.ser");
             //create a new users.ser file
-            User.createFirstUser(); //used to create the first user
+            User.createFirstUser("data/users.ser"); //used to create the first user
 
         }
 
