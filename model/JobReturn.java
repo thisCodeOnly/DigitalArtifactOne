@@ -7,6 +7,8 @@ public class JobReturn extends Job implements Serializable {
     
     int _returnCode; //return code for the job
     String _returnMessage; //return message for the job
+    private static final long serialVersionUID=26182389;  //defined serialisation for class
+
 
     //Constructor for JobReturn class - this will be used to create a new job return when the job is completed.
     public JobReturn(int jobNumber, String jobsDescription, String _status, int daysToComplete,  String firstName, String lastName, String userName, int returnCode, String returnMessage) {

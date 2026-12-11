@@ -3,6 +3,8 @@ import java.io.Serializable;
 
 public class SuperUser extends User implements Serializable {
     
+    private static final long serialVersionUID=26182389; //defined serialisation for class
+
     //private boolean  _isSuperUser; //flag for super user to lock some functions in the system
     private boolean _isAdmin; //flag for admin to lock some functions in the system
 

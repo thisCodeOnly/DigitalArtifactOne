@@ -16,7 +16,7 @@ import java.io.Serializable;  //import the Serializable util
 public class Job implements Serializable{
 
     //Load jobs from file if it exists, otherwise create a new jobs array
-    
+    private static final long serialVersionUID=26182389; //defined serialisaton for class
     private static ArrayList<Job> jobs = new ArrayList<Job>(); //create an array list to hold the jobs
 
     //acceesible variables from job class

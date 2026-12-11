@@ -80,7 +80,7 @@ public class UserTest {
     public static void  testUpdateUser(){
 
         InputStream originalInput = System.in;
-        ArrayList <User> testUserList = new ArrayList();
+        ArrayList <User> testUserList = new ArrayList<User>();
         testUserList.add(new User (1, "editTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
         User testUser = testUserList.get(0);
 

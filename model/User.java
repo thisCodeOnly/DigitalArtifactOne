@@ -7,6 +7,7 @@ import controller.MenuSystemMethods; //import the MenuSystemMethods class to sav
 
 public class User implements Serializable {
     
+    private static final long serialVersionUID=26182389;  //defined serialisation for class
     private static ArrayList<User> users = new ArrayList<User>(); //create an array list to hold the users
 
     // variables from job class
@@ -103,7 +104,7 @@ public class User implements Serializable {
  
         // temporary arrayList where user details are added, then edited if required before being 
         // moved to the users Array and saved to the data file        
-        ArrayList<User> dataEntry = new ArrayList(); 
+        ArrayList<User> dataEntry = new ArrayList<User>(); 
 
         //return boolean outcome - true - added user false = no user added
         boolean addedUser = false;
