@@ -108,6 +108,8 @@ public class User implements Serializable {
 
         //return boolean outcome - true - added user false = no user added
         boolean addedUser = false;
+        boolean confirmUserDetails = false;
+
 
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
@@ -129,92 +131,96 @@ public class User implements Serializable {
             for (int i=0; i<users.size(); i++){
             
                 if (users.get(i).getUserName().equals(newUsername)){
-                    System.out.println("Username taken. Please enter a unique username");
-                    usernameUnique=true;
+                    System.out.println("Username taken" + (5-attempt) + " attempts remaining" );
+                    usernameUnique = false;
                     break;
 
+                } else{
+                    usernameUnique = true;
                 }
 
-            }
-        } while (usernameUnique && attempt < 4);
+            } attempt++;
+        } while (!usernameUnique && attempt < 6);
 
-        boolean confirmUserDetails = false;
+        if (usernameUnique){
 
-        do {
-            System.out.println("Enter user email");
-            String newEmail = scanner.nextLine();
-            System.out.println("Enter user first name");
-            String newUserFirstName = scanner.nextLine();
-            System.out.println("Enter user last name");
-            String newUserLastName = scanner.nextLine();
-            System.out.println("Enter new password for user");
-            String newPassword = scanner.nextLine();
-            System.out.println("Enter user phone extension");
-            OptionalInt phoneExtension = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
-            if (!phoneExtension.isPresent()) {
-                System.out.println("User registration cancelled.");
-                return false;
-            }
-            int newPhoneExt = phoneExtension.getAsInt();
-            //scanner.nextLine(); //clear Enter if cached
-            dataEntry.add(new User(newUserID, newUsername, newEmail,  newUserFirstName, newUserLastName,newPassword, newPhoneExt )); 
-            
-            System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
-            System.out.println("Are these details correct? Y/N");
-            String confirm =scanner.nextLine().toLowerCase();
-            if (confirm.equals ("y") || confirm.equals ("yes")) {
-            
-                users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
-                MenuSystemMethods.saveDataToFile(fileName, users);  //save the users array to a file once details are confirmed by the user
-                confirmUserDetails = true; //set to true to exit the loop if details are correct
-                addedUser = true;
-                
-
-            } else{ 
-
-                String prompt = "Press 1 to exit without adding the new user\nPress 2 to edit a detail";
-                OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(prompt, 1, 2, scanner);
-                if (!selectedOption.isPresent()) {
+            do {
+                System.out.println("Enter user email");
+                String newEmail = scanner.nextLine();
+                System.out.println("Enter user first name");
+                String newUserFirstName = scanner.nextLine();
+                System.out.println("Enter user last name");
+                String newUserLastName = scanner.nextLine();
+                System.out.println("Enter new password for user");
+                String newPassword = scanner.nextLine();
+                System.out.println("Enter user phone extension");
+                OptionalInt phoneExtension = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
+                if (!phoneExtension.isPresent()) {
                     System.out.println("User registration cancelled.");
                     return false;
                 }
+                int newPhoneExt = phoneExtension.getAsInt();
+                //scanner.nextLine(); //clear Enter if cached
+                dataEntry.add(new User(newUserID, newUsername, newEmail,  newUserFirstName, newUserLastName,newPassword, newPhoneExt )); 
+                
+                System.out.println("Email: " + newEmail + ", First name: " + newUserFirstName + ", Last name: " + newUserLastName + ", Phone extension: " + newPhoneExt); 
+                System.out.println("Are these details correct? Y/N");
+                String confirm =scanner.nextLine().toLowerCase();
+                if (confirm.equals ("y") || confirm.equals ("yes")) {
+                
+                    users.add(new User(newUserID, newUsername,newEmail, newUserFirstName, newUserLastName, newPassword, newPhoneExt));
+                    MenuSystemMethods.saveDataToFile(fileName, users);  //save the users array to a file once details are confirmed by the user
+                    confirmUserDetails = true; //set to true to exit the loop if details are correct
+                    addedUser = true;
+                    
 
-                switch (selectedOption.getAsInt()){
+                } else{ 
 
-                    case 1 : confirmUserDetails =true;
-                    addedUser = false;
-                    break;
-                   
-                    case 2 :
-                    if (!updateUser(dataEntry.get(0), scanner)) {
-                        dataEntry.clear();
-                        confirmUserDetails = true;
+                    String prompt = "Press 1 to exit without adding the new user\nPress 2 to edit a detail";
+                    OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(prompt, 1, 2, scanner);
+                    if (!selectedOption.isPresent()) {
+                        System.out.println("User registration cancelled.");
+                        return false;
+                    }
+
+                    switch (selectedOption.getAsInt()){
+
+                        case 1 : confirmUserDetails =true;
                         addedUser = false;
                         break;
-                    }
-                    System.out.println(dataEntry);  //Printing the edited details to console
-                    System.out.println("Are these details now correct? Y/N ");
-                    confirm=scanner.nextLine();
-                    if (confirm.equals ("y") || confirm.equals ("yes")) {
-                        users.addAll(dataEntry); // copy all (but there's only one user) across to the users ArrayList
-                        dataEntry.clear(); // clear the dataEntry method
-                        MenuSystemMethods.saveDataToFile(fileName, users);
-                        confirmUserDetails = true;
-                        addedUser = true;
-                    }else{ 
+                    
+                        case 2 :
+                        if (!updateUser(dataEntry.get(0), scanner)) {
+                            dataEntry.clear();
+                            confirmUserDetails = true;
+                            addedUser = false;
+                            break;
+                        }
+                        System.out.println(dataEntry);  //Printing the edited details to console
+                        System.out.println("Are these details now correct? Y/N ");
+                        confirm=scanner.nextLine();
+                        if (confirm.equals ("y") || confirm.equals ("yes")) {
+                            users.addAll(dataEntry); // copy all (but there's only one user) across to the users ArrayList
+                            dataEntry.clear(); // clear the dataEntry method
+                            MenuSystemMethods.saveDataToFile(fileName, users);
+                            confirmUserDetails = true;
+                            addedUser = true;
+                        }else{ 
+                            
+                            System.out.println("No changes made, exiting add user function...");
+                            dataEntry.clear(); // clear the dataEntry method
+                            confirmUserDetails = true;
+                            addedUser = false;
+                        }
                         
-                        System.out.println("No changes made, exiting add user function...");
-                        dataEntry.clear(); // clear the dataEntry method
-                        confirmUserDetails = true;
-                        addedUser = false;
                     }
-                      
-                }
-            
-            }
                 
-        }while (!confirmUserDetails);
+                }
+                    
+            }while (!confirmUserDetails);
+        }
         return addedUser;
+        
     
     }
 

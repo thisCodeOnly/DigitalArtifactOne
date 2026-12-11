@@ -31,7 +31,6 @@ public class MenuSystemMethods {
 
     }
     
-
     // Used to catch char or string entry when integer is required - allows String, char and int inputs 
     //the calling function then casts the integer values as int - i wouldn't do this this way in future 
     // as the are better way to handle input erros with try and catch - 

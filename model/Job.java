@@ -212,6 +212,7 @@ public class Job implements Serializable{
             //Case 1 update job description
             case 1 :
                 setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);
                 break;
 
             //Case 2 update status
@@ -228,10 +229,16 @@ public class Job implements Serializable{
             case  3: //update days to complete
                 System.out.println("Please enter the new days to complete");
                 String newDaysToComplete = scanner.nextLine();
-                MenuSystemMethods.checkTypeInteger(newDaysToComplete);  //check if entered days to complete is an integer, if not return error message
-                jobToUpdate._daysToComplete = Integer.parseInt(newDaysToComplete); //cast the string to an integer and set the new days to complete to the job object
-                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
-                break;
+                if(MenuSystemMethods.checkTypeInteger(newDaysToComplete)) {     //check if entered days to complete is an integer, if not false
+                    jobToUpdate._daysToComplete = Integer.parseInt(newDaysToComplete); //cast the string to an integer and set the new days to complete to the job object
+                    MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                    break;
+
+                }else{
+                    System.out.println("No changes made incorrect format");
+                    break;
+                }
+               
 
             case 4: //update all details
                 String originalDescription = jobToUpdate._jobsDescription;
