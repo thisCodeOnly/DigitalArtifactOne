@@ -1,5 +1,6 @@
 package model;
 import java.util.ArrayList;  //import the ArrayList util
+import java.util.OptionalInt;
 import java.util.Scanner;    //import the Scanner util
 import java.io.Serializable;  //import the Serializable util
 import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
@@ -148,7 +149,12 @@ public class User implements Serializable {
             System.out.println("Enter new password for user");
             String newPassword = scanner.nextLine();
             System.out.println("Enter user phone extension");
-            int newPhoneExt = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
+            OptionalInt phoneExtension = MenuSystemMethods.integerMenuOption("Enter a Phone extension between 1000 and 9999 ", 1000, 9999, scanner);
+            if (!phoneExtension.isPresent()) {
+                System.out.println("User registration cancelled.");
+                return false;
+            }
+            int newPhoneExt = phoneExtension.getAsInt();
             //scanner.nextLine(); //clear Enter if cached
             dataEntry.add(new User(newUserID, newUsername, newEmail,  newUserFirstName, newUserLastName,newPassword, newPhoneExt )); 
             
@@ -166,15 +172,25 @@ public class User implements Serializable {
             } else{ 
 
                 String prompt = "Press 1 to exit without adding the new user\nPress 2 to edit a detail";
-                int option =MenuSystemMethods.integerMenuOption(prompt, 1, 2, scanner);
+                OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(prompt, 1, 2, scanner);
+                if (!selectedOption.isPresent()) {
+                    System.out.println("User registration cancelled.");
+                    return false;
+                }
 
-                switch (option){
+                switch (selectedOption.getAsInt()){
 
                     case 1 : confirmUserDetails =true;
                     addedUser = false;
                     break;
                    
-                    case 2 : updateUser(dataEntry.get(0), scanner);//run the update method for dataEntry index 0
+                    case 2 :
+                    if (!updateUser(dataEntry.get(0), scanner)) {
+                        dataEntry.clear();
+                        confirmUserDetails = true;
+                        addedUser = false;
+                        break;
+                    }
                     System.out.println(dataEntry);  //Printing the edited details to console
                     System.out.println("Are these details now correct? Y/N ");
                     confirm=scanner.nextLine();
@@ -213,7 +229,12 @@ public class User implements Serializable {
         do{
             System.out.println(user);
             String prompt = "Which entry would you like to amend?\n1. Email\n2. First name\n3. Last name\n4. Password\n5. Phone extension\n6. Change all details\n7. Exit the edit user details function";
-            int option = MenuSystemMethods.integerMenuOption(prompt, 1, 7, scanner);
+            OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(prompt, 1, 7, scanner);
+            if (!selectedOption.isPresent()) {
+                System.out.println("User edit cancelled.");
+                return false;
+            }
+            int option = selectedOption.getAsInt();
             
 
             switch(option){
@@ -238,24 +259,35 @@ public class User implements Serializable {
                 user.setPassword(password);
                 break;
 
-                case 5: int phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
+                case 5: OptionalInt phoneExtension = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
+                if (!phoneExtension.isPresent()) {
+                    System.out.println("Phone extension update cancelled.");
+                    return false;
+                }
+                int phoneExt = phoneExtension.getAsInt();
                 user.setPhoneExtension(phoneExt);
                 break;
 
-                case 6: System.out.println("Enter new email");
-                email = scanner.nextLine();
-                user.setEmail(email);
-                System.out.println("Enter new first name");    
-                first = scanner.nextLine();
-                user.setFirstName(first);
-                System.out.println("Enter new Last Name");
-                last = scanner.nextLine();
-                user.setLastName(last);
-                System.out.println("Enter new Password");
-                password = scanner.nextLine();
-                user.setPassword(password);                
-                phoneExt = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
-                user.setPhoneExtension(phoneExt);
+                case 6: {
+                    System.out.println("Enter new email");
+                    String updatedEmail = scanner.nextLine();
+                    System.out.println("Enter new first name");
+                    String updatedFirstName = scanner.nextLine();
+                    System.out.println("Enter new Last Name");
+                    String updatedLastName = scanner.nextLine();
+                    System.out.println("Enter new Password");
+                    String updatedPassword = scanner.nextLine();
+                    OptionalInt updatedPhoneExtension = MenuSystemMethods.integerMenuOption(extPrompt, 1000, 9999, scanner);
+                    if (!updatedPhoneExtension.isPresent()) {
+                        System.out.println("User edit cancelled.");
+                        return false;
+                    }
+                    user.setEmail(updatedEmail);
+                    user.setFirstName(updatedFirstName);
+                    user.setLastName(updatedLastName);
+                    user.setPassword(updatedPassword);
+                    user.setPhoneExtension(updatedPhoneExtension.getAsInt());
+                }
                 break;
 
                 case 7 : exitLoop = true;

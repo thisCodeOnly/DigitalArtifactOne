@@ -2,6 +2,7 @@ package test.testmodel;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Scanner;
 import model.Job;
 import model.JobReturn;
@@ -47,20 +48,28 @@ public class JobTest{
         check("Testing a return job has been created: ", test3);
     }
 
-    //setJobStatusTest
+    //Tests choosing a job status
     public static void setJobStatusTest(){
 
-        //Scanner scanner = new Scanner(System.in);
-        ArrayList<Job> jobs = Job.getJobsArray();
-        Job standardJob = jobs.get(0);
         
         System.setIn(new ByteArrayInputStream("5\n".getBytes(StandardCharsets.UTF_8)));  
         Scanner scanner = new Scanner(System.in);
-        String status = standardJob.setJobStatus(scanner);
+        Optional<String> status = Job.setJobStatus(scanner);
         
-        boolean expected = ("Awaiting collection".equals(status));
-        check("Testing job status can be updated: " , expected);
+        boolean expected = status.isPresent() && "Awaiting collection".equals(status.get());
+        check("Job status option is returned", expected);
 
+    }
+
+    public static void setJobStatusCancelTest(){
+        java.io.InputStream originalInput = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream("x\nn\n".getBytes(StandardCharsets.UTF_8)));
+            Optional<String> status = Job.setJobStatus(new Scanner(System.in));
+            check("Job status selection handles cancellation", !status.isPresent());
+        } finally {
+            System.setIn(originalInput);
+        }
     }
 
         //setJobStatusTest
@@ -72,13 +81,13 @@ public class JobTest{
         
         System.setIn(new ByteArrayInputStream("3D Print an edit\n".getBytes(StandardCharsets.UTF_8)));  
         Scanner scanner = new Scanner(System.in);
-        boolean returnCheck = standardJob.setJobDescription(standardJob,scanner);
+        boolean returnCheck = Job.setJobDescription(standardJob,scanner);
         boolean textCheck = (standardJob.getJobsDescription().equals("3D Print an edit"));
         boolean expected = (returnCheck && textCheck);
         check("Testing job description can be updated: " , expected);
 
     }
-
+    // added this to test for a crash which was found during testing 
     public static void updateJobCancelsWhenJobNotFoundTest(){
         java.io.InputStream originalInput = System.in;
         try {
@@ -92,7 +101,6 @@ public class JobTest{
 
     //method to be called when testing the updateUser function, created to reduce code for each test
     public static void testUpdate(String command, boolean testType, Scanner scanner, User testJob, String testDescription){
-        
         
         System.setIn(new ByteArrayInputStream(command.getBytes(StandardCharsets.UTF_8)));
         scanner = new Scanner(System.in);
@@ -109,15 +117,16 @@ public class JobTest{
 
         addFirstJobsTest();
         setJobStatusTest();
+        setJobStatusCancelTest();
         setJobDescriptionTest();
         updateJobCancelsWhenJobNotFoundTest();
 
-        if ((passed+failed) == 6){
+        if ((passed+failed) == 7){
             System.out.println("All test ran successfully");
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
         }else{
-            System.out.println("Not all tests ran; expected 6, ran " + (passed+failed));
+            System.out.println("Not all tests ran; expected 7, ran " + (passed+failed));
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
 

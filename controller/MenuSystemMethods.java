@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.OptionalInt;
 import java.util.Scanner;
 import model.SuperUser;
 import model.User;
@@ -45,7 +46,7 @@ public class MenuSystemMethods {
 
     //used to get a valid integer from the user for menu options, will keep prompting the user 
     // until a valid integer is entered, or the user cancels the operation
-    public static int integerMenuOption(String prompt, int min, int max, Scanner scanner) {
+    public static OptionalInt integerMenuOption(String prompt, int min, int max, Scanner scanner) {
         
         //Scanner scanner = new Scanner(System.in); //removed as scanner will be passed from the calling method to aid aunotated testing
         int option = 0;
@@ -68,8 +69,8 @@ public class MenuSystemMethods {
                 System.out.println("Would you like to try again? (Y/N)");
                 String exitCheck = scanner.nextLine().toLowerCase(); 
                 if(exitCheck.equalsIgnoreCase ("n") || exitCheck.equalsIgnoreCase ("no")) {
-                    validInput = true;
                     System.out.println("Leaving the selected option... ");
+                    return OptionalInt.empty();
                 }                
                 else if(exitCheck.equalsIgnoreCase("y") || exitCheck.equalsIgnoreCase ("yes")){
 
@@ -83,7 +84,7 @@ public class MenuSystemMethods {
             }
         }
         System.out.println(option);
-        return option;
+        return OptionalInt.of(option);
         
     }
 

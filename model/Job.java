@@ -1,6 +1,8 @@
 package model;
 import controller.MenuSystemMethods;
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Scanner;    //import the Scanner util
 import java.io.Serializable;  //import the Serializable util
 
@@ -99,15 +101,20 @@ public class Job implements Serializable{
     }
 
     // jobStatusSet method - this will be used to update the status of a job in the jobs array when the user wants to update a job order.
-    public static String setJobStatus(Scanner scanner) {
+    public static Optional<String> setJobStatus(Scanner scanner) {
         String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
         String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
         //Scanner scanner = new Scanner(System.in);
         
         //Call the integerMenuOption from MenuSystemMethods to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
-        String newStatus = statusOptions[MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5, scanner) - 1];
+        OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5, scanner);
+        if (!selectedOption.isPresent()) {
+            return Optional.empty();
+        }
+
+        String newStatus = statusOptions[selectedOption.getAsInt() - 1];
         System.out.println("The new status is: " + newStatus);
-        return newStatus;
+        return Optional.of(newStatus);
 
     }
     //SetJobDescription
@@ -194,7 +201,12 @@ public class Job implements Serializable{
 
         String prompt = "Which detail would you like to update? (1) Job description, (2) Status, (3) Days to complete, (4) All";
 
-        int option = MenuSystemMethods.integerMenuOption(prompt, 1, 4, scanner);  //calls the method for the integer menu option to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
+        OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(prompt, 1, 4, scanner);
+        if (!selectedOption.isPresent()) {
+            System.out.println("Job update cancelled.");
+            return false;
+        }
+        int option = selectedOption.getAsInt();
 
         switch(option){
             //Case 1 update job description
@@ -203,8 +215,11 @@ public class Job implements Serializable{
                 break;
 
             //Case 2 update status
-            case 2: String newStatus =setJobStatus(scanner);  //calls the setJobStatus method to update the status of the job
-                jobToUpdate._status = newStatus; //sets the new status to the job object
+            case 2: Optional<String> newStatus = setJobStatus(scanner);
+                if (!newStatus.isPresent()) {
+                    return false;
+                }
+                jobToUpdate._status = newStatus.get(); //sets the new status to the job object
                 MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 break;
 
@@ -219,10 +234,15 @@ public class Job implements Serializable{
                 break;
 
             case 4: //update all details
+                String originalDescription = jobToUpdate._jobsDescription;
                 setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
 
-                newStatus =setJobStatus(scanner);  //calls the setJobStatus method to update the status of the job
-                jobToUpdate._status = newStatus; //sets the new status to the job object
+                Optional<String> updatedStatus = setJobStatus(scanner);
+                if (!updatedStatus.isPresent()) {
+                    jobToUpdate._jobsDescription = originalDescription;
+                    return false;
+                }
+                jobToUpdate._status = updatedStatus.get(); //sets the new status to the job object
 
                 System.out.println("Please enter the new days to complete");
                 newDaysToComplete = scanner.nextLine();

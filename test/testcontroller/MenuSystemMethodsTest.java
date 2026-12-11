@@ -4,6 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.OptionalInt;
 import java.util.Scanner;
 import model.Job;
 import model.SuperUser;
@@ -90,69 +91,62 @@ public class MenuSystemMethodsTest{
             //1. Check it works with a valid input and tests lower limit- validChoice
             System.setIn(new ByteArrayInputStream("1\n".getBytes(StandardCharsets.UTF_8)));  // text options to enter in this case 1 and enter
             Scanner scanner = new Scanner(System.in); // read back the reponse requires this
-            int validChoice = MenuSystemMethods.integerMenuOption("test 1 ", 1, 3, scanner);
-            check("Integer menu accepts a valid choice and the lower limit ", validChoice == 1);
+            OptionalInt validChoice = MenuSystemMethods.integerMenuOption("test 1 ", 1, 3, scanner);
+            check("Integer menu accepts a valid choice and the lower limit ", validChoice.isPresent() && validChoice.getAsInt() == 1);
 
             //2. Check it rejects a character and accepts the lower limit when retried - retriedChoice
             System.setIn(new ByteArrayInputStream("c\ny\n3\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedChoice = MenuSystemMethods.integerMenuOption("test 2 ", 1, 3, scanner);
-            check("Integer menu retries after invalid character input", retriedChoice == 3);
+            OptionalInt retriedChoice = MenuSystemMethods.integerMenuOption("test 2 ", 1, 3, scanner);
+            check("Integer menu retries after invalid character input", retriedChoice.isPresent() && retriedChoice.getAsInt() == 3);
 
             //3. Check it rejects a non integer String - retriedString
             System.setIn(new ByteArrayInputStream("string\ny\n2\n".getBytes(StandardCharsets.UTF_8))); //Enter the command
             scanner = new Scanner(System.in); // needed to read back the respose
-            int retriedString = MenuSystemMethods.integerMenuOption("test 3 ", 1, 3, scanner);
-            check("Integer menu retries after invalid string input", retriedString == 2);
+            OptionalInt retriedString = MenuSystemMethods.integerMenuOption("test 3 ", 1, 3, scanner);
+            check("Integer menu retries after invalid string input", retriedString.isPresent() && retriedString.getAsInt() == 2);
 
             //4. Check it handles blank input - retriedNull
             System.setIn(new ByteArrayInputStream("\ny\n2\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedNull = MenuSystemMethods.integerMenuOption("test 4 ", 1, 3, scanner);
-            check("Integer menu handles a blank input", retriedNull == 2);
+            OptionalInt retriedNull = MenuSystemMethods.integerMenuOption("test 4 ", 1, 3, scanner);
+            check("Integer menu handles a blank input", retriedNull.isPresent() && retriedNull.getAsInt() == 2);
 
             //5. Check it rejects just beyond the lower limit - retriedLowLimit
             System.setIn(new ByteArrayInputStream("0\n2\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedLowLimit = MenuSystemMethods.integerMenuOption("test 5 ", 1, 3,  scanner);
-            check("Tests the lower limit ", retriedLowLimit == 2);
+            OptionalInt retriedLowLimit = MenuSystemMethods.integerMenuOption("test 5 ", 1, 3,  scanner);
+            check("Tests the lower limit ", retriedLowLimit.isPresent() && retriedLowLimit.getAsInt() == 2);
 
             //6. Check it rejects just beyond the upper limit - retriedHighLimit
             System.setIn(new ByteArrayInputStream("11\n2\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedHighLimit = MenuSystemMethods.integerMenuOption("test 6 ", 1, 10, scanner);
-            check("Tests the uppoer limit ", retriedHighLimit == 2);
+            OptionalInt retriedHighLimit = MenuSystemMethods.integerMenuOption("test 6 ", 1, 10, scanner);
+            check("Tests the uppoer limit ", retriedHighLimit.isPresent() && retriedHighLimit.getAsInt() == 2);
 
             //7. Check it handles negative numbers and that the loop allows further attempts to enter an integer - retriedNegative
             System.setIn(new ByteArrayInputStream("-1\n2".getBytes(StandardCharsets.UTF_8)));  
             scanner = new Scanner(System.in);
-            int retriedNegative = MenuSystemMethods.integerMenuOption("test 7 ", 1, 3, scanner);
-            check("Integer menu handles a negative input", retriedNegative == 2);
+            OptionalInt retriedNegative = MenuSystemMethods.integerMenuOption("test 7 ", 1, 3, scanner);
+            check("Integer menu handles a negative input", retriedNegative.isPresent() && retriedNegative.getAsInt() == 2);
 
             //8. Check it handles zero values for the menu option and a limit - retriedZero
             System.setIn(new ByteArrayInputStream("0\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedZero = MenuSystemMethods.integerMenuOption("test 8 ", 0, 3, scanner);
-            check("Integer menu handles a zero limit and input", retriedZero == 0);
+            OptionalInt retriedZero = MenuSystemMethods.integerMenuOption("test 8 ", 0, 3, scanner);
+            check("Integer menu handles a zero limit and input", retriedZero.isPresent() && retriedZero.getAsInt() == 0);
 
             //9. Check it handles negative upper and lower integer limits - retriedNegLimitCheck
             System.setIn(new ByteArrayInputStream("-2\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            int retriedNegLimitCheck = MenuSystemMethods.integerMenuOption("test 9 ", -3, -1, scanner);
-            check("Integer menu handles a negative range and input", retriedNegLimitCheck == -2);
+            OptionalInt retriedNegLimitCheck = MenuSystemMethods.integerMenuOption("test 9 ", -3, -1, scanner);
+            check("Integer menu handles a negative range and input", retriedNegLimitCheck.isPresent() && retriedNegLimitCheck.getAsInt() == -2);
 
-            //10. Check the loop exits at user request 
-            try {
-                System.setIn(new ByteArrayInputStream("-2\nn\n".getBytes(StandardCharsets.UTF_8)));
-                scanner = new Scanner(System.in);
-                int exitFail =(MenuSystemMethods.integerMenuOption("test 10 ", 1, 100, scanner));
-                check("Method has exited ",  exitFail== -999);  //always fails if this line runs
-
-            } catch (Exception ex) {
-                boolean testExitCheck = true;
-                check("Method has exited ",  testExitCheck);
-
-            }
+            //10. Check cancellation is returned explicitly
+            System.setIn(new ByteArrayInputStream("x\nn\n".getBytes(StandardCharsets.UTF_8)));
+            scanner = new Scanner(System.in);
+            OptionalInt cancelled = MenuSystemMethods.integerMenuOption("test 10 ", 1, 100, scanner);
+            check("Menu option reports cancellation", !cancelled.isPresent());
 
         } finally {
             System.setIn(originalInput);
