@@ -82,7 +82,6 @@ public class MenuSystemMethodsTest{
             9. Check it handles negative upper and lower integer limits - retriedNegLimitCheck
             10. Check the loop exits at user request and doesn't return an int value  - testExitCheck"
 
-
         */
         InputStream originalInput = System.in;
 //        Scanner scanner = new Scanner(System.in);

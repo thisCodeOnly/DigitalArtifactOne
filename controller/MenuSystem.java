@@ -18,7 +18,7 @@ public class MenuSystem {
         String firstUser="admin";
         
         //check users in file are readable and loadDataFromFile returns true; recreate if not - needed for new installations 
-        if(MenuSystemMethods.loadDataFromFile("data/users.ser", User.getUsersArray())){     //load users from file and checkl if returns true)
+        if(MenuSystemMethods.loadDataFromFile("data/users.ser", User.getUsersArray(), User.class)){     //load users from file and checkl if returns true)
                 System.out.println("Admin user found, continuing with programme");
                 
         }
@@ -40,7 +40,7 @@ public class MenuSystem {
         }
 
         //check jobs in file are readable and returns true (boolean); recreate if not - needed for new installations 
-        if(MenuSystemMethods.loadDataFromFile("data/jobs.ser", Job.getJobsArray())){     //load jobs from file and check if returns true)
+        if(MenuSystemMethods.loadDataFromFile("data/jobs.ser", Job.getJobsArray(), Job.class)){     //load jobs from file and check if returns true)
                 System.out.println("Jobs found, continuing with programme");
                 
         }

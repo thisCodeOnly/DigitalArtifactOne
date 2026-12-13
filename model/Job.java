@@ -235,28 +235,43 @@ public class Job implements Serializable{
                     break;
 
                 }else{
-                    System.out.println("No changes made incorrect format");
+                    System.out.println("No changes made incorrect input format");
                     break;
                 }
                
 
             case 4: //update all details
-                String originalDescription = jobToUpdate._jobsDescription;
+                //update description
+                String originalDescription = jobToUpdate._jobsDescription; //get the original description in case an invalid input comes back
                 setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                System.out.println("Description changed");
 
+
+                //update status
                 Optional<String> updatedStatus = setJobStatus(scanner);
                 if (!updatedStatus.isPresent()) {
                     jobToUpdate._jobsDescription = originalDescription;
                     return false;
+                }else{
+                    jobToUpdate._status = updatedStatus.get(); //sets the new status to the job object
+                    MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                    System.out.println("Status changed");
                 }
-                jobToUpdate._status = updatedStatus.get(); //sets the new status to the job object
 
+                //update days to complete as part of update all details
                 System.out.println("Please enter the new days to complete");
                 newDaysToComplete = scanner.nextLine();
-                jobToUpdate._daysToComplete = Integer.parseInt(newDaysToComplete);
+                if(MenuSystemMethods.checkTypeInteger(newDaysToComplete)) {     //check if entered days to complete is an integer, if not false
+                    jobToUpdate._daysToComplete = Integer.parseInt(newDaysToComplete); //cast the string to an integer and set the new days to complete to the job object
+                    MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
+                }else{
+                    System.out.println("Days to complete not changed");
+                    break;
+                }
+                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are entered
 
-                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
-                break;
+            
 
         } 
         return true;

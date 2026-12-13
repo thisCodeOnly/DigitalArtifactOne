@@ -110,7 +110,7 @@ public class MenuSystemMethods {
 
     //method to load the users and jobs array from a file, will be called from the MenuSystem class
     // first reads the file then uses the  when the user selects option 1
-    public static <T> boolean loadDataFromFile(String fileName, ArrayList<T> modelArrayList) {
+    public static <T> boolean loadDataFromFile(String fileName, ArrayList<T> modelArrayList, Class<T> classType) {
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName))) {
 
             ArrayList<T> loadedList = (ArrayList<T>) in.readObject();
