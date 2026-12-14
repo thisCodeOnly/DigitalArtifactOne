@@ -15,8 +15,6 @@ public class SuperUserTest {
 
     public static void check(String testDescription, boolean result){
         
-
-
         if(result){
             System.out.println(testDescription + " passed" );
             passed++;
@@ -68,7 +66,7 @@ public class SuperUserTest {
         //4. find an admin user
         scanner = new Scanner(new ByteArrayInputStream("TESTADMIN\n".getBytes(StandardCharsets.UTF_8)));
         User adminFind = SuperUser.findUser(scanner, testUserList);
-        check("Invalid user and successful retry path test ", adminFind == expectedAdmin);
+        check("Finds an admin user ", adminFind == expectedAdmin);
 
 
         

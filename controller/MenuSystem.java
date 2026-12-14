@@ -8,7 +8,7 @@ import model.User;
 
 public class MenuSystem {
     
-    public static void Manager() {
+    public static void manager() {
         
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
 
@@ -154,8 +154,8 @@ public class MenuSystem {
                         }
                         else{
                             User.updateUser(userToEdit, scanner);
-                            MenuSystemMethods.saveDataToFile("data/user.ser", User.getUsersArray());  //save edits to file
-
+                            MenuSystemMethods.saveDataToFile("data/users.ser", User.getUsersArray());  //save edits to file
+                            break;
                         }
                         
                     }else{

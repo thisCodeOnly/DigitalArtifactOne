@@ -33,7 +33,7 @@ public class JobReturnTest {
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
         }else{
-            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Not all test have ran expected 0, ran " + (passed+failed));
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
 
