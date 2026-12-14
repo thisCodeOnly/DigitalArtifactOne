@@ -242,7 +242,6 @@ public class Job implements Serializable{
                 //update description
                 String originalDescription = jobToUpdate._jobsDescription; //get the original description in case an invalid input comes back
                 setJobDescription(jobToUpdate, scanner);  //calls the setJobDescription method to update the job description of the job
-                MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are confirmed by the user
                 System.out.println("Description changed");
 
 
@@ -268,8 +267,7 @@ public class Job implements Serializable{
                     break;
                 }
                 MenuSystemMethods.saveDataToFile("data/jobs.ser", jobs);  //save the jobs array to a file once details are entered
-
-            
+         
 
         } 
         return true;
