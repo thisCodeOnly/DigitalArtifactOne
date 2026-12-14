@@ -1,6 +1,5 @@
 package test.testmodel;
 import model.SuperUser;
-import controller.MenuSystemMethods;
 
 
 
@@ -33,6 +32,9 @@ public class SuperUserTest {
         check("Test toString method prints to console", test1 );
 
     }
+
+
+    
 
     public static void main(String[] args) {
         toStringTest();

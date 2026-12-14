@@ -1,9 +1,10 @@
 package model;
 import controller.MenuSystemMethods; //import the MenuSystemMethods class to save the users array to a file - save and load methods are in this class
-import java.io.Serializable;
 import java.util.Scanner;
 
-public class JobReturn extends Job implements Serializable {
+
+// Job return class
+public class JobReturn extends Job  {
     
     int _returnCode; //return code for the job
     String _returnMessage; //return message for the job
@@ -45,8 +46,13 @@ public class JobReturn extends Job implements Serializable {
     }
 
 
-    //Methods and functions for the JobReturn class can be added here, if needed.
+    //Methods and functions for the JobReturn class can be added here
 
+
+    //This method is only currently called by an admin to find a Job which can then be edited.
+    // finds a job from an entered job number and allows for a return to be arranged,  
+    // creates a return number automatically and lets the user enter a return message.
+    //chnages an instance of a job to an instance of a jobreturn and then saves the change to the data files
     public static void returnJob() {
         
         Scanner scanner = new Scanner(System.in);

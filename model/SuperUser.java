@@ -1,8 +1,9 @@
 package model;
-import java.io.Serializable;
 import java.util.Scanner;
 
-public class SuperUser extends User implements Serializable {
+//Class doesn't need to be serialized as the super class is
+
+public class SuperUser extends User  {
     
     private static final long serialVersionUID=26182389; //defined serialisation for class
 
@@ -18,14 +19,6 @@ public class SuperUser extends User implements Serializable {
     }
 
     //getters and setters for the super user and admin flags
-    
-    /*public int getIsSuperUser() {
-        return _isSuperUser;
-    }
-
-    public void setIsSuperUser(int isSuperUser) {
-        this._isSuperUser = isSuperUser;
-    }*/
 
     public boolean getIsAdmin() {
         return _isAdmin;
@@ -61,6 +54,7 @@ public class SuperUser extends User implements Serializable {
         }
         
         }
+
     }
 
 }
