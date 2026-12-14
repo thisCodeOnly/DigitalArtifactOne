@@ -10,7 +10,7 @@ import model.Job;
 import model.SuperUser;
 import model.User;
 
-
+// Test class for MenuSystemMethods
 public class MenuSystemMethodsTest{
 
     static int passed =0;
@@ -195,7 +195,8 @@ public class MenuSystemMethodsTest{
         }
 
     }
-
+    
+    //method to check superUserAccess method tests both user classes are identified correctly
     public static void testSuperUserAccess(){
 
         // pass a super user to the method
@@ -209,6 +210,7 @@ public class MenuSystemMethodsTest{
        check("SuperUser access denied check: ", test2);
     }
        
+    //Calls the main test program which runs the automated testing for this class
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -241,12 +243,5 @@ public class MenuSystemMethodsTest{
 
 
 
-     // check menu options 1 to 4 work
-
-     //check that a chatacer isn't integer field
-
-     //check that the program exits with a YES, yes, y or Y
-
-     //check that the program continues if No or NO or N are entered
 
 
