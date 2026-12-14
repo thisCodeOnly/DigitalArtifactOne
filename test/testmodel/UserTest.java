@@ -29,39 +29,38 @@ public class UserTest {
     
     //method to test the user registration frunion i
     public static void testRegisterUser(){
-        
+    
+        //Scanner scanner = new Scanner(System.in);
         InputStream originalInput = System.in;
-        //ArrayList <User> testRegisterList = new ArrayList<User>();
-        //testRegisterList.add(new User (2, "registerTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
         ArrayList<User> originalUsers = new ArrayList<>(User.getUsersArray());
         User.getUsersArray().clear();
 
         try {
             //1. Check that entering the expected text options to register a unique new user returns a true
-            System.setIn(new ByteArrayInputStream("TestingOnly\nemail\nTesting\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean validChoice = User.registerUser("test/testdata/users.ser");
+            Scanner scanner = new Scanner((new ByteArrayInputStream("TestingOnly\nemail\nTesting\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8))));  
+            boolean validChoice = User.registerUser(scanner, "test/testdata/users.ser");
             check("Register a new unique user: ", validChoice);
 
             //2. Test that correct details can be enter but saved at user request: option 1 of user check - expect boolean false from registerUser
-            System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesing\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean userCancel = User.registerUser("test/testdata/users.ser");
+            scanner = new Scanner(new ByteArrayInputStream("TestingOnly1\nemail\nTesing\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userCancel = User.registerUser(scanner, "test/testdata/users.ser");
             check("Register a new unique user ", !userCancel);
             
             
             //3. Test that details can be entered, edited and saved at user request: option 2 of user check - expect boolean false from registerUser
-            System.setIn(new ByteArrayInputStream("TestingOnly1\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\ny\nn\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean userEdit = User.registerUser("test/testdata/users.ser");
+            scanner = new Scanner(new ByteArrayInputStream("TestingOnly1\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\ny\nn\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userEdit = User.registerUser(scanner, "test/testdata/users.ser");
             check("Testing edit and saving new ", userEdit);
 
             //4. test user can edit then cancel before saving data
-            System.setIn(new ByteArrayInputStream("TestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\nn\nn\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean userEditCancel = User.registerUser("test/testdata/users.ser");
+            scanner = new Scanner(new ByteArrayInputStream("TestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n2\n1\nnewEmail\n7\nn\nn\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userEditCancel = User.registerUser(scanner, "test/testdata/users.ser");
             check("Testing edit and cancelling add user ", !userEditCancel);
 
 
             //5. check that a non unique user name will be rejected and allow for a correct one to be entered (result not saved)
-            System.setIn(new ByteArrayInputStream("TestingOnly\nTestingOnly\nTestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
-            boolean userDuplicate = User.registerUser("test/testdata/users.ser");
+            scanner = new Scanner(new ByteArrayInputStream("TestingOnly\nTestingOnly\nTestingOnly2\nemail\nTesting\nOnly\npass\n1234\nn\n1\n".getBytes(StandardCharsets.UTF_8)));  
+            boolean userDuplicate = User.registerUser(scanner, "test/testdata/users.ser");
             check("Deny registration for a duplicate user ", !userDuplicate);
 
         } finally {

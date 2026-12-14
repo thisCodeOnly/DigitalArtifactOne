@@ -40,9 +40,9 @@ public class JobReturn extends Job  {
         return  super.toString() + " Return Code: " + _returnCode + ", Return Message: " + _returnMessage;
     }
 
-    public static void returnManager() {
+    public static void returnManager(Scanner scanner) {
         JobReturn jobReturn = new JobReturn(0, "", "", 0, "", "", "", 0, "");
-        jobReturn.returnJob();
+        jobReturn.returnJob(scanner);
     }
 
 
@@ -53,12 +53,11 @@ public class JobReturn extends Job  {
     // finds a job from an entered job number and allows for a return to be arranged,  
     // creates a return number automatically and lets the user enter a return message.
     //chnages an instance of a job to an instance of a jobreturn and then saves the change to the data files
-    public static void returnJob() {
+    public static void returnJob(Scanner scanner) {
         
-        Scanner scanner = new Scanner(System.in);
         
         //find job and check if it needs to be added to the child Class jobReturn
-        Job selectedJob = findJob();
+        Job selectedJob = findJob(scanner);
         if (selectedJob == null) {
             System.out.println("Job not found.");
             return;

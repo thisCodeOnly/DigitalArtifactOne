@@ -11,7 +11,6 @@ public class MenuSystem {
     public static void manager() {
         
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
-
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
         String userNameCheck=" Wrong ";
@@ -127,20 +126,20 @@ public class MenuSystem {
 
                 switch(option){
 
-                    case 1 : Job.requestJob(loggedInUser);  //calls the requestJob class to run the main method and pass the jobs array to it
+                    case 1 : Job.requestJob(scanner, loggedInUser);  //calls the requestJob class to run the main method and pass the jobs array to it
                     //System.out.println();  //used to check the jobs array has been updated correctly                    
                     break;
 
-                    case 2 : Job.findJob(); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
+                    case 2 : Job.findJob(scanner); //Lets the user check the status of a a known job number, the user will be prompted to enter the job number and the details of the job will be displayed
                     break;
                         
-                    case 3 : Job.updateJob(); //Lets the user update a job order, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then update the details of the job
+                    case 3 : Job.updateJob(scanner); //Lets the user update a job order, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then update the details of the job
                     break;
                 
-                    case 4 : JobReturn.returnManager(); //Lets the user arrange a return of a completed print job, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then arrange a return of the job
+                    case 4 : JobReturn.returnManager(scanner); //Lets the user arrange a return of a completed print job, the user will be prompted to enter the job number and the details of the job will be displayed, the user can then arrange a return of the job
                     break;
 
-                    case 5 : User.registerUser ("data/users.ser");
+                    case 5 : User.registerUser (scanner, "data/users.ser");
                     break;
 
                     case 6 : System.out.println("You have selected to exit the programme, goodbye");  

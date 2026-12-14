@@ -104,7 +104,6 @@ public class Job implements Serializable{
     public static Optional<String> setJobStatus(Scanner scanner) {
         String[] statusOptions = new String[]{"Requested", "Accepted", "In progress", "Completed", "Awaiting collection"};
         String statusPrompt = " Press 1 for Requested, 2 for Accepted, 3 for In progress, 4 for Completed, 5 for Awaiting collection";
-        //Scanner scanner = new Scanner(System.in);
         
         //Call the integerMenuOption from MenuSystemMethods to get a valid integer from the user for menu options, will keep prompting the user until a valid integer is entered
         OptionalInt selectedOption = MenuSystemMethods.integerMenuOption(statusPrompt, 1, 5, scanner);
@@ -120,7 +119,7 @@ public class Job implements Serializable{
     //SetJobDescription
 
     public static boolean setJobDescription(Job jobToUpdate, Scanner scanner) {
-        //Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
+        
         System.out.println("Please enter the new job description");
         String newJobDescription = scanner.nextLine();
         jobToUpdate._jobsDescription = newJobDescription;
@@ -132,10 +131,10 @@ public class Job implements Serializable{
     //methods and functions below this 
 
     //This method is used to add a new job to the jobs array, it is called from the MenuSystem class when the user selects option 1
-    public static boolean  requestJob(User loggedInUser) {
+    public static boolean  requestJob(Scanner scanner, User loggedInUser) {
                
         //loadJobsFromFile("jobs.ser");  //for testing - load jobs from file if it exists, otherwise create a new jobs array
-        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
+        
         System.out.println("Entering a new job");
         int newJobNum=jobs.size()+1;  //the new job will be added to the end of the jobs array
         System.out.println("The new job number is: " + newJobNum);
@@ -190,10 +189,9 @@ public class Job implements Serializable{
     
     }
 
-    public static boolean updateJob(){
+    public static boolean updateJob(Scanner scanner){
 
-        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
-        Job jobToUpdate = findJob(); //call the findJob method to find the job the user wants to update
+        Job jobToUpdate = findJob(scanner); //call the findJob method to find the job the user wants to update
         if (jobToUpdate == null) {
             System.out.println("No job selected. Update cancelled.");
             return false;
@@ -281,12 +279,11 @@ public class Job implements Serializable{
     //Job search method - this will be used to find a job in the jobs array when the user wants to check on their current print job or update a job order.
     //this method will be called from the MenuSystem class when the user selects option 2 or 3
     //this method is called from the updateJob method to find the job the user wants to update
-    public static Job findJob(){
+    public static Job findJob(Scanner scanner){
 
         boolean exitLoop = false;  //flag to exit the loop if the user enters a valid job number
 
         do{
-            Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
             System.out.println("Please enter your job number ");
             String jobNumString = scanner.nextLine();
             

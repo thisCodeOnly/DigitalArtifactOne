@@ -48,7 +48,6 @@ public class MenuSystemMethods {
     // until a valid integer is entered, or the user cancels the operation
     public static OptionalInt integerMenuOption(String prompt, int min, int max, Scanner scanner) {
         
-        //Scanner scanner = new Scanner(System.in); //removed as scanner will be passed from the calling method to aid aunotated testing
         int option = 0;
         boolean validInput = false;
 

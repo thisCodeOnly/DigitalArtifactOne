@@ -89,10 +89,14 @@ public class JobTest{
     }
     // added this to test for a crash which was found during testing 
     public static void updateJobCancelsWhenJobNotFoundTest(){
+        //Scanner scanner = new Scanner(System.in); //testing the scanner changes
+
         java.io.InputStream originalInput = System.in;
         try {
-            System.setIn(new ByteArrayInputStream("999999\nn\n".getBytes(StandardCharsets.UTF_8)));
-            boolean updated = Job.updateJob();
+            Scanner scanner = new Scanner(new ByteArrayInputStream("999999\nn\n".getBytes(StandardCharsets.UTF_8)));
+            boolean updated = Job.updateJob(scanner);
+            //System.setIn(new ByteArrayInputStream("999999\nn\n".getBytes(StandardCharsets.UTF_8)));
+            //boolean updated = Job.updateJob(scanner);
             check("Update cancels when no job is selected", !updated);
         } finally {
             System.setIn(originalInput);
@@ -104,7 +108,7 @@ public class JobTest{
         
         System.setIn(new ByteArrayInputStream(command.getBytes(StandardCharsets.UTF_8)));
         scanner = new Scanner(System.in);
-        testType = Job.updateJob();
+        testType = Job.updateJob(scanner);
         check(testDescription, testType);
     }
 

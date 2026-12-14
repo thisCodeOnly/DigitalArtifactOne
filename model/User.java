@@ -95,12 +95,10 @@ public class User implements Serializable {
             //method to collect and enter new user details into the users array, will be called from the MenuSystem class
         //  when the user selects option 1
     
-    public static boolean registerUser(String fileName) {
-
+    public static boolean registerUser(Scanner scanner, String fileName) {
         
         //loadUsersFromFile("users.ser");  //for testing - load users from file if it exists, otherwise create a new users array
-        Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
- 
+        
         // temporary arrayList where user details are added, then edited if required before being 
         // moved to the users Array and saved to the data file        
         ArrayList<User> dataEntry = new ArrayList<User>(); 
@@ -113,9 +111,6 @@ public class User implements Serializable {
         System.out.println("Registering a new user");
         int newUserID=users.size()+1;  //the new user will be added to the end of the users array
         System.out.println("The new user ID is: " + newUserID);
-
-
-        //System.out.println("Enter user name (first initial and lastnamne with no spaces)");
         String newUsername = " "; //scanner.nextLine();
 
         //The next section of code will check the entered username is unique
@@ -226,7 +221,6 @@ public class User implements Serializable {
     //Used to update user details for users and dataEntry arrays if details are incorrect  
     public static boolean updateUser(User user, Scanner scanner){
 
-        //Scanner scanner = new Scanner(System.in); pass from the calling method to aid with automated testing will remove once testing complete
         boolean exitLoop = false;
         String extPrompt ="Enter new phone extension between 1000 and 9999";
         
