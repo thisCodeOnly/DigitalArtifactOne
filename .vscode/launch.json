@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "SuperUserTest",
+            "request": "launch",
+            "mainClass": "test.testmodel.SuperUserTest",
+            "projectName": "DigitalArtifactOne_5202701e"
+        },
+        {
+            "type": "java",
+            "name": "UserTest",
+            "request": "launch",
+            "mainClass": "test.testmodel.UserTest",
+            "projectName": "DigitalArtifactOne_5202701e"
+        },
+        {
+            "type": "java",
             "name": "JobReturnTest",
             "request": "launch",
             "mainClass": "test.testmodel.JobReturnTest",

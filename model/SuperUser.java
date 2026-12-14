@@ -1,4 +1,5 @@
 package model;
+import java.util.List;
 import java.util.Scanner;
 
 //Class doesn't need to be serialized as the super class is
@@ -33,16 +34,17 @@ public class SuperUser extends User  {
     }
     
 
-    // method to find a user based on the username whihc an admin can then edit 
+    // method to find a user based on the username which an admin can then edit 
     // username must be known
-    public static User findUser(Scanner scanner){
+    public static User findUser(Scanner scanner, List<User> userList){
        
     while (true) {
         System.out.println("Please enter the username of the user you want to edit");
         String usernameCheck = scanner.nextLine();
 
-        for (User user : User.getUsersArray()) {
-            if (usernameCheck.equalsIgnoreCase(user.getUserName())) {
+        //user lookup checks user name against each username in the usersarray
+        for (User user : userList) {
+            if (usernameCheck.equalsIgnoreCase(user.getUserName())) {  //find user not case senstive
                 return user;
             }
         }

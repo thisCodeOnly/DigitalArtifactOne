@@ -150,7 +150,7 @@ public class MenuSystem {
                     return;  //causes to programme to exit the menu loop and end the programme
 
                     case 7 : if(MenuSystemMethods.superUserAccess(loggedInUser)){
-                        User userToEdit = SuperUser.findUser(scanner);
+                        User userToEdit = SuperUser.findUser(scanner, User.getUsersArray());
                         if (userToEdit == null){
                             System.out.println("user not found");
                             break;

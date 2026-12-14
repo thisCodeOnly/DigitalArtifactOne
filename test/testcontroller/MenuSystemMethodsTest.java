@@ -165,7 +165,7 @@ public class MenuSystemMethodsTest{
     //check that data can be loaded
     public static void testLoadDataFromFile(){
 
-        boolean result = MenuSystemMethods.loadDataFromFile("test/testdata/jobs.ser", Job.getJobsArray());
+        boolean result = MenuSystemMethods.loadDataFromFile("test/testdata/jobs.ser", Job.getJobsArray(), Job.class);
         check("Able to Load Data from file: ", result);
 
     }
