@@ -71,16 +71,16 @@ public class MenuSystemMethodsTest{
     //check inetgerMenuOption
     public static void testIntegerMenuOption(){
 
-        /*  1. Check it works with a valid integer and the upper limit - validChoice
-            2. Check it rejects a character and accepts the lower limit when retried - retriedChoice
+        /*  1. Check it works with a valid integer and the lower limit - validChoice
+            2. Check it rejects a character and accepts the upper limit when retried - retriedChoice
             3. Check it rejects a non integer String - retriedString
-            4. Check it handles nulls - retriedNull
-            5. Check it rejects just beyond the upper limit (boundary test) - retriedLowLimit
-            6. Check it rejects just beyond the lower limit (boundary test)- retriedHighLimit
+            4. Check it handles empty input - retriedNull
+            5. Check it rejects just beyond the lower limit (boundary test) - retriedLowLimit
+            6. Check it rejects just beyond the upper limit (boundary test)- retriedHighLimit
             7. Check it handles negative numbers and that the loop allows further attempts to enter an integer - retriedNegative
             8. Check it handles zero values for the menu option and a limit - retriedZero
             9. Check it handles negative upper and lower integer limits - retriedNegLimitCheck
-            10. Check the loop exits at user request and doesn't return an int value  - testExitCheck"
+            10. Check the loop exits at user request and doesn't return an int value"
 
         */
         InputStream originalInput = System.in;
@@ -93,7 +93,7 @@ public class MenuSystemMethodsTest{
             OptionalInt validChoice = MenuSystemMethods.integerMenuOption("test 1 ", 1, 3, scanner);
             check("Integer menu accepts a valid choice and the lower limit ", validChoice.isPresent() && validChoice.getAsInt() == 1);
 
-            //2. Check it rejects a character and accepts the lower limit when retried - retriedChoice
+            //2. Check it rejects a character and accepts the upper limit when retried - retriedChoice
             System.setIn(new ByteArrayInputStream("c\ny\n3\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
             OptionalInt retriedChoice = MenuSystemMethods.integerMenuOption("test 2 ", 1, 3, scanner);

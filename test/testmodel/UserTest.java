@@ -27,13 +27,18 @@ public class UserTest {
 
     }
     
+    //method to test the user registration frunion i
     public static void testRegisterUser(){
         
         InputStream originalInput = System.in;
+        ArrayList <User> testRegisterList = new ArrayList<User>();
+        testRegisterList.add(new User (2, "registerTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
+        ArrayList<User> originalUsers = new ArrayList<>(User.getUsersArray());
+        User.getUsersArray().clear();
 
         try {
             //1. Check that entering the expected text options to register a unique new user returns a true
-            System.setIn(new ByteArrayInputStream("TestingOnly\nemail\nTesing\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8)));  
+            System.setIn(new ByteArrayInputStream("TestingOnly\nemail\nTesting\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8)));  
             boolean validChoice = User.registerUser("test/testdata/users.ser");
             check("Register a new unique user: ", validChoice);
 
@@ -61,7 +66,9 @@ public class UserTest {
 
         } finally {
 
-            System.setIn(originalInput);
+            System.setIn(originalInput);//reset original input
+            User.getUsersArray().clear();
+            User.getUsersArray().addAll(originalUsers); //resets the user array list in runtime only
         }
 
 
@@ -120,12 +127,13 @@ public class UserTest {
             boolean editSeq = false;
             testUpdate("1\nall@all.com\n2\nallFirst\n3\nallLast\n4\nallPass\n5\n1111\n7\nn",editSeq, scanner, testUser, "Testing all edits funcitons can be completed sequentially: ");
             
-        } finally {
+        }
+        finally {
 
             System.setIn(originalInput);
         }
-
     }
+
     
     //method to be called when testing the updateUser function, created to reduce code for each test
     public static void testUpdate(String command, boolean testType, Scanner scanner, User testUser, String testDescription){

@@ -80,9 +80,7 @@ public class User implements Serializable {
         this._phoneExtension = phoneExt;
     }
 
-
     //getter/setter for the user Array
-
     public void setUsersArray(ArrayList<User> users) {
         User.users = users;
     }
@@ -94,10 +92,11 @@ public class User implements Serializable {
     
     
     //methods and functions below this
+            //method to collect and enter new user details into the users array, will be called from the MenuSystem class
+        //  when the user selects option 1
     
     public static boolean registerUser(String fileName) {
-        //method to collect and enter new user details into the users array, will be called from the MenuSystem class
-        //  when the user selects option 1
+
         
         //loadUsersFromFile("users.ser");  //for testing - load users from file if it exists, otherwise create a new users array
         Scanner scanner =new Scanner(System.in); // create new scanner to listen for system input
@@ -120,13 +119,13 @@ public class User implements Serializable {
         String newUsername = " "; //scanner.nextLine();
 
         //The next section of code will check the entered username is unique
-        boolean usernameUnique = false;  // created a variable to set true to end loop
+        boolean usernameUnique;
         int attempt = 0;
         do { 
             
             System.out.println("Please enter a unique Username...");
             newUsername=scanner.nextLine();
-            usernameUnique=false; //set to false to start the loop, will be set to true if username is taken
+            usernameUnique = true;
 
             for (int i=0; i<users.size(); i++){
             
@@ -135,8 +134,6 @@ public class User implements Serializable {
                     usernameUnique = false;
                     break;
 
-                } else{
-                    usernameUnique = true;
                 }
 
             } attempt++;
