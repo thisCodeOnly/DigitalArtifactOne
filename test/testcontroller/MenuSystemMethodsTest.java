@@ -108,8 +108,8 @@ public class MenuSystemMethodsTest{
             //4. Check it handles blank input - retriedNull
             System.setIn(new ByteArrayInputStream("\ny\n2\n".getBytes(StandardCharsets.UTF_8)));
             scanner = new Scanner(System.in);
-            OptionalInt retriedNull = MenuSystemMethods.integerMenuOption("test 4 ", 1, 3, scanner);
-            check("Integer menu handles a blank input", retriedNull.isPresent() && retriedNull.getAsInt() == 2);
+            OptionalInt retriedBlank = MenuSystemMethods.integerMenuOption("test 4 ", 1, 3, scanner);
+            check("Integer menu handles a blank input", retriedBlank.isPresent() && retriedBlank.getAsInt() == 2);
 
             //5. Check it rejects just beyond the lower limit - retriedLowLimit
             System.setIn(new ByteArrayInputStream("0\n2\n".getBytes(StandardCharsets.UTF_8)));

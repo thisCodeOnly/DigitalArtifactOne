@@ -20,7 +20,7 @@ public class MenuSystemMethods {
     //This method prints the menu options to the console
     public static boolean printMenu(){
 
-        System.out.println("There are six available options...");
+        System.out.println("There are seven available options...");
         System.out.println("Option 1 Request a new print job");
         System.out.println("Option 2 Check on your current print job");
         System.out.println("Option 3 Update a job order");

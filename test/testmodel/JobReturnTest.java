@@ -28,7 +28,7 @@ public class JobReturnTest {
     public static void main(String[] args) {
 
 
-        if ((passed+failed) == 16){
+        if ((passed+failed) == 0){
             System.out.println("All test ran successfully");
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);

@@ -81,7 +81,7 @@ public class SuperUserTest {
     public static void main(String[] args) {
         toStringTest();
         findUserTest();
-        System.out.println("Three tests expected, result: ");
+        System.out.println("Five tests expected, result: ");
         System.out.println("Tests passed: " + passed);
         System.out.println("Tests failed: " + failed);
     }

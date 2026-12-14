@@ -31,8 +31,8 @@ public class UserTest {
     public static void testRegisterUser(){
         
         InputStream originalInput = System.in;
-        ArrayList <User> testRegisterList = new ArrayList<User>();
-        testRegisterList.add(new User (2, "registerTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
+        //ArrayList <User> testRegisterList = new ArrayList<User>();
+        //testRegisterList.add(new User (2, "registerTesting",  "test@email.com", "Edit", "Testing", "pass", 1234));
         ArrayList<User> originalUsers = new ArrayList<>(User.getUsersArray());
         User.getUsersArray().clear();
 
@@ -179,7 +179,7 @@ public class UserTest {
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
         }else{
-            System.out.println("Not all test have ran expected 18, ran " + (passed+failed));
+            System.out.println("Not all test have ran expected 16, ran " + (passed+failed));
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
 

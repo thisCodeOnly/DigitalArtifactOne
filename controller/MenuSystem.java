@@ -99,10 +99,7 @@ public class MenuSystem {
                                 
                     System.out.println("Enter your selection");
                     MenuSystemMethods.printMenu();
-
-
                     String optionString = scanner.nextLine(); // records user selection
-                    //scanner.nextLine();
                     
                     while (MenuSystemMethods.checkTypeInteger(optionString)==false){   //runs the method checkTypeInteger to check the input is an integer, if not the user will be prompted enter a selection again until a valid integer is entered
                         System.out.println("Enter your selection");
@@ -123,7 +120,7 @@ public class MenuSystem {
 
                 /*Using switch as there are a known number of options and its more efficient than if/else 
                 This next section uses the user input to carry out 1 of 7 options, 'default' should never run
-                as there's a check for a number 1-6 in the previous 'while' loop
+                as there's a check for a number 1-7 in the previous 'while' loop
                 This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
                 Used the Syntax from the lecture here but the IDE would prefer the switch rule
                 */
@@ -149,7 +146,7 @@ public class MenuSystem {
                     case 6 : System.out.println("You have selected to exit the programme, goodbye");  
                     return;  //causes to programme to exit the menu loop and end the programme
 
-                    case 7 : if(MenuSystemMethods.superUserAccess(loggedInUser)){
+                    case 7 : if(MenuSystemMethods.superUserAccess(loggedInUser)){   // call the update user method if the user logged in is a SuperUser
                         User userToEdit = SuperUser.findUser(scanner, User.getUsersArray());
                         if (userToEdit == null){
                             System.out.println("user not found");
@@ -157,6 +154,7 @@ public class MenuSystem {
                         }
                         else{
                             User.updateUser(userToEdit, scanner);
+                            MenuSystemMethods.saveDataToFile("data/user.ser", User.getUsersArray());  //save edits to file
 
                         }
                         

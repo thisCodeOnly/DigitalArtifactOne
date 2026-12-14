@@ -239,7 +239,6 @@ public class User implements Serializable {
                 return false;
             }
             int option = selectedOption.getAsInt();
-            
 
             switch(option){
 
