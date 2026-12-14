@@ -11,7 +11,6 @@ import java.util.Scanner;
 import model.SuperUser;
 import model.User;
 
-
 /*This file contains the class and methods for each option in the menu system for the digital artifact */
 //this class contains the methods for each option in the menu system for the digital artifact
 
@@ -34,7 +33,7 @@ public class MenuSystemMethods {
     
     // Used to catch char or string entry when integer is required - allows String, char and int inputs 
     //the calling function then casts the integer values as int - i wouldn't do this this way in future 
-    // as the are better way to handle input erros with try and catch - 
+    // as the are better way to handle input errors with try and catch - 
     public static boolean checkTypeInteger(String optionString) {
         try {
             Integer.parseInt(optionString);
@@ -105,7 +104,6 @@ public class MenuSystemMethods {
             return false;
         }
     }
-
 
 
     //method to load the users and jobs array from a file, will be called from the MenuSystem class
