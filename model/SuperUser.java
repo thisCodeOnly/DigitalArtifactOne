@@ -1,5 +1,6 @@
 package model;
 import java.io.Serializable;
+import java.util.Scanner;
 
 public class SuperUser extends User implements Serializable {
     
@@ -38,5 +39,28 @@ public class SuperUser extends User implements Serializable {
         return super.toString() +  ", Is Admin: " + _isAdmin;
     }
     
+
+    // method to find a user based on the username whihc an admin can then edit 
+    // username must be known
+    public static User findUser(Scanner scanner){
+       
+    while (true) {
+        System.out.println("Please enter the username of the user you want to edit");
+        String usernameCheck = scanner.nextLine();
+
+        for (User user : User.getUsersArray()) {
+            if (usernameCheck.equalsIgnoreCase(user.getUserName())) {
+                return user;
+            }
+        }
+
+        System.out.println("Username not found. Try again? (Y/N)");
+        String retry = scanner.nextLine();
+        if (retry.equalsIgnoreCase("n") || retry.equalsIgnoreCase("no")) {
+            return null;
+        }
+        
+        }
+    }
 
 }

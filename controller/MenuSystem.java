@@ -3,6 +3,7 @@ import java.io.File;
 import java.util.Scanner;
 import model.Job;    //import the Scanner util
 import model.JobReturn;
+import model.SuperUser;
 import model.User;
 
 public class MenuSystem {
@@ -110,7 +111,7 @@ public class MenuSystem {
                         
                     }
                         option=Integer.parseInt(optionString);  //convert the string to an integer for the switch statement
-                        if(option>6 ||option<1){
+                        if(option>7 ||option<1){
                             System.out.println(option +" is not a valid choice");
                         }
                         else{
@@ -118,10 +119,10 @@ public class MenuSystem {
                         }
                     
                 }
-                while(option >6 || option<1);
+                while(option >7 || option<1);
 
                 /*Using switch as there are a known number of options and its more efficient than if/else 
-                This next section uses the user input to carry out 1 of 6 options, 'default' should never run
+                This next section uses the user input to carry out 1 of 7 options, 'default' should never run
                 as there's a check for a number 1-6 in the previous 'while' loop
                 This section calls the methods from the MenuSystemMethods class to carry out the relevant option selected by the user
                 Used the Syntax from the lecture here but the IDE would prefer the switch rule
@@ -147,6 +148,22 @@ public class MenuSystem {
 
                     case 6 : System.out.println("You have selected to exit the programme, goodbye");  
                     return;  //causes to programme to exit the menu loop and end the programme
+
+                    case 7 : if(MenuSystemMethods.superUserAccess(loggedInUser)){
+                        User userToEdit = SuperUser.findUser(scanner);
+                        if (userToEdit == null){
+                            System.out.println("user not found");
+                            break;
+                        }
+                        else{
+                            User.updateUser(userToEdit, scanner);
+
+                        }
+                        
+                    }else{
+                        System.out.println("You do not have permission to do that");
+                        break;
+                    }
      
                     default:System.out.println("Error");            
                     break;

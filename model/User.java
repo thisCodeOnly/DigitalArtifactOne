@@ -131,7 +131,7 @@ public class User implements Serializable {
             for (int i=0; i<users.size(); i++){
             
                 if (users.get(i).getUserName().equals(newUsername)){
-                    System.out.println("Username taken" + (5-attempt) + " attempts remaining" );
+                    System.out.println("Username taken " + (5-attempt) + " attempts remaining" );
                     usernameUnique = false;
                     break;
 

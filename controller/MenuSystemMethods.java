@@ -27,6 +27,7 @@ public class MenuSystemMethods {
         System.out.println("Option 4 Arrange a return of a completed print job");
         System.out.println("Option 5 Add new user");
         System.out.println("Option 6 Exit the programme");
+        System.out.println("Option 7 Update user details (admin only)");
         return true;
 
     }

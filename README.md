@@ -9,12 +9,13 @@ Default user is admin / pass
 
 For Jobs you can add, view, update and arrange a return
 For users you can add a new user
+Super users can find and edit user details
 
 All commits: 
 https://github.com/thisCodeOnly/DigitalArtifactOne/commits/main/
 
 
 Planned features
-Implment dates
+Implement dates
 Implement find all jobs for logged in user
-Implment admin features - find and edit user
+Implement user (name) search
