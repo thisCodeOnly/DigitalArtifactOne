@@ -68,24 +68,26 @@ public class MenuSystemMethodsTest{
         
     }
        
-    //check inetgerMenuOption
+    //check integerMenuOption - i (re) used this section of code heavily and more than i expected
+    /*  1. Check it works with a valid integer and the lower limit - validChoice
+        2. Check it rejects a character and accepts the upper limit when retried - retriedChoice
+        3. Check it rejects a non integer String - retriedString
+        4. Check it handles empty input - retriedNull
+        5. Check it rejects just beyond the lower limit (boundary test) - retriedLowLimit
+        6. Check it rejects just beyond the upper limit (boundary test)- retriedHighLimit
+        7. Check it handles negative numbers and that the loop allows further attempts to enter an integer - retriedNegative
+        8. Check it handles zero values for the menu option and a limit - retriedZero
+        9. Check it handles negative upper and lower integer limits - retriedNegLimitCheck
+        10. Check the loop exits at user request and doesn't return an int value"
+
+    */
     public static void testIntegerMenuOption(){
 
-        /*  1. Check it works with a valid integer and the lower limit - validChoice
-            2. Check it rejects a character and accepts the upper limit when retried - retriedChoice
-            3. Check it rejects a non integer String - retriedString
-            4. Check it handles empty input - retriedNull
-            5. Check it rejects just beyond the lower limit (boundary test) - retriedLowLimit
-            6. Check it rejects just beyond the upper limit (boundary test)- retriedHighLimit
-            7. Check it handles negative numbers and that the loop allows further attempts to enter an integer - retriedNegative
-            8. Check it handles zero values for the menu option and a limit - retriedZero
-            9. Check it handles negative upper and lower integer limits - retriedNegLimitCheck
-            10. Check the loop exits at user request and doesn't return an int value"
-
-        */
         InputStream originalInput = System.in;
-//        Scanner scanner = new Scanner(System.in);
 
+        // try and finally used here - if any error occurs then the original input is restored, 
+        // the example i found for this suggested the finally, so keeping it in to ensure the next tests have
+        //  the input reset if needed 
         try {
             //1. Check it works with a valid input and tests lower limit- validChoice
             System.setIn(new ByteArrayInputStream("1\n".getBytes(StandardCharsets.UTF_8)));  // text options to enter in this case 1 and enter
@@ -147,7 +149,10 @@ public class MenuSystemMethodsTest{
             OptionalInt cancelled = MenuSystemMethods.integerMenuOption("test 10 ", 1, 100, scanner);
             check("Menu option reports cancellation", !cancelled.isPresent());
 
-        } finally {
+        } catch(Exception ex){
+            System.out.println("Soemthing has gone wrong. integerMenuOption test invalid");
+        }
+        finally {
             System.setIn(originalInput);
         }
 

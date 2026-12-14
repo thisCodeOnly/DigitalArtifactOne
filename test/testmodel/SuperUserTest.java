@@ -67,9 +67,7 @@ public class SuperUserTest {
         scanner = new Scanner(new ByteArrayInputStream("TESTADMIN\n".getBytes(StandardCharsets.UTF_8)));
         User adminFind = SuperUser.findUser(scanner, testUserList);
         check("Finds an admin user ", adminFind == expectedAdmin);
-
-
-        
+   
 
     }
 

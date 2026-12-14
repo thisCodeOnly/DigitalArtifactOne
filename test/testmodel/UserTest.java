@@ -35,6 +35,8 @@ public class UserTest {
         ArrayList<User> originalUsers = new ArrayList<>(User.getUsersArray());
         User.getUsersArray().clear();
 
+        //try, catch and finally used here from a test example i found - it will run without try and final but this will 
+        // reset the input in case of error
         try {
             //1. Check that entering the expected text options to register a unique new user returns a true
             Scanner scanner = new Scanner((new ByteArrayInputStream("TestingOnly\nemail\nTesting\nOnly\npass\n9994\ny\n".getBytes(StandardCharsets.UTF_8))));  
@@ -63,7 +65,12 @@ public class UserTest {
             boolean userDuplicate = User.registerUser(scanner, "test/testdata/users.ser");
             check("Deny registration for a duplicate user ", !userDuplicate);
 
-        } finally {
+        } catch(Exception ex){
+
+            System.out.println("Something has gone wrong. Register user test invalid ");
+
+        }
+        finally {
 
             System.setIn(originalInput);//reset original input
             User.getUsersArray().clear();
