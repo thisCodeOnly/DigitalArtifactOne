@@ -26,8 +26,11 @@ Restoring from .bak is not supported for users.
 
 Planned features
 Implement dates
+Implement database
 Implement find all jobs for logged in user
 Implement user (name) search
+Automate testing
+Control user permission handling for users/jobs and password hashing
 
 
 

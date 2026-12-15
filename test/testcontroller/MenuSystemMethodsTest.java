@@ -178,6 +178,7 @@ public class MenuSystemMethodsTest{
     public static void testDeleteFile(){
 
         boolean result = MenuSystemMethods.deleteFile("test/testdata/backup/jobs.bak");
+        check("Testing file delete ", result);
     } 
 
     //check that a test file can be renamed and moved
@@ -231,7 +232,7 @@ public class MenuSystemMethodsTest{
         testSuperUserAccess();
 
         
-        if ((passed+failed) == 18){
+        if ((passed+failed) == 19){
             System.out.println("All test ran successfully");
             System.out.println("Number of passed tests: " + passed);
             System.out.println("Number of failed tests: " + failed);
