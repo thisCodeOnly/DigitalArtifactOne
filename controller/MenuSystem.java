@@ -1,5 +1,8 @@
 package controller;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Scanner;
 import model.Job;    //import the Scanner util
 import model.JobReturn;
@@ -10,6 +13,8 @@ public class MenuSystem {
     
     public static void manager() {
         
+
+
         Scanner scanner = new Scanner(System.in); // create new scanner to listen for system input
         boolean goodBye=false;  //used to exit the menu loop and end the programme
         boolean loggedIn=false; // used to check if the user has logged in successfully, if not the programme will exit
@@ -17,6 +22,16 @@ public class MenuSystem {
         User loggedInUser =null; // create a variable to hold the logged in user class and set to null, if log in is successful this will be updated
         String firstUser="admin";
         
+        /*This section creates the folder structure for the programme data if it doesn't already exist this makes the 
+        installation more resiliant and the createDirectories won't create the folders if they already exist*/
+        try {
+
+            Files.createDirectories(Path.of("data/backup"));
+        } catch (IOException ex) {
+            System.out.println("Could not create data folders: " + ex.getMessage());
+            return;
+        }
+
         //check users in file are readable and loadDataFromFile returns true; recreate if not - needed for new installations 
         if(MenuSystemMethods.loadDataFromFile("data/users.ser", User.getUsersArray(), User.class)){     //load users from file and checkl if returns true)
                 System.out.println("Admin user found, continuing with programme");

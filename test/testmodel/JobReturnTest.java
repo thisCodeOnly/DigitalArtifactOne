@@ -22,7 +22,7 @@ public class JobReturnTest {
     }
     
     //place holder for automated testing
-    // manually tested this function for this release see test case doc
+    // manually tested this function for this release see Test Case doc
 
     
     public static void main(String[] args) {

@@ -157,6 +157,7 @@ public class MenuSystemMethods {
                 byte[] buffer = new byte[1024];
                 int length;
                 while ((length = is.read(buffer)) > 0) {
+                    
                     in.write(buffer, 0, length);
                 }
             }catch(IOException ex){
@@ -177,6 +178,5 @@ public class MenuSystemMethods {
             return false;
         }
     }
-
-
-}
+    
+}  //end of class

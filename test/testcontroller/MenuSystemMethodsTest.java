@@ -2,8 +2,11 @@ package test.testcontroller;
 import controller.MenuSystemMethods;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.OptionalInt;
 import java.util.Scanner;
 import model.Job;
@@ -220,6 +223,14 @@ public class MenuSystemMethodsTest{
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
+
+        //create the test data structure if it doesn't exist 
+        try {
+        Files.createDirectories(Path.of("test/data/backup"));
+        } catch (IOException ex) {
+            System.out.println("Could not create data folders: " + ex.getMessage());
+            return;
+        }
         
         testPrintMenu();
         testCheckTypeInteger();
