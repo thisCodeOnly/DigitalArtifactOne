@@ -237,9 +237,9 @@ public class MenuSystemMethodsTest{
         testIntegerMenuOption();
         testSaveDataFromFile();
         testLoadDataFromFile();
-        testDeleteFile();
         testRenameSerFile();
         testCopyFile();
+        testDeleteFile();
         testSuperUserAccess();
 
         
