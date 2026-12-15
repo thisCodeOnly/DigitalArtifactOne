@@ -6,7 +6,11 @@ https://github.com/thisCodeOnly/DigitalArtifactOne
 All commits: 
 https://github.com/thisCodeOnly/DigitalArtifactOne/commits/main/
 
-On first run the program will create the required files as long as the data folder exists
+On first run the program will create some test User and Job data.
+
+Maintain the folder structure for the data files:
+root\data for applicaiotn data
+root\test\data for application test outputs
 
 Log in required to access 
 Default user is admin / pass
@@ -15,8 +19,9 @@ For Jobs you can add, view, update and arrange a return
 For users you can add a new user
 Super users can find and edit user details
 
-serialised data files used to store the users and jobs - a database would be a better method for this tyupe of storage.
-
+Serialised data files used to store the users and jobs - a database would be a better method for this type of storage.
+If serialised data is corrupt, a back is made on next log in and first run data is reloaded.
+Restoring from .bak is not supported for users.
 
 
 Planned features
