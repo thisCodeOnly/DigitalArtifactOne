@@ -226,7 +226,7 @@ public class MenuSystemMethodsTest{
 
         //create the test data structure if it doesn't exist 
         try {
-        Files.createDirectories(Path.of("test/data/backup"));
+        Files.createDirectories(Path.of("test/testdata/backup"));
         } catch (IOException ex) {
             System.out.println("Could not create data folders: " + ex.getMessage());
             return;

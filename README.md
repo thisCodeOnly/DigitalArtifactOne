@@ -6,7 +6,7 @@ https://github.com/thisCodeOnly/DigitalArtifactOne
 All commits: 
 https://github.com/thisCodeOnly/DigitalArtifactOne/commits/main/
 
-On first run the program will create some test User and Job data.
+On first run the program will create folders and some test User and Job data.
 
 Log in required to access 
 Default user is admin / pass
@@ -26,7 +26,7 @@ Implement database
 Implement find all jobs for logged in user
 Implement user (name) search
 Automate testing
-Control user permission handling for users/jobs and password hashing
+Better user permission handling for users/jobs and password hashing
 
 
 
